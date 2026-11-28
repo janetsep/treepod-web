@@ -66,7 +66,8 @@ export default function BookingWidget({ embedded = false }: { embedded?: boolean
       guests: adultos,
       dates_selected: Boolean(entrada && partida),
     });
-    router.push(`/disponibilidad?${p.toString()}#reservar`);
+    const anchor = entrada && partida ? "" : "#reservar";
+    router.push(`/disponibilidad?${p.toString()}${anchor}`);
   };
 
   const baseField =

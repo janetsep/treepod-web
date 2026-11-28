@@ -254,7 +254,8 @@ function DisponibilidadContent() {
       : ofertaDisponible && resultsRef.current;
     if (!target) return;
     const timer = setTimeout(() => {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const immediate = window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: immediate ? "instant" : "smooth", block: "start" });
     }, 100);
     return () => clearTimeout(timer);
   }, [ofertaDisponible, sinDisponibilidad, disponibilidad.checking, isMundialEvent, isSemanaSantaEvent]);
