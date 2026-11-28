@@ -164,10 +164,11 @@ export async function POST(req: Request) {
       const ia = PRIORIDAD_DOMOS.indexOf(a.nombre), ib = PRIORIDAD_DOMOS.indexOf(b.nombre);
       return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
     });
-    const domoDisponible = ordenados.find((d: any) => !idOcupados.has(d.id));
+    const preferido = body.domo_id;
+    const domoDisponible = ordenados.find(d => !idOcupados.has(d.id) && (preferido == null || preferido === d.id));
 
     if (!domoDisponible) {
-      return NextResponse.json({ error: "Lo sentimos, ya no quedan domos disponibles para estas fechas" }, { status: 409 });
+      return NextResponse.json({ error: preferido ? "Ese domo ya no tiene cupo. Revisa las opciones disponibles." : "Lo sentimos, ya no quedan domos disponibles para estas fechas" }, { status: 409 });
     }
 
     // ── Validación de precio en el SERVIDOR (evita que el total venga manipulado) ──
@@ -273,6 +274,9 @@ export async function POST(req: Request) {
       error = retry.error;
     }
 
+    if (error?.code === "23P01") {
+      return NextResponse.json({ error: "El cupo cambió mientras reservabas. Revisa los domos disponibles." }, { status: 409 });
+    }
     if (error || !data) {
       console.error("❌ Error final en insert de reserva:", error);
       return NextResponse.json(

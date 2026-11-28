@@ -82,3 +82,14 @@ test('invalid email and price mismatch cannot write a reservation',async()=>{
   assert.equal((await h.post(body)).status,400);
   assert.equal(h.calls.some(c=>c.method==='insert'),false);
 });
+
+test('explicit dome is honored and never substituted if it becomes occupied', async () => {
+  const other = {id:'33333333-3333-4333-8333-333333333333',nombre:'Domo 1'};
+  const stock = {data:[...domes.data, other],error:null};
+  const ok = handler([stock,empty,empty,{data:{id:reservation},error:null},empty,{error:null}]);
+  assert.equal((await ok.post({...body,domo_id:other.id})).status,200);
+  assert.equal(ok.calls.find(c => c.method === 'insert').args[0].domo_id,other.id);
+  const busy = handler([stock,empty,{data:[{domo_id:other.id}],error:null}]);
+  assert.equal((await busy.post({...body,domo_id:other.id})).status,409);
+  assert.equal(busy.calls.some(c=>c.method === 'insert'),false);
+});

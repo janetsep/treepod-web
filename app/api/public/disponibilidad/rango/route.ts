@@ -1,104 +1,63 @@
-import { minimumBookingDate, bookingCutoffMessage } from "@/lib/booking-date-selection";
 import { NextResponse } from "next/server";
+import { minimumBookingDate, bookingCutoffMessage } from "@/lib/booking-date-selection";
+import { freeDomes, nearbyDays, nearbyStays, shiftDay, type StayOption } from "@/lib/nearby-stays";
 import { supabaseAdmin } from "@/lib/supabase-admin";
+import { esFechaIsoCalendarioValida } from "@/lib/tinaja-consulta";
 
-/**
- * Verifica disponibilidad REAL para un rango de fechas concreto.
- *
- * A diferencia de /api/public/disponibilidad (que marca un día como bloqueado solo
- * si TODOS los domos están ocupados esa noche), este endpoint comprueba que exista
- * UN MISMO domo libre durante TODA la estadía. Replica exactamente la lógica de
- * /api/reservas/crear para que el calendario y el motor de reservas nunca difieran.
- *
- * Devuelve: { disponible: boolean, domosLibres: number, totalDomos: number }
- */
 export async function GET(request: Request) {
-    try {
-        const { searchParams } = new URL(request.url);
-        const from = searchParams.get("from"); // entrada YYYY-MM-DD
-        const to = searchParams.get("to");     // salida (checkout) YYYY-MM-DD
-        const adultos = Number(searchParams.get("adultos")) || 1;
+  const params = new URL(request.url).searchParams;
+  const entrada = params.get("from") || "";
+  const salida = params.get("to") || "";
+  const adultos = Number(params.get("adultos") ?? 1);
+  if (!esFechaIsoCalendarioValida(entrada) || !esFechaIsoCalendarioValida(salida) || salida <= entrada ||
+      !Number.isInteger(adultos) || adultos < 1 || adultos > 4) {
+    return NextResponse.json({ error: "Revisa las fechas y el número de huéspedes." }, {status: 400});
+  }
+  const earliest = minimumBookingDate();
+  const includeNearby = params.get("cercanas") === "1" && entrada >= earliest;
+  try {
+    const {data: domos, error} = await supabaseAdmin.from("domos").select("id, nombre")
+      .eq("activo", true).gte("capacidad", adultos).order("nombre");
+    if (error || !domos) throw new Error("domos");
+    const totalDomos = domos.length;
+    const result = (libres: typeof domos, alternativas: StayOption[] = [], mensaje?: string) =>
+      NextResponse.json({disponible: libres.length > 0, domosLibres: libres.length, totalDomos,
+        domos: libres, alternativas, mensaje}, {headers: {"Cache-Control": "no-store"}});
+    if (entrada < earliest || !totalDomos) return result([], [], entrada < earliest ? bookingCutoffMessage : undefined);
 
-        if (!from || !to) {
-            return NextResponse.json({ error: "Fechas requeridas" }, { status: 400 });
-        }
-        if (to <= from) {
-            return NextResponse.json({ error: "Rango de fechas inválido" }, { status: 400 });
-        }
+    const from = includeNearby ? shiftDay(entrada, -nearbyDays) : entrada;
+    const to = includeNearby ? shiftDay(salida, nearbyDays) : salida;
+    const ids = domos.map(d => d.id);
+    const [reservas, bloqueos] = await Promise.all([
+      supabaseAdmin.from("reservas").select("domo_id,fecha_inicio,fecha_fin,estado,email,expires_at", {count:"exact"})
+        .in("domo_id", ids).in("estado", ["pagado","confirmado","pendiente","pendiente_pago","pending_transfer_confirmation","bloqueado"])
+        .is("deleted_at", null).lt("fecha_inicio", to).gt("fecha_fin", from),
+      supabaseAdmin.from("bloqueos_calendario").select("domo_id,fecha_inicio,fecha_fin", {count:"exact"})
+        .in("domo_id", ids).lt("fecha_inicio", to).gt("fecha_fin", from),
+    ]);
+    if (reservas.error || bloqueos.error || !reservas.data || !bloqueos.data ||
+      reservas.data.length !== reservas.count || bloqueos.data.length !== bloqueos.count) throw new Error("inventario incompleto");
+    const now = Date.now();
+    const ocupados = [...bloqueos.data, ...reservas.data.filter(r => r.estado !== "pendiente_pago" ||
+      (r.email && (!r.expires_at || Date.parse(r.expires_at) > now)))];
+    const stay = {entrada, salida};
+    const libres = freeDomes(domos, ocupados, stay);
+    if (libres.length || !includeNearby) return result(libres);
 
-        // 1. Domos activos con capacidad suficiente
-        const { data: domosComp, error: domosErr } = await supabaseAdmin
-            .from("domos")
-            .select("id")
-            .eq("activo", true)
-            .gte("capacidad", adultos);
-
-        if (domosErr) throw domosErr;
-
-        const totalDomos = domosComp?.length || 0;
-        if (from < minimumBookingDate()) {
-            return NextResponse.json({
-                disponible: false,
-                domosLibres: 0,
-                totalDomos,
-                mensaje: bookingCutoffMessage,
-            });
-        }
-        if (totalDomos === 0) {
-            return NextResponse.json({ disponible: false, domosLibres: 0, totalDomos: 0 });
-        }
-
-        const domosPosibles = domosComp.map((d: any) => d.id);
-
-        // 2. Reservas que se solapan con el rango [from, to)
-        //    Estados que bloquean (incluye pending_transfer_confirmation: transferencia por confirmar).
-        const { data: rawConflicts, error: resErr } = await supabaseAdmin
-            .from("reservas")
-            .select("domo_id, estado, email, expires_at")
-            .in("domo_id", domosPosibles)
-            .in("estado", ["pagado", "confirmado", "pendiente", "pendiente_pago", "pending_transfer_confirmation", "bloqueado"])
-            .is("deleted_at", null)
-            .lt("fecha_inicio", to)
-            .gt("fecha_fin", from);
-
-        if (resErr) throw resErr;
-
-        // Filtro en memoria (idéntico a crear): los pendientes_pago solo bloquean si hay
-        // intención real (email) Y su retención sigue vigente (no expirada).
-        const ahora = new Date();
-        const ocupadosRes = (rawConflicts || []).filter((r: any) => {
-            if (["pagado", "confirmado", "pendiente", "pending_transfer_confirmation", "bloqueado"].includes(r.estado)) return true;
-            if (r.estado === "pendiente_pago") {
-                const vigente = !r.expires_at || new Date(r.expires_at) > ahora;
-                return !!r.email && vigente;
-            }
-            return false;
-        });
-
-        // 3. Bloqueos manuales que se solapan
-        const { data: ocupadosBloq, error: bloqErr } = await supabaseAdmin
-            .from("bloqueos_calendario")
-            .select("domo_id")
-            .in("domo_id", domosPosibles)
-            .lt("fecha_inicio", to)
-            .gt("fecha_fin", from);
-
-        if (bloqErr) throw bloqErr;
-
-        const idOcupados = new Set<string>([
-            ...ocupadosRes.map((r: any) => r.domo_id),
-            ...(ocupadosBloq || []).map((b: any) => b.domo_id),
-        ]);
-
-        const domosLibres = domosPosibles.filter((id: string) => !idOcupados.has(id)).length;
-
-        return NextResponse.json({
-            disponible: domosLibres > 0,
-            domosLibres,
-            totalDomos,
-        });
-    } catch (error: any) {
-        console.error("Error verificando disponibilidad de rango:", error);
-        return NextResponse.json({ error: error.message }, { status: 500 });
+    const alternativas: StayOption[] = [];
+    const noches = (Date.parse(salida) - Date.parse(entrada)) / 86400000;
+    for (const option of nearbyStays(stay, earliest, domos, ocupados)) {
+      const {data, error} = await supabaseAdmin.rpc("calcular_precio", {
+        p_fecha_inicio: option.entrada, p_fecha_fin: option.salida, p_adultos: adultos,
+      });
+      const total = Number(data?.[0]?.total);
+      if (!error && Number.isFinite(total) && total > 0 && Number(data?.[0]?.noches) === noches) {
+        alternativas.push({...option, total});
+        if (alternativas.length === 2) break;
+      }
     }
+    return result([], alternativas);
+  } catch {
+    return NextResponse.json({error: "No pudimos verificar el cupo. Vuelve a consultar."}, {status: 503});
+  }
 }

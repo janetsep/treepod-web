@@ -4,6 +4,7 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  ...(process.env.TREEPOD_BOOKING_PREVIEW === '1' ? {devIndicators: false as const} : {}),
   // pdfjs-dist debe cargarse desde node_modules en runtime (no bundleado),
   // para que su worker se resuelva correctamente en el servidor.
   serverExternalPackages: ['pdfjs-dist'],

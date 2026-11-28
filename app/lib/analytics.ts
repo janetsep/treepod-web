@@ -9,9 +9,14 @@ export type AnalyticsEventName =
   | "view_home"
   | "click_ver_disponibilidad_home"
   | "view_disponibilidad"
+  | "booking_email_opened"
+  | "booking_guests_changed"
+  | "booking_home_quote_requested"
+  | "booking_alternative_selected"
   | "booking_dates_prefilled"
   | "booking_dates_started"
   | "booking_dates_completed"
+  | "booking_deposit_visible"
   | "booking_price_visible"
   | "booking_payment_button_visible"
   | "select_fechas"
@@ -155,11 +160,32 @@ export function gaMeasurementId(value: string | undefined): string | undefined {
   return id && /^G-[A-Z0-9]+$/.test(id) ? id : undefined;
 }
 
+/** Keep staff and preview interactions inspectable without entering the sales funnel. */
+export function bookingTraffic(): "test" | "admin" | "guest" {
+  if (typeof window === "undefined" || !window.location?.hostname) return "guest";
+  const {hostname, pathname, search} = window.location;
+  const internal = pathname === "/admin" || pathname.startsWith("/admin/") ? "admin"
+    : !["domostreepod.cl", "www.domostreepod.cl"].includes(hostname) || new URLSearchParams(search).get("prueba_reserva") === "1" ? "test" : null;
+  try {
+    if (internal) window.sessionStorage.setItem("treepod_booking_traffic", internal);
+    const value = window.sessionStorage.getItem("treepod_booking_traffic");
+    if (value === "test" || value === "admin") return value;
+  } catch { /* Storage is optional. */ }
+  return internal ?? "guest";
+}
+
+function internalEvent(event: string) {
+  const traffic = bookingTraffic();
+  if (traffic === "guest") return false;
+  window.dispatchEvent(new CustomEvent("treepod:booking-diagnostic", {detail: {event, traffic}}));
+  return true;
+}
+
 export function trackEvent(
   eventName: AnalyticsEventName,
   params?: Record<string, unknown>
 ) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || internalEvent(eventName)) return;
 
   // La cola existe aunque GTM todavía esté descargándose.
   googleTag();
@@ -199,7 +225,7 @@ export function trackEventAndWait(
   params?: Record<string, unknown>,
   esperaMaxMs = 800
 ): Promise<void> {
-  if (typeof window === "undefined") return Promise.resolve();
+  if (typeof window === "undefined" || internalEvent(eventName)) return Promise.resolve();
 
   window.dataLayer = window.dataLayer || [];
   return new Promise<void>((resolve) => {

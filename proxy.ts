@@ -2,6 +2,13 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function proxy(request: NextRequest) {
+    if (process.env.TREEPOD_BOOKING_PREVIEW === '1' && request.nextUrl.pathname.startsWith('/api/')) {
+        const path = request.nextUrl.pathname
+        const readOnly = request.method === 'GET' && ['/api/public/disponibilidad', '/api/public/disponibilidad/rango', '/api/public/tarifa-desde'].includes(path)
+        const quote = request.method === 'POST' && path === '/api/calcular-precio'
+        if (!readOnly && !quote) return NextResponse.json({error: 'Vista previa: solo se pueden consultar fechas y precios.'}, {status: 403})
+    }
+
     let response = NextResponse.next({
         request: {
             headers: request.headers,

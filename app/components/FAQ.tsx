@@ -1,5 +1,6 @@
 "use client";
 
+import { BookingWhatsAppLink } from "./BookingContact";
 import { useState } from "react";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
@@ -33,14 +34,13 @@ export default function FAQ() {
                 ¿Tienes otra consulta? Con gusto te ayudamos.
               </p>
               <div className="flex flex-col items-start gap-4">
-                <a
-                  href="https://wa.me/56984643307"
+                <BookingWhatsAppLink origin="preguntas"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 font-semibold text-[15px] text-[#1E1B16] underline decoration-[3px] decoration-[#00ADEF] underline-offset-[6px] hover:decoration-[#008CBF] transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-[#00ADEF]" /> Escríbenos por WhatsApp
-                </a>
+                </BookingWhatsAppLink>
                 <Link
                   href="/terminos"
                   className="inline-flex items-center gap-2 text-[14px] text-[#5B5348] hover:text-[#1E1B16] transition-colors"

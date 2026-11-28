@@ -12,6 +12,12 @@ Acceso: `/admin/embudo`, botón “Embudo de reservas” en el administrador y p
 - Fecha de pago en este reporte: `updated_at` del intento confirmado; es la evidencia interna disponible y no una nueva consulta bancaria. Estado de la reserva actual. “De los iniciados, pagados” es la cohorte de intentos creados en el rango, aunque su confirmación sea posterior; “pagaron en el periodo” usa fecha interna de confirmación, aunque iniciaron antes. Las categorías de intentos sin pago pueden coincidir si hubo reintentos.
 - Una lectura fallida de GA4 o de pagos se muestra como “sin datos”; la otra fuente sigue visible. No se convierte una falla de lectura en cero. Si falla el informe secuencial, se conservan las etapas independientes sin calcular abandono. API privada `no-store`, consultas paralelas y paginación de pagos para no truncar a 1000 filas.
 
+## Recorrido móvil
+
+El panel distingue el precio calculado del precio, el abono y el botón de Webpay que entraron en pantalla. También muestra selección de llegada y salida, cambios de huéspedes, alternativas elegidas y apertura del campo de correo. Los clics en los enlaces de WhatsApp con fechas reflejan la apertura del enlace. Los abonos siguen verificándose en el registro de pagos.
+
+Las interacciones del embudo en una vista previa, una pestaña que visitó el administrador o una visita con `?prueba_reserva=1` quedan como diagnóstico local de la pestaña. Para recorrer la web sin habilitar reservas ni pagos, inicia una vista previa local con `TREEPOD_BOOKING_PREVIEW=1 npm run dev`. La marca de prueba en una URL pública solo controla medición y nunca simula un pago.
+
 ## Bloqueos
 
 Desde el ajuste del 17-11-2026: correo faltante/inválido, fechas no disponibles al reservar, error de creación y error de Webpay. Disponibilidad/precio tienen eventos de fallo anteriores. El evento histórico `reservation_create_failed` mezcla validaciones y errores; se muestra aparte sin sumarlo a los nuevos. Los bloqueos no pueden asignarse retrospectivamente a los clics históricos. GA4 tiene demora de procesamiento; hoy y los nuevos diagnósticos son provisionales. No se importan ni fabrican datos históricos.

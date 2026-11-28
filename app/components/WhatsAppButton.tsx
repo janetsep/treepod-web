@@ -1,32 +1,18 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { TrackingService } from "@/services/TrackingService";
+import { BookingWhatsAppLink } from "./BookingContact";
 
 export default function WhatsAppButton() {
-    const phoneNumber = "56984643307"; // Número actualizado por usuario
-    const message = "Hola TreePod, me gustaría consultar disponibilidad.";
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-
     const pathname = usePathname();
     // El checkout ya tiene ayuda contextual con las fechas elegidas. El flotante
     // podía superponerse al botón de Webpay, especialmente en el teléfono.
     if (pathname === "/disponibilidad") return null;
 
-    const handleClick = () => {
-        TrackingService.sendEvent('whatsapp_click', {
-            method: 'whatsapp',
-            location: 'floating_button',
-            category: 'lead'
-        });
-    };
-
     return (
-        <a
-            href={whatsappUrl}
+        <BookingWhatsAppLink origin="flotante"
             target="_blank"
             rel="noopener noreferrer"
-            onClick={handleClick}
             className={`fixed bottom-24 right-4 lg:bottom-8 lg:right-8 z-[80] w-14 h-14 lg:w-16 lg:h-16 bg-[#25D366] text-white rounded-full shadow-[0_10px_25px_rgba(37,211,102,0.3)] flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-[0_15px_30px_rgba(37,211,102,0.4)] active:scale-95 group`}
             aria-label="Contactar por WhatsApp"
         >
@@ -41,6 +27,6 @@ export default function WhatsAppButton() {
 
             {/* Efecto de pulso */}
             <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-20 pointer-events-none"></span>
-        </a>
+        </BookingWhatsAppLink>
     );
 }

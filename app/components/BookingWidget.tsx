@@ -4,6 +4,7 @@ import { useMinimumBookingDate } from "@/lib/use-minimum-booking-date";
 import { minimumBookingDate } from "@/lib/booking-date-selection";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useBookingContact } from "./BookingContact";
 import TriBullet from "./deco/TriBullet";
 import { trackEvent } from "../lib/analytics";
 
@@ -25,6 +26,7 @@ export default function BookingWidget({ embedded = false }: { embedded?: boolean
   const [entrada, setEntrada] = useState("");
   const [salida, setSalida] = useState("");
   const [adultos, setAdultos] = useState(2);
+  useBookingContact(entrada, salida, adultos);
   const entradaRef = useRef<HTMLInputElement>(null);
   const salidaRef = useRef<HTMLInputElement>(null);
   const nextDay = entrada ? new Date(`${entrada}T12:00:00`) : null;
@@ -45,10 +47,10 @@ export default function BookingWidget({ embedded = false }: { embedded?: boolean
       .catch(() => {});
   }, []);
 
-  const buscar = () => {
+  const buscar = (partida = salida, origen = "boton") => {
     // Keep partially selected dates here instead of sending an incomplete stay.
-    const missing = entrada && entrada < minimumBookingDate() ? entradaRef.current : entrada && (!salida || salida <= entrada) ? salidaRef.current
-      : salida && !entrada ? entradaRef.current : null;
+    const missing = entrada && entrada < minimumBookingDate() ? entradaRef.current : entrada && (!partida || partida <= entrada) ? salidaRef.current
+      : partida && !entrada ? entradaRef.current : null;
     if (missing) {
       missing.focus();
       openDatePicker(missing);
@@ -56,13 +58,13 @@ export default function BookingWidget({ embedded = false }: { embedded?: boolean
     }
     const p = new URLSearchParams();
     if (entrada) p.set("entrada", entrada);
-    if (salida) p.set("salida", salida);
+    if (partida) p.set("salida", partida);
     p.set("adultos", String(adultos));
-    trackEvent("click_ver_disponibilidad_home", {
+    trackEvent(origen === "boton" ? "click_ver_disponibilidad_home" : "booking_home_quote_requested", {
       check_in: entrada || undefined,
-      check_out: salida || undefined,
+      check_out: partida || undefined,
       guests: adultos,
-      dates_selected: Boolean(entrada && salida),
+      dates_selected: Boolean(entrada && partida),
     });
     router.push(`/disponibilidad?${p.toString()}#reservar`);
   };
@@ -86,6 +88,24 @@ export default function BookingWidget({ embedded = false }: { embedded?: boolean
           </div>
 
           <div className="grid grid-cols-2 gap-3">
+            {/* Huéspedes */}
+            <label className="block col-span-2">
+              <span className="block dato text-[#5B5348] mb-1.5">Huéspedes</span>
+              <select aria-label="Huéspedes"
+                value={adultos}
+                onChange={(e) => { setAdultos(Number(e.target.value)); trackEvent("booking_guests_changed", {guests:Number(e.target.value), origen:"portada"}); }}
+                className={baseField}
+              >
+                {/* Capacidad máxima real por domo: 4 personas (igual que el select de /disponibilidad).
+                    Ofrecer 5-6 llevaba siempre a "No disponible en estas fechas". */}
+                {[1, 2, 3, 4].map((n) => (
+                  <option key={n} value={n}>
+                    {n} {n === 1 ? "persona" : "personas"}
+                  </option>
+                ))}
+              </select>
+            </label>
+
             {/* Llegada */}
             <label className="block">
               <span className="block dato text-[#5B5348] mb-1.5">Llegada</span>
@@ -99,6 +119,7 @@ export default function BookingWidget({ embedded = false }: { embedded?: boolean
                   value={entrada}
                   onChange={(e) => {
                     setEntrada(e.target.value);
+                    if (e.target.value >= hoy) trackEvent("booking_dates_started", {origen:"portada"});
                     // Si la salida elegida quedó antes o igual a la nueva entrada, se limpia.
                     // No se marca una noche automáticamente; el min ancla el calendario de salida.
                     if (salida && e.target.value && salida <= e.target.value) setSalida("");
@@ -123,7 +144,14 @@ export default function BookingWidget({ embedded = false }: { embedded?: boolean
                   type="date"
                   min={salidaMin}
                   value={salida}
-                  onChange={(e) => setSalida(e.target.value)}
+                  onChange={(e) => {
+                    const partida = e.target.value;
+                    setSalida(partida);
+                    if (entrada >= hoy && partida > entrada && e.target.validity.valid) {
+                      trackEvent("booking_dates_completed", {origen:"portada"});
+                      if (window.matchMedia("(max-width: 767px)").matches) buscar(partida, "salida");
+                    }
+                  }}
                   onClick={(e) => openDatePicker(e.currentTarget)}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDatePicker(e.currentTarget); } }}
                   className={dateField}
@@ -135,27 +163,9 @@ export default function BookingWidget({ embedded = false }: { embedded?: boolean
 
             <p id="hero-date-hint" role="status" aria-live="polite" className="col-span-2 text-[12px] leading-snug text-[#5B5348]">{dateHint}</p>
 
-            {/* Huéspedes */}
-            <label className="block col-span-2">
-              <span className="block dato text-[#5B5348] mb-1.5">Huéspedes</span>
-              <select
-                value={adultos}
-                onChange={(e) => setAdultos(Number(e.target.value))}
-                className={baseField}
-              >
-                {/* Capacidad máxima real por domo: 4 personas (igual que el select de /disponibilidad).
-                    Ofrecer 5-6 llevaba siempre a "No disponible en estas fechas". */}
-                {[1, 2, 3, 4].map((n) => (
-                  <option key={n} value={n}>
-                    {n} {n === 1 ? "persona" : "personas"}
-                  </option>
-                ))}
-              </select>
-            </label>
-
             {/* Buscar: botón primario "sello de imprenta" */}
             <button
-              onClick={buscar}
+              onClick={() => buscar()}
               className="col-span-2 relative z-0 inline-flex items-center justify-center gap-2.5 bg-[#00ADEF] hover:bg-[#0098d4] text-[#1E1B16] font-semibold text-[15px] px-7 py-3.5 rounded-[2px] transition-all after:absolute after:inset-0 after:rounded-[2px] after:border after:border-[#1E1B16] after:translate-x-1.5 after:translate-y-1.5 after:-z-10 after:transition-transform hover:after:translate-x-0.5 hover:after:translate-y-0.5"
             >
               Ver disponibilidad y precio

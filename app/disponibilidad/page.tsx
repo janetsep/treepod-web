@@ -2,6 +2,8 @@
 
 import { useMinimumBookingDate } from "@/lib/use-minimum-booking-date";
 import { bookingCutoffMessage, nextCalendarDate } from '@/lib/booking-date-selection';
+import { BookingWhatsAppLink, useBookingContact } from "../components/BookingContact";
+import type { StayOption } from "@/lib/nearby-stays";
 import BookingOffer from '../components/BookingOffer';
 import AvailabilityCalendar from '../components/AvailabilityCalendar';
 import { useRouter, useSearchParams } from "next/navigation";
@@ -127,7 +129,11 @@ function DisponibilidadContent() {
   const [reserving, setReserving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // Disponibilidad REAL por domo para el rango elegido (null = aún no verificado)
-  const [disponibilidad, setDisponibilidad] = useState<{ checking: boolean; disponible: boolean | null; domosLibres: number | null; domos: Array<{ id: string; nombre: string }> }>({ checking: false, disponible: null, domosLibres: null, domos: [] });
+  const [disponibilidad, setDisponibilidad] = useState<{ checking: boolean; disponible: boolean | null; domosLibres: number | null; alternativas?: StayOption[]; domos: Array<{ id: string; nombre: string }> }>({ checking: false, disponible: null, domosLibres: null, domos: [] });
+  const [elegido, setElegido] = useState("");
+  const [revisionCupo, setRevisionCupo] = useState(0);
+  const domoElegido = disponibilidad.domos.find(domo => domo.id === elegido);
+  useBookingContact(entrada, salida, adultos, domoElegido?.nombre);
   const router = useRouter();
   // Pliegues de la ficha: cerrados por defecto. El desglose y el detalle de lo
   // que incluye la estadia no son necesarios para decidir, y en telefono
@@ -139,7 +145,7 @@ function DisponibilidadContent() {
   const [nochesPorServicio, setNochesPorServicio] = useState<Record<string, number>>({});
 
   const sinDisponibilidad = Boolean(entrada && salida && disponibilidad.disponible === false);
-  const ofertaDisponible = sinDisponibilidad ? null : resultado;
+  const ofertaDisponible = disponibilidad.disponible === true ? resultado : null;
 
   // Client data states
   const [nombre, setNombre] = useState("");
@@ -186,6 +192,7 @@ function DisponibilidadContent() {
   const mostrarCorreo = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (checkoutVisible) return;
     event.preventDefault();
+    trackEvent("booking_email_opened");
     setCheckoutAbierto(true);
   };
 
@@ -201,7 +208,7 @@ function DisponibilidadContent() {
   );
   const inicioFechasMedido = useRef(false);
   const finFechasMedido = useRef(false);
-  const cambiarFechas = (ingreso: string, partida: string, origen: "calendario" | "campo_fecha") => {
+  const cambiarFechas = (ingreso: string, partida: string, origen: "calendario" | "campo_fecha" | "alternativa") => {
     if (ingreso === entrada && partida === salida) return;
     setEntrada(ingreso);
     setSalida(partida);
@@ -278,7 +285,10 @@ function DisponibilidadContent() {
     }
   }, [entrada, salida]);
 
+  const visitaMedida = useRef(false);
   useEffect(() => {
+    if (visitaMedida.current) return;
+    visitaMedida.current = true;
     trackEvent("view_disponibilidad");
     if (fechasPrecargadas.current) trackEvent("booking_dates_prefilled");
     fetchServicios();
@@ -332,6 +342,7 @@ function DisponibilidadContent() {
 
   // Verificar disponibilidad REAL (un domo libre toda la estadía) al cambiar fechas/huéspedes
   useEffect(() => {
+    setElegido("");
     if (!entrada || !salida || salida <= entrada) {
       setDisponibilidad({ checking: false, disponible: null, domosLibres: null, domos: [] });
       return;
@@ -340,7 +351,7 @@ function DisponibilidadContent() {
     setDisponibilidad({ checking: true, disponible: null, domosLibres: null, domos: [] });
     const timer = setTimeout(async () => {
       try {
-        const params = new URLSearchParams({ from: entrada, to: salida, adultos: adultos.toString() });
+        const params = new URLSearchParams({ from: entrada, to: salida, adultos: adultos.toString(), cercanas: "1" });
         const res = await fetch(`/api/public/disponibilidad/rango?${params}`);
         const data = await res.json();
         if (cancelado) return;
@@ -352,6 +363,7 @@ function DisponibilidadContent() {
           disponible,
           domosLibres,
           domos,
+          alternativas: data.alternativas || [],
         });
         if (res.ok) {
           const searchKey = `${entrada}|${salida}|${adultos}`;
@@ -362,12 +374,14 @@ function DisponibilidadContent() {
               check_out: salida,
               guests: adultos,
               available: disponible,
+              nearby_options: data.alternativas?.length || 0,
               available_domes_count: domosLibres,
               available_dome_ids: domos.map((domo: { id: string }) => domo.id).join(","),
               available_dome_names: domos.map((domo: { nombre: string }) => domo.nombre).join(","),
             });
           }
         } else {
+          setError("No pudimos verificar el cupo. Vuelve a consultar tus fechas.");
           trackEvent("availability_check_failed", {
             stage: "availability_api",
             failure_reason: "http_error",
@@ -377,6 +391,7 @@ function DisponibilidadContent() {
       } catch (e) {
         if (!cancelado) {
           setDisponibilidad({ checking: false, disponible: null, domosLibres: null, domos: [] });
+          setError("No pudimos verificar el cupo. Vuelve a consultar tus fechas.");
           trackEvent("availability_check_failed", {
             stage: "availability_api",
             failure_reason: "network_or_parse_error",
@@ -386,7 +401,7 @@ function DisponibilidadContent() {
       }
     }, 400);
     return () => { cancelado = true; clearTimeout(timer); };
-  }, [fechaMinimaReserva, entrada, salida, adultos]);
+  }, [fechaMinimaReserva, entrada, salida, adultos, revisionCupo]);
 
   // Captura de lead pre-pago: apenas hay un email válido con fechas, se guarda el
   // contacto en leads_checkout. Si la persona no completa el pago, deja de ser un
@@ -504,6 +519,7 @@ function DisponibilidadContent() {
     if (!ofertaDisponible || disponibilidad.disponible !== true || typeof IntersectionObserver === "undefined") return;
 
     const price = resultsRef.current?.querySelector("[data-offer-total]");
+    const deposit = resultsRef.current?.querySelector("[data-offer-deposit]");
     const buttons = [botonPagoRef.current, botonPagoMovilRef.current];
     let priceSeen = false;
     let buttonSeen = false;
@@ -514,7 +530,9 @@ function DisponibilidadContent() {
         if (entry.target === price && !priceSeen) {
           priceSeen = true;
           trackEvent("booking_price_visible");
-        } else if (entry.target !== price && !buttonSeen) {
+        } else if (entry.target === deposit) {
+          trackEvent("booking_deposit_visible");
+        } else if (buttons.some(button => button === entry.target) && !buttonSeen) {
           buttonSeen = true;
           trackEvent("booking_payment_button_visible", {
             origen: entry.target === buttons[1] ? "barra_movil" : "ficha",
@@ -525,6 +543,7 @@ function DisponibilidadContent() {
     }, { threshold: 0.75 });
 
     if (price) observer.observe(price);
+    if (deposit) observer.observe(deposit);
     for (const button of buttons) {
       if (button) observer.observe(button);
     }
@@ -607,6 +626,7 @@ function DisponibilidadContent() {
           entrada,
           salida,
           adultos,
+          domo_id: domoElegido?.id,
           total: calcularTotalConServicios(),
           precio_original: resultado.precio_original,
           descuento_monto: resultado.descuento_aplicado?.monto || 0,
@@ -654,6 +674,7 @@ function DisponibilidadContent() {
       let data;
       try { data = JSON.parse(rawReserva); } catch { data = null; }
       if (!res.ok) {
+        if (res.status === 409) setRevisionCupo(v => v + 1);
         const errorMsg = data?.error || "No pudimos iniciar la reserva. Tus fechas se mantienen; intenta nuevamente.";
         throw new Error(errorMsg);
       }
@@ -843,7 +864,7 @@ function DisponibilidadContent() {
   const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
   const huespedesTexto = `${adultos} ${adultos === 1 ? "persona" : "personas"}`;
-  const whatsappReserva = "https://wa.me/56984643307?text=";
+
 
 
   return (
@@ -901,6 +922,23 @@ function DisponibilidadContent() {
               </header>
 
               <section className="bg-white p-5 lg:p-6 rounded-[2px] border border-[#1E1B16]/12 space-y-6">
+                <div className="space-y-2">
+                  <label htmlFor="booking-guests" className="dato text-[#5B5348] block cursor-pointer">¿Cuántos huéspedes?</label>
+                  <div className="relative">
+                    <select
+                      id="booking-guests"
+                      ref={huespedesRef}
+                      value={adultos}
+                      onChange={(e) => { setAdultos(Number(e.target.value)); trackEvent("booking_guests_changed", {guests:Number(e.target.value), origen:"calendario"}); }}
+                      className="w-full bg-white border border-[#1E1B16]/20 rounded-[2px] h-12 px-4 text-[15px] font-medium appearance-none focus:border-[#00ADEF] focus:ring-0 transition-colors outline-none text-[#1E1B16] cursor-pointer"
+                    >
+                      {[1, 2, 3, 4].map(n => (
+                        <option key={n} value={n} className="bg-white">{n} {n === 1 ? 'persona' : 'personas'}</option>
+                      ))}
+                    </select>
+                    <TriBullet className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none w-3 h-2.5 text-[#00ADEF] rotate-180" />
+                  </div>
+                </div>
                 <div className="space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <button type="button" onClick={enfocarCalendario} className="dato text-[#5B5348] text-left underline decoration-dotted underline-offset-4 focus-visible:outline-2 focus-visible:outline-[#00ADEF]">Selecciona tus fechas</button>
@@ -943,26 +981,6 @@ function DisponibilidadContent() {
                   />
                   </div>
                 </div>
-                <div className="h-px bg-[#1E1B16]/12" />
-
-                <div className="space-y-2">
-                  <label htmlFor="booking-guests" className="dato text-[#5B5348] block cursor-pointer">¿Cuántos huéspedes?</label>
-                  <div className="relative">
-                    <select
-                      id="booking-guests"
-                      ref={huespedesRef}
-                      value={adultos}
-                      onChange={(e) => setAdultos(Number(e.target.value))}
-                      className="w-full bg-white border border-[#1E1B16]/20 rounded-[2px] h-12 px-4 text-[15px] font-medium appearance-none focus:border-[#00ADEF] focus:ring-0 transition-colors outline-none text-[#1E1B16] cursor-pointer"
-                    >
-                      {[1, 2, 3, 4].map(n => (
-                        <option key={n} value={n} className="bg-white">{n} {n === 1 ? 'persona' : 'personas'}</option>
-                      ))}
-                    </select>
-                    <TriBullet className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none w-3 h-2.5 text-[#00ADEF] rotate-180" />
-                  </div>
-                </div>
-
               </section>
             </div>
           )}
@@ -1217,23 +1235,27 @@ function DisponibilidadContent() {
                     <p role="status" className="text-sm font-semibold">
                       {entrada < fechaMinimaReserva ? bookingCutoffMessage : "No hay un domo libre para toda tu estadía."}
                     </p>
+                    {Boolean(disponibilidad.alternativas?.length) && (
+                      <div className="mt-4 space-y-2">
+                        <p className="text-sm">Con cupo para {huespedesTexto}, por la misma cantidad de noches</p>
+                        {disponibilidad.alternativas?.map(option => (
+                          <button type="button" key={option.entrada} className="block w-full rounded border border-amber-300 bg-white p-3 text-left text-sm"
+                            onClick={() => { trackEvent("booking_alternative_selected"); cambiarFechas(option.entrada, option.salida, "alternativa"); }}>
+                            Del {option.entrada.split("-").reverse().join("/")} al {option.salida.split("-").reverse().join("/")} · <strong>${option.total.toLocaleString("es-CL")} total</strong>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     <div className="mt-3 flex flex-wrap items-center gap-3 text-sm font-semibold">
                       {!isMundialEvent && (
                         <button type="button" onClick={enfocarCalendario} className="min-h-11 rounded-[2px] bg-[#1E1B16] px-4 text-white">
                           Cambiar fechas
                         </button>
                       )}
-                      <a
-                        href={whatsappReserva + encodeURIComponent(
-                          `Hola, busco un domo para ${huespedesTexto} del ${entrada} al ${salida}. ¿Qué fechas alternativas tienen disponibles?`
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => trackEvent("click_whatsapp_reserva", { origen: "fechas_no_disponibles" })}
-                        className="inline-flex min-h-11 items-center underline underline-offset-4"
+                      <BookingWhatsAppLink origin="fechas_no_disponibles" alternatives className="inline-flex min-h-11 items-center underline underline-offset-4"
                       >
                         Consultar otras fechas por WhatsApp
-                      </a>
+                      </BookingWhatsAppLink>
                     </div>
                   </div>
                 )}
@@ -1246,15 +1268,15 @@ function DisponibilidadContent() {
                 {/* Un solo mensaje de error visible a la vez: aquí cuando aún no hay
                     resultado (errores de Webpay o de cálculo); junto al formulario
                     cuando ya se está reservando. */}
-                {error && !resultado && !sinDisponibilidad && (
+                {error && !ofertaDisponible && !sinDisponibilidad && (
                   <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-[2px] text-xs font-medium">
                     {error}
                   </div>
                 )}
 
-                {sinDisponibilidad ? null : !resultado ? (
+                {sinDisponibilidad ? null : !resultado || !ofertaDisponible ? (
                   <button
-                    onClick={calcularPrecio}
+                    onClick={() => { setRevisionCupo(v => v + 1); void calcularPrecio(); }}
                     disabled={loading || !entrada || !salida}
                     className={`${linkLine} disabled:opacity-30 disabled:cursor-not-allowed`}
                   >
@@ -1271,21 +1293,18 @@ function DisponibilidadContent() {
                       deposit={abonoHoy}
                     >
 
-                      {/* Escasez honesta: solo se muestra cuando la API confirma que quedan
-                          1 o 2 domos libres para la estadía completa. Nunca se inventa. */}
-                      {disponibilidad.disponible === true &&
-                        disponibilidad.domosLibres !== null &&
-                        disponibilidad.domosLibres > 0 &&
-                        disponibilidad.domosLibres <= 2 && (
-                          <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 rounded-[2px] text-sm font-medium animate-fade-in">
-                            <TriBullet className="w-2.5 h-2 text-amber-600 shrink-0" />
-                            <span>
-                              {disponibilidad.domosLibres === 1
-                                ? "Queda solo 1 domo libre para estas fechas."
-                                : `Quedan solo ${disponibilidad.domosLibres} domos libres para estas fechas.`}
-                            </span>
-                          </div>
-                        )}
+                      {disponibilidad.domos.length > 0 && (
+                        <details className="text-sm text-[#5B5348]">
+                          <summary className="cursor-pointer py-2">Con cupo: {disponibilidad.domos.map(d => d.nombre).join(", ")}</summary>
+                          <label className="block">Elige un domo si tienes preferencia
+                            <select className="mt-1 block min-h-11 w-full rounded border bg-white px-2" value={elegido}
+                              onChange={e => { setElegido(e.target.value); if (e.target.value) trackEvent("select_dome", {dome_id:e.target.value}); }}>
+                              <option value="">Cualquier domo disponible</option>
+                              {disponibilidad.domos.map(d => <option key={d.id} value={d.id}>{d.nombre}</option>)}
+                            </select>
+                          </label>
+                        </details>
+                      )}
 
                       {/* Client Data Form */}
                       <form
@@ -1534,21 +1553,12 @@ function DisponibilidadContent() {
             {!sinDisponibilidad && (
               <div className="bg-white rounded-[2px] border border-[#1E1B16]/15 p-5">
                 <p className="dato text-[#5B5348] mb-3">¿Prefieres reservar por WhatsApp?</p>
-                <a
-                  href={whatsappReserva + encodeURIComponent(
-                    entrada && salida
-                      ? `Hola, quiero reservar en TreePod del ${entrada} al ${salida} para ${huespedesTexto}.`
-                      : "Hola, quiero consultar disponibilidad en TreePod."
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent("click_whatsapp_reserva")}
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1fb958] text-[#1E1B16] font-semibold text-[15px] px-6 py-3 rounded-[2px] transition-colors"
+                <BookingWhatsAppLink origin="cotizacion" className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1fb958] text-[#1E1B16] font-semibold text-[15px] px-6 py-3 rounded-[2px] transition-colors"
                 >
                   Escríbenos por WhatsApp
-                </a>
+                </BookingWhatsAppLink>
                 <p className="text-[11px] text-gray-600 mt-2 leading-snug">
-                  Te respondemos rápido al +56 9 8464 3307 y confirmamos tu reserva por ese medio.
+                  Te atendemos en el +56 9 8464 3307.
                 </p>
               </div>
             )}
@@ -1587,7 +1597,7 @@ function DisponibilidadContent() {
                 disabled={reserving || disponibilidad.disponible === false}
                 className="shrink-0 relative z-0 inline-flex items-center justify-center gap-2 bg-[#00ADEF] hover:bg-[#0098d4] text-[#1E1B16] font-semibold text-sm px-5 py-2.5 rounded-[2px] transition-all after:absolute after:inset-0 after:rounded-[2px] after:border after:border-[#1E1B16] after:translate-x-1 after:translate-y-1 after:-z-10 after:transition-transform active:after:translate-x-0 active:after:translate-y-0 disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                {reserving ? <RefreshCw className="w-4 h-4 animate-spin" /> : disponibilidad.disponible === false ? "No disponible" : emailValido ? "Ir a Webpay" : "Ingresar correo"}
+                {reserving ? <RefreshCw className="w-4 h-4 animate-spin" /> : disponibilidad.disponible === false ? "No disponible" : "Ir a Webpay"}
               </button>
             </div>
           </div>

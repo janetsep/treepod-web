@@ -457,7 +457,7 @@ export default function DashboardAdmin() {
 
                 <BookingFunnel />
                 {analyticsAvailable && <div className="rounded-xl border border-sky-100 bg-sky-50 p-4 text-sm text-sky-900">
-                    Consultas de tinaja por WhatsApp (mes actual): <strong>{(analytics.eventUsers?.click_whatsapp_tinaja || 0).toLocaleString('es-CL')} usuarios</strong>. Son consultas, no reservas pagadas.
+                    Este mes hicieron clic en el enlace de WhatsApp de la tinaja <strong>{(analytics.eventUsers?.click_whatsapp_tinaja || 0).toLocaleString('es-CL')} usuarios</strong>.
                 </div>}
 
                 {/* FUENTES DE TRÁFICO */}

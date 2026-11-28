@@ -69,3 +69,14 @@ test('GA failure preserves verified payments and never becomes zero visitors; DB
 test('payment ledger is paginated beyond 500 attempts with no writes',async()=>{
   const r=route({pages:[Array.from({length:500},(_,i)=>attempt('test'+i)),[]]});await r.GET(new Request('https://example.invalid/api/admin/embudo'));assert.equal(r.reads(),2);
 });
+
+test('a native empty checkout click report preserves the other measured steps', async () => {
+  const result = await lib.fetchGaBookingFunnel({request:async ({data}) => {
+    if (data.funnel) throw Error('no sequence');
+    if (!data.dimensions) return {data:{kind:'analyticsData#runReport',metadata:{timeZone:'America/Santiago'}}};
+    return {data:{metricHeaders:[{name:'totalUsers'},{name:'eventCount'}],
+      rows:[{dimensionValues:[{value:'availability_checked'}],metricValues:[{value:'3'},{value:'4'}]}]}};
+  }},period);
+  assert.equal(result.reserve.users,0);
+  assert.equal(result.counts.availability_checked.users,3);
+});

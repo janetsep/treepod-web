@@ -1,5 +1,7 @@
 /** Read-only reporting. No guest identifiers or payment tokens leave the server. */
 export const FUNNEL_EVENTS = [
+  'view_home', 'booking_dates_started', 'booking_dates_completed', 'booking_guests_changed',
+  'booking_price_visible', 'booking_deposit_visible', 'booking_payment_button_visible', 'booking_email_opened', 'booking_alternative_selected',
   'view_disponibilidad', 'availability_checked', 'view_pricing_result',
   'click_reservar', 'click_reservar_sticky', 'reservation_created',
   'webpay_token_created', 'webpay_redirect_started', 'purchase',
@@ -8,6 +10,8 @@ export const FUNNEL_EVENTS = [
   'checkout_reservation_failed', 'checkout_webpay_failed', 'click_whatsapp_reserva',
 ] as const;
 export type GaReport = {
+  kind?: string;
+  rowCount?: number;
   dimensionHeaders?: {name: string}[];
   metricHeaders?: {name: string}[];
   rows?: {dimensionValues?: {value?: string}[]; metricValues?: {value?: string}[]}[];
@@ -97,6 +101,10 @@ export async function fetchGaBookingFunnel(client: ReportClient, period: Period)
   ]);
   if (events.status !== 'fulfilled' || buttons.status !== 'fulfilled') throw new Error('GA4 unavailable');
   for (const report of [events.value.data, buttons.value.data]) {
+    // GA4 omits headers on a successful empty report (e.g. no checkout clicks).
+    if (report.kind === 'analyticsData#runReport' && report.metadata?.timeZone &&
+        !report.metricHeaders && !report.rows?.length && !report.rowCount &&
+        !report.metadata.subjectToThresholding && !report.metadata.samplingMetadatas) continue;
     if (report.metricHeaders?.[0]?.name !== 'totalUsers' || report.metricHeaders?.[1]?.name !== 'eventCount') throw new Error('Invalid GA metrics');
     for (const row of report.rows || []) {
       for (const metric of row.metricValues || []) {

@@ -1,6 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
+import { bookingTraffic } from "../lib/analytics";
 import { usePathname } from "next/navigation";
+import { BookingContactProvider } from "./BookingContact";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import TopBar from "./TopBar";
@@ -10,6 +13,7 @@ import StickyReservar from "./StickyReservar";
 
 export default function AdminAwareLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
+    useEffect(() => { bookingTraffic(); }, [pathname]);
     const isAdmin = pathname?.startsWith("/admin");
     const isLogin = pathname?.startsWith("/login");
     const isMundialRoute = pathname?.startsWith("/mundial-mtb-nevados-chillan-2026");
@@ -21,7 +25,7 @@ export default function AdminAwareLayout({ children }: { children: React.ReactNo
 
     // Layout estándar del sitio web
     return (
-        <>
+        <BookingContactProvider>
             <RevealOnScroll />
             <TopBar />
             <Navbar />
@@ -29,6 +33,6 @@ export default function AdminAwareLayout({ children }: { children: React.ReactNo
             {children}
             <StickyReservar />
             <Footer />
-        </>
+        </BookingContactProvider>
     );
 }

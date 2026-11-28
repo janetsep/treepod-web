@@ -40,9 +40,13 @@ export default function BookingFunnel() {
   const ga=data?.ga;
   const payments=data?.payments;
   const steps=ga?[
+    ...([['view_home','Visitaron la portada'], ['booking_dates_started','Eligieron llegada'], ['booking_dates_completed','Completaron fechas'], ['booking_guests_changed','Cambiaron huéspedes']] as const)
+      .map(([key,label]) => ({label,value:ga.counts[key].users,events:ga.counts[key].events})),
     {label:'Abrieron disponibilidad',value:ga.counts.view_disponibilidad.users,events:ga.counts.view_disponibilidad.events},
     {label:'Consultaron fechas',value:ga.counts.availability_checked.users,events:ga.counts.availability_checked.events},
-    {label:'Vieron el precio',value:ga.counts.view_pricing_result.users,events:ga.counts.view_pricing_result.events},
+    {label:'Obtuvieron cotización',value:ga.counts.view_pricing_result.users,events:ga.counts.view_pricing_result.events},
+    ...([['booking_price_visible','Precio visible en pantalla'], ['booking_deposit_visible','Abono visible en pantalla'], ['booking_payment_button_visible','Botón de Webpay visible'], ['booking_alternative_selected','Eligieron fechas alternativas'], ['booking_email_opened','Abrieron el campo de correo']] as const)
+      .map(([key,label]) => ({label,value:ga.counts[key].users,events:ga.counts[key].events})),
     {label:'Presionaron Reservar',value:ga.reserve.users,events:ga.reserve.events},
     {label:'Salida hacia Webpay',value:ga.counts.webpay_redirect_started.users,events:ga.counts.webpay_redirect_started.events},
   ]:[];
@@ -104,7 +108,7 @@ export default function BookingFunnel() {
       <div className="p-5 bg-white rounded-xl border space-y-3"><h3 className="font-bold">Bloqueos detectados</h3><p className="text-xs text-gray-600">Detalle disponible desde la corrección del 17 de noviembre de 2026, una vez que GA4 lo procese. Cero no descarta bloqueos anteriores ni medición desactivada. Las categorías pueden compartir usuarios y no se suman.</p>
         {ga && <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-left border-b"><th className="py-2">Bloqueo</th><th className="text-right pl-4">Usuarios</th><th className="text-right pl-4">Veces</th></tr></thead><tbody>{ERRORS.map(([event,label])=><tr className="border-b border-gray-100" key={event}><td className="py-2 pr-3">{label}</td><td className="text-right pl-4">{count(ga.counts[event]?.users)}</td><td className="text-right pl-4">{count(ga.counts[event]?.events)}</td></tr>)}</tbody></table></div>}
         {ga && <p className="text-sm">Avisos generales al reservar (mezclan correo, disponibilidad y errores): {count(legacy?.users)} usuarios · {count(legacy?.events)} veces. No se suman a las categorías detalladas.</p>}
-        {ga && <p className="text-sm">Salida alternativa por WhatsApp: {count(ga.counts.click_whatsapp_reserva.users)} usuarios · {count(ga.counts.click_whatsapp_reserva.events)} clics. Son consultas; no prueban una reserva pagada.</p>}
+        {ga && <p className="text-sm">Salida alternativa por WhatsApp: {count(ga.counts.click_whatsapp_reserva.users)} usuarios · {count(ga.counts.click_whatsapp_reserva.events)} clics. Mide la apertura del enlace. La conversación y el pago requieren confirmación por separado.</p>}
       </div>
     </>}
   </section>;
