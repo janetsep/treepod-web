@@ -28,7 +28,8 @@ export default function NotForEveryone() {
               </span>
             </h2>
 
-            <div className="mt-10 lg:columns-2 lg:gap-10 text-base md:text-[17px] leading-relaxed text-[#1E1B16]/85 space-y-5 [&>p:first-child]:first-letter:font-display [&>p:first-child]:first-letter:text-6xl [&>p:first-child]:first-letter:float-left [&>p:first-child]:first-letter:mr-2 [&>p:first-child]:first-letter:leading-[0.8] [&>p:first-child]:first-letter:text-[#1E1B16]">
+            <p className="mt-5 text-base leading-relaxed md:hidden">Tu domo tiene baño privado, cocina equipada y WiFi Starlink. Las termas de Nevados de Chillán quedan a pocos minutos en auto.</p>
+            <div className="hidden md:block mt-10 lg:columns-2 lg:gap-10 text-base md:text-[17px] leading-relaxed text-[#1E1B16]/85 space-y-5 [&>p:first-child]:first-letter:font-display [&>p:first-child]:first-letter:text-6xl [&>p:first-child]:first-letter:float-left [&>p:first-child]:first-letter:mr-2 [&>p:first-child]:first-letter:leading-[0.8] [&>p:first-child]:first-letter:text-[#1E1B16]">
               <p>
                 <strong>A minutos de todo:</strong> despiertas en medio del bosque nativo y en pocos
                 minutos estás en las termas o las pistas de Nevados de Chillán.

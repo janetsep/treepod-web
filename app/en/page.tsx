@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         description:
             "Geodesic domes in the forest, 12 minutes from the slopes. Automatic pellet heating, Starlink Wi-Fi, direct booking.",
         url: "/en",
-        images: ["/images/hero/domonieve2.jpeg"],
+        images: ["/images/real/NODomoPrimavera.jpg"],
         locale: "en_US",
     },
 };
@@ -51,8 +51,8 @@ export default function EnglishSkiPage() {
     return (
         <div className="bg-white text-[#1E1B16] font-sans min-h-screen" lang="en">
             <CinematicSection
-                image="/images/hero/domonieve2.jpeg"
-                alt="TreePod geodesic dome covered in snow in Valle Las Trancas, Chile"
+                image="/images/real/NODomoPrimavera.jpg"
+                alt="TreePod geodesic dome among the trees in Valle Las Trancas, Chile"
                 eyebrow="Valle Las Trancas · Ñuble, Chile"
                 title={<>Sleep 12 minutes from the slopes, <span className="italic underline decoration-[#00ADEF] decoration-[3px] underline-offset-[8px]">in a warm dome in the forest</span></>}
                 text="TreePod is a 4-dome glamping in the native forest of Valle Las Trancas, on the road to Nevados de Chillán — one of South America's best-known powder destinations."
@@ -60,7 +60,7 @@ export default function EnglishSkiPage() {
                 titleAs="h1"
                 stat="4,9"
                 statCaption="209 reviews across all platforms"
-                photoCaption="Winter at TreePod, Valle Las Trancas"
+                photoCaption="Spring at TreePod, Valle Las Trancas"
             />
 
             <GeoDivider left="22%" />
@@ -99,11 +99,11 @@ export default function EnglishSkiPage() {
                     </figure>
                     <figure>
                         <div className="relative aspect-[4/3] rounded-[2px] overflow-hidden border border-[#1E1B16]/15">
-                            <Image src="/images/Galeria/domopiscinainvierno.jpg" alt="Aerial view of a TreePod dome in the snowy forest" fill sizes="(max-width: 768px) 50vw, 540px" className="object-cover" />
+                            <Image src="/images/real/domo-bajo-bosque.jpg" alt="TreePod dome among the trees" fill sizes="(max-width: 768px) 50vw, 540px" className="object-cover" />
                         </div>
                         <figcaption className="mt-2 flex items-center gap-2">
                             <span className="w-5 h-px bg-[#00ADEF]" aria-hidden="true" />
-                            <span className="caption-editorial">The domes from above, in winter</span>
+                            <span className="caption-editorial">A dome in the native forest</span>
                         </figcaption>
                     </figure>
                 </div>

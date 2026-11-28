@@ -45,7 +45,7 @@ export default function PaquetesPage() {
 
                         return {
                             ...s,
-                            image_url: displayImage || "/images/hero/domonieve2.jpeg",
+                            image_url: displayImage || "/images/real/NODomoPrimavera.jpg",
                             category: s.nombre.toLowerCase().includes('pack') ? 'Romance & Especial' :
                                 s.nombre.toLowerCase().includes('tinaja') ? 'Bienestar' :
                                     s.nombre.toLowerCase().includes('desayuno') || s.nombre.toLowerCase().includes('asado') ? 'Gastronomía' : 'Servicios'

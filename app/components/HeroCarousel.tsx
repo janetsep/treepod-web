@@ -15,11 +15,6 @@ const SLIDES = [
     position: "center 35%",
   },
   {
-    src: "/images/hero/domonieve2.jpeg",
-    alt: "Domo TreePod cubierto de nieve en el bosque de Valle Las Trancas",
-    position: "center",
-  },
-  {
     src: "/images/hero/domo-iluminado-noche.jpg",
     alt: "Domo iluminado al fondo del bosque nativo al anochecer",
     position: "center",

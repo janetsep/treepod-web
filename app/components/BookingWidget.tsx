@@ -161,7 +161,7 @@ export default function BookingWidget({ embedded = false }: { embedded?: boolean
               </div>
             </label>
 
-            <p id="hero-date-hint" role="status" aria-live="polite" className="col-span-2 text-[12px] leading-snug text-[#5B5348]">{dateHint}</p>
+            <p id="hero-date-hint" role="status" aria-live="polite" className="col-span-2 text-sm leading-snug text-[#5B5348]">{dateHint}</p>
 
             {/* Buscar: botón primario "sello de imprenta" */}
             <button
@@ -172,15 +172,14 @@ export default function BookingWidget({ embedded = false }: { embedded?: boolean
             </button>
           </div>
           {tarifaDesde !== null && (
-            <p className="mt-3 text-xs leading-snug text-[#5B5348]">
+            <p className="mt-3 text-sm leading-snug text-[#5B5348]">
               <strong className="text-[#1E1B16]">Desde ${tarifaDesde.toLocaleString("es-CL")} por noche</strong>
-              {" para 2 personas en estadías de 2 noches o más. También puedes consultar por 1 noche."}
+              {" para 2 personas al reservar 2 noches o más. Para 1 noche, consulta tus fechas."}
             </p>
           )}
 
-          <p className="text-[11px] text-gray-600 mt-3 leading-snug">
-            Elige tus fechas, revisa el precio al instante y confirma tu domo con el 50%. El saldo se
-            paga en el check-in.
+          <p className="text-sm text-[#5B5348] mt-2 leading-snug">
+            Reserva con el 50%. Paga el saldo al llegar.
           </p>
         </div>
       </div>

@@ -1027,7 +1027,7 @@ function DisponibilidadContent() {
                   } else if (s.nombre.toLowerCase().includes("almuerzo") || s.nombre.toLowerCase().includes("relajado") || s.nombre.toLowerCase().includes("aperitivo")) {
                       displayImage = "/images/wellness/Tinaja5.jpg";
                   } else if (!displayImage || displayImage === '') {
-                      displayImage = "/images/hero/domonieve2.jpeg";
+                      displayImage = "/images/real/NODomoPrimavera.jpg";
                   }
 
                   const isDinner = displayNombre.includes("Cena") || s.nombre.toLowerCase().includes("cena") || s.nombre.toLowerCase().includes("romántico") || s.nombre.toLowerCase().includes("almuerzo");

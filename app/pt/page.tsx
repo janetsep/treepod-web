@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         description:
             "Domos geodésicos no bosque, a 12 minutos das pistas. Aquecimento a pellet automático, Wi-Fi Starlink, reserva direta.",
         url: "/pt",
-        images: ["/images/hero/domonieve2.jpeg"],
+        images: ["/images/real/NODomoPrimavera.jpg"],
         locale: "pt_BR",
     },
 };
@@ -50,8 +50,8 @@ export default function PortugueseSkiPage() {
     return (
         <div className="bg-white text-[#1E1B16] font-sans min-h-screen" lang="pt">
             <CinematicSection
-                image="/images/hero/domonieve2.jpeg"
-                alt="Domo geodésico TreePod coberto de neve no Valle Las Trancas, Chile"
+                image="/images/real/NODomoPrimavera.jpg"
+                alt="Domo geodésico TreePod entre as árvores no Valle Las Trancas, Chile"
                 eyebrow="Valle Las Trancas · Ñuble, Chile"
                 title={<>Durma a 12 minutos das pistas, <span className="italic underline decoration-[#00ADEF] decoration-[3px] underline-offset-[8px]">em um domo aquecido no bosque</span></>}
                 text="O TreePod é um glamping de 4 domos no bosque nativo do Valle Las Trancas, na estrada para o Nevados de Chillán — um dos destinos de neve mais conhecidos da América do Sul."
@@ -59,7 +59,7 @@ export default function PortugueseSkiPage() {
                 titleAs="h1"
                 stat="4,9"
                 statCaption="209 avaliações em todas as plataformas"
-                photoCaption="Inverno no TreePod, Valle Las Trancas"
+                photoCaption="Primavera no TreePod, Valle Las Trancas"
             />
 
             <GeoDivider left="22%" />
@@ -98,11 +98,11 @@ export default function PortugueseSkiPage() {
                     </figure>
                     <figure>
                         <div className="relative aspect-[4/3] rounded-[2px] overflow-hidden border border-[#1E1B16]/15">
-                            <Image src="/images/Galeria/domopiscinainvierno.jpg" alt="Vista aérea de um domo TreePod no bosque nevado" fill sizes="(max-width: 768px) 50vw, 540px" className="object-cover" />
+                            <Image src="/images/real/domo-bajo-bosque.jpg" alt="Domo TreePod entre as árvores" fill sizes="(max-width: 768px) 50vw, 540px" className="object-cover" />
                         </div>
                         <figcaption className="mt-2 flex items-center gap-2">
                             <span className="w-5 h-px bg-[#00ADEF]" aria-hidden="true" />
-                            <span className="caption-editorial">Os domos vistos de cima, no inverno</span>
+                            <span className="caption-editorial">Um domo no bosque nativo</span>
                         </figcaption>
                     </figure>
                 </div>

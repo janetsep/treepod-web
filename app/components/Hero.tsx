@@ -2,14 +2,14 @@ import BookingWidget from "./BookingWidget";
 import GeoArc from "./deco/GeoArc";
 import HeroCarousel from "./HeroCarousel";
 
-// Portada de revista: carrusel de 3 fotos reales con fundido lento (ver
+// Portada de revista: carrusel de fotos reales con fundido lento (ver
 // HeroCarousel: solo la primera carga con prioridad, así el LCP sigue siendo el
 // de una sola imagen), masthead con los datos reales del lugar, titular
 // abajo-izquierda a sangre y la ficha de reserva como recorte de papel a la derecha.
 export default function Hero() {
   return (
     <section className="relative min-h-[100dvh] overflow-hidden bg-[#1E1B16] text-white">
-      {/* Portada: carrusel de 3 fotos reales con fundido lento. Solo la primera
+      {/* Portada: carrusel de fotos reales con fundido lento. Solo la primera
           carga con prioridad (LCP); las otras se montan después del primer
           pintado. Reemplaza al video, que pesaba 4,5 MB y no convencía. */}
       <HeroCarousel />
@@ -58,10 +58,10 @@ export default function Hero() {
               <span className="block italic text-[#00ADEF]">en el bosque de Las Trancas.</span>
             </h1>
             <p className="mt-3 max-w-xl text-base text-white/90 drop-shadow-[0_2px_12px_rgba(30,27,22,0.7)]">
-              Glamping para 1 a 4 personas por domo. Somos Janet y Jaime. Te esperamos en el Km 72.
+              Para 1 a 4 personas por domo.<span className="hidden md:inline"> Somos Janet y Jaime. Te esperamos en el Km 72.</span>
             </p>
             {/* Fila de confianza: sin repetir lo que ya dice la nota de la ficha */}
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-white/80 text-[12px] font-medium">
+            <div className="mt-4 hidden md:flex flex-wrap items-center gap-x-3 gap-y-1 text-white/80 text-[12px] font-medium">
               <span>Mejor precio directo</span>
               <span className="text-white/40" aria-hidden="true">
                 ·

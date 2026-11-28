@@ -14,19 +14,20 @@ interface GalleryImage {
     src: string;
     alt: string;
     aspect: Aspect;
+    caption?: string;
+    id?: string;
     objectPosition?: string;
 }
 
 const GALLERY_IMAGES: GalleryImage[] = [
     // --- DESTACADAS (Domo & Landscape) ---
+    { src: "/images/Galeria/sala-de-estar-y-comedor.webp", alt: "Pasarela de madera que lleva a la sala de estar y comedor con ventanales al bosque", caption: "Sala de estar y comedor", id: "sala-de-estar-y-comedor", aspect: "portrait" },
     { src: "/images/real/NOdomoaereo.jpeg", alt: "Vista aérea de los domos en el bosque de Las Trancas", aspect: "landscape" },
     { src: "/images/real/domo-bajo-bosque.jpg", alt: "Domo geodésico a ras del bosque nativo, entre robles y lupinos", aspect: "portrait" },
     { src: "/images/real/invernadero.jpg", alt: "Invernadero de vidrio con terraza en el bosque de TreePod", aspect: "landscape" },
     { src: "/images/real/NOdomo3Verano1.jpg", alt: "Domo TreePod en verano", aspect: "landscape" },
-    { src: "/images/hero/domonieve2.jpeg", alt: "Domo TreePod con nieve en invierno", aspect: "portrait" },
     { src: "/images/real/NOdomoaereo4.jpeg", alt: "Arquitectura geodésica integrada en la naturaleza", aspect: "landscape" },
     { src: "/images/Galeria/IMG_8980.JPG", alt: "Domo entre los robles al anochecer, con las primeras estrellas", aspect: "portrait", objectPosition: "center 30%" },
-    { src: "/images/Galeria/domoinvierno.jpeg", alt: "Domo a ras de suelo con su terraza, nevado en invierno", aspect: "landscape" },
     { src: "/images/Galeria/IMG_8984.JPG", alt: "Cielo estrellado sobre las copas del bosque", aspect: "landscape" },
 
     // --- EXPERIENCIA & WELLNESS ---
@@ -34,7 +35,6 @@ const GALLERY_IMAGES: GalleryImage[] = [
     { src: "/images/wellness/Tinaja3.jpeg", alt: "Tinaja privada al aire libre (servicio de temporada)", aspect: "landscape" },
     { src: "/images/wellness/Tinaja5.jpg", alt: "Tinaja en el bosque nativo de Las Trancas", aspect: "portrait" },
     { src: "/images/wellness/Tinaja1.jpg", alt: "Disfrute nocturno en tinaja de ciprés", aspect: "landscape" },
-    { src: "/images/Galeria/domopiscinainvierno.jpg", alt: "Domo a ras de suelo y piscina, en pleno invierno", aspect: "landscape" },
 
     // --- INTERIORES REALES ---
     { src: "/images/interiors/interior-domo-acogedor-89-2.jpg", alt: "Cama principal bajo la cúpula del domo, con el bosque alrededor", aspect: "landscape" },
@@ -65,8 +65,8 @@ export default function GaleriaPage() {
                 image="/images/real/NOdomoaereo.jpeg"
                 alt="Vista aérea de los domos TreePod en el bosque nativo de Las Trancas"
                 eyebrow="La vida en el bosque"
-                title={<>Imágenes reales de<br className="hidden md:block" /> tu próximo domo</>}
-                text="Sin modelos ni montajes. El bosque, la cama y el domo tal como los vas a vivir."
+                title="Galería TreePod"
+                text="Conoce los domos y los espacios que compartimos en el bosque."
                 ctaText="Ver disponibilidad"
                 ctaHref="/disponibilidad"
                 priority
@@ -76,9 +76,9 @@ export default function GaleriaPage() {
 
             <GeoDivider left="30%" />
 
-            <main className="py-16 md:py-24 bg-white">
+            <main className="py-8 md:py-24 bg-white">
                 {/* Cabecera editorial a la izquierda, con folio */}
-                <div className="mx-auto max-w-[1280px] px-5 md:px-10 mb-14 md:mb-20">
+                <div className="mx-auto max-w-[1280px] px-5 md:px-10 hidden md:block md:mb-20">
                     <SectionFolio num="N° 01" label="Galería TreePod" />
                     <div className="grid grid-cols-12 gap-x-4 md:gap-x-6">
                         <div className="col-span-12 lg:col-span-8">
@@ -89,7 +89,7 @@ export default function GaleriaPage() {
                                 </span>
                             </h2>
                             <p className="lead text-[#5B5348] max-w-2xl">
-                                Domos, bosque y los detalles de tu estadía, en fotos reales tomadas en TreePod.
+                                Un recorrido por los domos, el bosque y los espacios comunes.
                             </p>
                         </div>
                     </div>
@@ -98,8 +98,8 @@ export default function GaleriaPage() {
                 <section className="mx-auto max-w-[1280px] px-5 md:px-10">
                     {/* Muro de contactos: fotos rectas con pie de foto editorial */}
                     <div className="columns-1 md:columns-2 lg:columns-3 gap-5 space-y-8">
-                        {GALLERY_IMAGES.map((img, index) => (
-                            <figure key={index} className="break-inside-avoid">
+                        {GALLERY_IMAGES.map((img) => (
+                            <figure key={img.src} id={img.id} className="break-inside-avoid scroll-mt-28">
                                 <div
                                     className={`relative w-full overflow-hidden rounded-[2px] group
                                     ${img.aspect === 'portrait' ? 'aspect-[3/4]' :
@@ -116,7 +116,7 @@ export default function GaleriaPage() {
                                 </div>
                                 <figcaption className="mt-2 flex items-center gap-2">
                                     <span className="w-5 h-px bg-[#00ADEF]" aria-hidden="true" />
-                                    <span className="caption-editorial">{img.alt}</span>
+                                    <span className="caption-editorial">{img.caption ?? img.alt}</span>
                                 </figcaption>
                             </figure>
                         ))}
@@ -143,9 +143,6 @@ export default function GaleriaPage() {
                             </h2>
                         </div>
                         <div className="col-span-12 lg:col-span-5 lg:col-start-8 space-y-6">
-                            <p className="text-[#5B5348] text-base md:text-lg leading-relaxed">
-                                Nada de fotos de stock ni renders: lo que ves en estas fotos es exactamente lo que te espera cuando despiertes en el bosque.
-                            </p>
                             <p className="text-[#5B5348] text-base md:text-lg leading-relaxed">
                                 Elige tu fecha y reserva tu domo en el Valle Las Trancas.
                             </p>
