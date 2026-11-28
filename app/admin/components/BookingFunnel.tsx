@@ -77,7 +77,7 @@ export default function BookingFunnel() {
       <p className="text-xs text-gray-600">Cada etapa cuenta usuarios de GA4 por separado; una persona puede actuar varias veces o entrar por otra ruta. No sumamos usuarios entre botones. Reservar cuenta solo botones del formulario de disponibilidad, excluyendo consultas de servicios. “Salida hacia Webpay” registra el envío desde TreePod: no confirma que la pantalla de Transbank se haya cargado.</p>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="p-5 bg-white rounded-xl border space-y-3"><h3 className="font-bold">¿Dónde se detienen?</h3>
-          <p className="text-xs text-gray-600">Secuencia de los mismos usuarios: precio → Reservar → salida a Webpay → compra medida en GA4. Fechas y precio se consultan en paralelo, por eso las fechas se muestran arriba, sin imponerles un orden artificial.</p>
+          <p className="text-xs text-gray-600">El recorrido comienza cuando el sitio calcula una cotización. «Precio visible en pantalla» indica cuántos usuarios llegaron a tener el total a la vista. Después se miden el botón Reservar, la salida a Webpay y la compra en GA4.</p>
           {ga?.ordered ? <>
             {ga.ordered.map((step,i,arr)=><div key={step.id}>
               <div className="flex justify-between gap-2 text-sm"><span>{step.label}</span><strong>{count(step.users)}</strong></div>

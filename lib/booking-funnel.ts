@@ -55,7 +55,7 @@ const bookingButtonFilter = () => ({andGroup:{expressions:[
   {filter:{fieldName:'pagePath',stringFilter:{matchType:'EXACT',value:'/disponibilidad'}}},
 ]}});
 export const ORDERED_STEPS = [
-  {id: 'precio', label: 'Vieron precio', events: ['view_pricing_result']},
+  {id: 'precio', label: 'Obtuvieron cotización', events: ['view_pricing_result']},
   {id: 'reservar', label: 'Presionaron Reservar', events: ['click_reservar','click_reservar_sticky']},
   {id: 'webpay', label: 'Salida hacia Webpay', events: ['webpay_redirect_started']},
   {id: 'compra', label: 'Compra medida en GA4', events: ['purchase']},

@@ -32,9 +32,7 @@ const GALLERY_IMAGES: GalleryImage[] = [
 
     // --- EXPERIENCIA & WELLNESS ---
     { src: "/images/real/comidatreepod.jpg", alt: "Gastronomía local en la terraza", aspect: "landscape" },
-    { src: "/images/wellness/Tinaja3.jpeg", alt: "Tinaja privada al aire libre (servicio de temporada)", aspect: "landscape" },
-    { src: "/images/wellness/Tinaja5.jpg", alt: "Tinaja en el bosque nativo de Las Trancas", aspect: "portrait" },
-    { src: "/images/wellness/Tinaja1.jpg", alt: "Disfrute nocturno en tinaja de ciprés", aspect: "landscape" },
+    { src: "/images/wellness/Tinaja5.jpg", alt: "Tinaja de madera en la terraza, rodeada de bosque nativo", caption: "Tinaja en el bosque", id: "tinaja-en-el-bosque", aspect: "landscape" },
 
     // --- INTERIORES REALES ---
     { src: "/images/interiors/interior-domo-acogedor-89-2.jpg", alt: "Cama principal bajo la cúpula del domo, con el bosque alrededor", aspect: "landscape" },

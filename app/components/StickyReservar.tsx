@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { trackEvent } from "../lib/analytics";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -54,7 +55,10 @@ export default function StickyReservar() {
           visible ? "translate-y-0" : "translate-y-full"
         }`}
       >
-        <div
+        <Link
+          href="/disponibilidad#reservar"
+          tabIndex={visible ? 0 : -1}
+          onClick={() => trackEvent("booking_calendar_link_click", { origen: "barra_movil" })}
           className="bg-white/95 backdrop-blur border-t-2 border-[#00ADEF] px-4 py-2.5 flex items-center justify-between gap-3"
           style={{ paddingBottom: "calc(0.625rem + env(safe-area-inset-bottom))" }}
         >
@@ -80,13 +84,12 @@ export default function StickyReservar() {
               </div>
             )}
           </div>
-          <Link
-            href="/disponibilidad#reservar"
+          <span
             className="shrink-0 relative z-0 inline-flex items-center justify-center bg-[#00ADEF] hover:bg-[#0098d4] text-[#1E1B16] font-semibold text-sm px-5 py-2.5 rounded-[2px] transition-all after:absolute after:inset-0 after:rounded-[2px] after:border after:border-[#1E1B16] after:translate-x-1 after:translate-y-1 after:-z-10 after:transition-transform active:after:translate-x-0 active:after:translate-y-0"
           >
             Reservar
-          </Link>
-        </div>
+          </span>
+        </Link>
       </div>
 
       {/* DESKTOP: marcador de página al borde derecho, solo en la home */}

@@ -9,6 +9,7 @@ export type AnalyticsEventName =
   | "view_home"
   | "click_ver_disponibilidad_home"
   | "view_disponibilidad"
+  | "booking_calendar_link_click"
   | "booking_email_opened"
   | "booking_guests_changed"
   | "booking_home_quote_requested"
