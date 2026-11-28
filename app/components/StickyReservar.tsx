@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 // Embudo visible. MOBILE: barra-folio a todo el ancho (regla superior cyan, precio
 // en Fraunces tabular). DESKTOP: "marcador de página" vertical al borde derecho,
 // solo en la home. Misma lógica de siempre: fetch /api/tarifas y umbral scrollY>640.
-export default function StickyReservar() {
+export default function StickyReservar({hideOnMobile = false}: {hideOnMobile?: boolean}) {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   // Precio comercial canónico: el mismo endpoint que usa la ficha principal.
@@ -51,7 +51,7 @@ export default function StickyReservar() {
     <>
       {/* MOBILE: barra-folio a todo el ancho */}
       <div
-        className={`lg:hidden fixed inset-x-0 bottom-0 z-50 transition-transform duration-300 ${
+        className={`${hideOnMobile ? "hidden md:block" : ""} lg:hidden fixed inset-x-0 bottom-0 z-50 transition-transform duration-300 ${
           visible ? "translate-y-0" : "translate-y-full"
         }`}
       >

@@ -82,7 +82,7 @@ export default function Navbar() {
 
     return (
         <nav
-            className={`fixed left-0 w-full z-[100] transition-all duration-300 ${isNavbarSolid ? 'bg-white/90 backdrop-blur-xl shadow-lg py-3 border-b border-black/5' : 'bg-transparent py-6'}`}
+            className={`fixed left-0 w-full z-[100] transition-all duration-300 ${isNavbarSolid ? 'bg-white/90 backdrop-blur-xl shadow-lg py-3 border-b border-black/5' : pathname === '/' ? 'bg-transparent py-3 md:py-6' : 'bg-transparent py-6'}`}
             style={{ top: isScrolled ? 0 : `${topOffset}px` }}
         >
             <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
