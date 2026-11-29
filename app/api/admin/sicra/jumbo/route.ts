@@ -7,7 +7,7 @@ import { fetchAllPages } from "@/lib/fetch-all-pages";
 // consumo real). Guarda un historial de precios observados (manual o por captura
 // en navegador) para detectar cuándo algo está en oferta.
 
-export const jumboSearchUrl = (termino: string) =>
+const jumboSearchUrl = (termino: string) =>
   `https://www.jumbo.cl/busqueda?ft=${encodeURIComponent(termino)}`;
 
 // GET → lista de productos más usados con su última oferta observada.
