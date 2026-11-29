@@ -24,10 +24,12 @@ export default function MeasurementPreference() {
   function choose(allow:boolean) {
     try {document.cookie = preferenceCookie+'='+(allow?'allow':'deny')+'; Path=/; Max-Age=15552000'+(location.protocol==='https:'?'; SameSite=None; Secure':'; SameSite=Lax');} catch {setChoice('denied');setEdit(false);return;}
     if (!allow) {
-      const ticket = document.cookie.split(/;\s*/).find(c => c.startsWith('treepod_portada_v1='))?.split('=')[1];
-      if (ticket) {
-        void fetch('/api/portada/visita', {method:'DELETE', body:ticket, keepalive:true}).catch(() => {});
-        document.cookie = 'treepod_portada_v1=; Path=/; Max-Age=0';
+      for (const name of ['treepod_portada_v2', 'treepod_portada_v1']) {
+        const ticket = document.cookie.split(/;\s*/).find(c => c.startsWith(name+'='))?.split('=')[1];
+        if (ticket) {
+          void fetch('/api/portada/visita', {method:'DELETE', body:ticket, keepalive:true}).catch(() => {});
+          document.cookie = name+'=; Path=/; Max-Age=0';
+        }
       }
       // Remove first-party vendor IDs for both host-only and domain cookies.
       for (const cookie of document.cookie.split(';')) {
