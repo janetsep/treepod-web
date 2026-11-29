@@ -5,7 +5,7 @@ import {makeTicket,readTicket,bookingExposure} from '../../lib/home-experiment.t
 test('home arms persist only with a valid ticket and consent, excluding staff and previews', () => {
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'fixture-key';
   const ticket = makeTicket();
-  const cookie = 'treepod_portada_v2=' + ticket;
+  const cookie = 'treepod_portada_v3=' + ticket;
   const grant = 'treepod_medicion_v1=allow; ' + cookie;
   assert.deepEqual(bookingExposure(grant, 'guest'), readTicket(ticket));
   assert.match(readTicket(ticket).variant, /^[AB]$/);
@@ -29,13 +29,18 @@ test('the previous cut keeps late payments, the new cut starts its own cohort in
   const first = readTicket(old, 1);
   const current = makeTicket(first.variant);
   const cookie = 'treepod_medicion_v1=allow; treepod_portada_v1='+old;
-  const both = cookie+'; treepod_portada_v2='+current;
+  const both = cookie+'; treepod_portada_v3='+current;
   assert.equal(bookingExposure(cookie).edicion,1);
   assert.equal(bookingExposure(cookie, 'guest', 2),null);
   assert.equal(bookingExposure(both, 'guest', 1).id,first.id);
-  assert.equal(bookingExposure(both).edicion,2);
+  assert.equal(bookingExposure(both).edicion,3);
   assert.equal(bookingExposure(both).variant,first.variant);
   assert.notEqual(bookingExposure(both).id,first.id);
+  const middle = payload + '.' + createHmac('sha256','fixture-key').update('home-film-v2:'+payload).digest('base64url');
+  const oldAndMiddle = cookie+'; treepod_portada_v2='+middle;
+  assert.equal(bookingExposure(oldAndMiddle).edicion,2);
+  assert.equal(bookingExposure(oldAndMiddle, 'guest', 3),null);
+  assert.equal(bookingExposure(both+'; treepod_portada_v2='+middle).edicion,3);
   assert.equal(readTicket(old),null);
   assert.equal(readTicket(current,1),null);
 });

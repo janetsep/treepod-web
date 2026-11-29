@@ -1,9 +1,8 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { consentFrom } from './booking-attribution.mjs';
 
-export const cookieName = 'treepod_portada_v2';
-export const previousCookieName = 'treepod_portada_v1';
-type Edition = 1 | 2;
+import { currentEdition, editions, editionCookie } from './home-editions.mjs';
+type Edition = typeof editions[number];
 export const lifetime = 30 * 86400;
 
 function signature(payload: string, edition: Edition) {
@@ -16,14 +15,14 @@ export function makeTicket(previousArm?: 'A' | 'B') {
   let id = randomUUID();
   while (previousArm && armFor(id) !== previousArm) id = randomUUID();
   const payload = id + '.' + Math.floor(Date.now() / 1000);
-  return payload + '.' + signature(payload, 2);
+  return payload + '.' + signature(payload, currentEdition);
 }
 
 function armFor(id: string): 'A' | 'B' {
   return parseInt(id[0], 16) % 2 === 0 ? 'A' : 'B';
 }
 
-export function readTicket(value?: string, edition: Edition = 2) {
+export function readTicket(value?: string, edition: Edition = currentEdition) {
   if (!value || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.\d{10}\.[\w-]{43}$/.test(value)) return null;
   const [id, timestamp, mac] = value.split('.');
   const age = Date.now() / 1000 - Number(timestamp);
@@ -35,7 +34,9 @@ export function bookingExposure(cookie: string, traffic?: string, edition?: Edit
   if (consentFrom(cookie) !== 'granted' || (traffic && traffic !== 'guest') || /(?:^|;\s*)sb-[^=]+-auth-token(?:\.|=)/.test(cookie)) return null;
   const cookies = cookie.split(/;\s*/);
   const value = (name: string) => cookies.find(s => s.startsWith(name + '='))?.slice(name.length + 1);
-  if (edition === 1) return readTicket(value(previousCookieName), 1);
-  const current = readTicket(value(cookieName));
-  return current || (edition === 2 ? null : readTicket(value(previousCookieName), 1));
+  for (const round of edition ? [edition] : editions) {
+    const exposure = readTicket(value(editionCookie(round)), round);
+    if (exposure) return exposure;
+  }
+  return null;
 }

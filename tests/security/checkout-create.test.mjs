@@ -115,7 +115,7 @@ test('checkout links only the consenting guest to their actual signed home assig
   const ticket=experiment.makeTicket();
   for (const [choice,traffic,linked] of [['allow','guest',true],['deny','guest',false],['allow','test',false]]) {
     const h=handler([domes,empty,empty,{data:{id:reservation}},empty,{error:null}]);
-    const response=await h.post({...body,booking_traffic:traffic},'treepod_medicion_v1='+choice+'; treepod_portada_v2='+ticket);
+    const response=await h.post({...body,booking_traffic:traffic},'treepod_medicion_v1='+choice+'; treepod_portada_v3='+ticket);
     assert.equal(response.status,200);
     assert.equal(h.calls.find(c=>c.method==='insert').args[0].metadata.portada_visita_v1,linked?experiment.readTicket(ticket).id:undefined);
     assert(!(await response.text()).includes(experiment.readTicket(ticket).id));

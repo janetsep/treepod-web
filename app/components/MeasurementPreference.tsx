@@ -1,4 +1,5 @@
 'use client';
+import { editions, editionCookie } from '@/lib/home-editions.mjs';
 import {useEffect, useState} from 'react';
 import {usePathname} from 'next/navigation';
 import Script from 'next/script';
@@ -24,7 +25,7 @@ export default function MeasurementPreference() {
   function choose(allow:boolean) {
     try {document.cookie = preferenceCookie+'='+(allow?'allow':'deny')+'; Path=/; Max-Age=15552000'+(location.protocol==='https:'?'; SameSite=None; Secure':'; SameSite=Lax');} catch {setChoice('denied');setEdit(false);return;}
     if (!allow) {
-      for (const name of ['treepod_portada_v2', 'treepod_portada_v1']) {
+      for (const name of editions.map(editionCookie)) {
         const ticket = document.cookie.split(/;\s*/).find(c => c.startsWith(name+'='))?.split('=')[1];
         if (ticket) {
           void fetch('/api/portada/visita', {method:'DELETE', body:ticket, keepalive:true}).catch(() => {});
