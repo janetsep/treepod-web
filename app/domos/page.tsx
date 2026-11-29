@@ -184,45 +184,13 @@ export default function DomosPage() {
                     {/* Block A: Dormitorio / Descanso */}
                     <div className="grid grid-cols-12 gap-x-4 md:gap-x-6 gap-y-10 items-center">
                         <div className="col-span-12 md:col-span-7">
-                            <div className="grid grid-cols-2 grid-rows-2 gap-2 h-[420px] md:h-[500px]">
-                                <div className="col-span-2 row-span-1 relative group overflow-hidden rounded-[2px]">
-                                    <Image
-                                        src="/images/EquipamientoParaTuEstadia/interior-domo-acogedor-21-3.jpg"
-                                        alt="Interior del domo TreePod, cama con vista panorámica al bosque"
-                                        fill
-                                        placeholder="blur"
-                                        blurDataURL={imageBlurDataURL}
-                                        sizes="(max-width: 768px) 100vw, 50vw"
-                                        className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                                    />
-                                </div>
-                                <div className="col-span-1 row-span-1 relative group overflow-hidden rounded-[2px]">
-                                    <Image
-                                        src="/images/EquipamientoParaTuEstadia/interior-domo-acogedor-75-2.jpg"
-                                        alt="Vista amplia del interior del domo con camas en dos niveles y ventanal al bosque"
-                                        fill
-                                        placeholder="blur"
-                                        blurDataURL={imageBlurDataURL}
-                                        sizes="(max-width: 768px) 50vw, 25vw"
-                                        className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                                    />
-                                </div>
-                                <div className="col-span-1 row-span-1 relative group overflow-hidden rounded-[2px]">
-                                    <Image
-                                        src="/images/interiors/interior-domo-acogedor-89-2.jpg"
-                                        alt="Interior acogedor del domo TreePod"
-                                        fill
-                                        placeholder="blur"
-                                        blurDataURL={imageBlurDataURL}
-                                        sizes="(max-width: 768px) 50vw, 25vw"
-                                        className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                                    />
-                                </div>
-                            </div>
-                            <p className="mt-2 flex items-center gap-2">
-                                <span className="w-5 h-px bg-[#00ADEF]" aria-hidden="true" />
-                                <span className="caption-editorial">Interior del domo, cama con vista al bosque</span>
-                            </p>
+                            <figure className="col-span-12 md:col-span-6">
+                            <video controls muted playsInline preload="none" width={1080} height={916}
+                                className="block w-full h-auto" poster="/images/hero/fotografias-profesionales-treepod.jpg"
+                                aria-label="El interior del domo y lo que incluye la estadía">
+                                <source src="/videos/fotografias-profesionales-treepod.mp4" type="video/mp4" />
+                            </video>
+                        </figure>
                         </div>
                         <div className="col-span-12 md:col-span-5 space-y-6">
                             <p className="flex items-baseline gap-3">
