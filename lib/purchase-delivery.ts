@@ -6,7 +6,7 @@ import {validClientId} from './booking-attribution.mjs';
 
 export async function auditWebpayPurchase(r: Parameters<typeof confirmedPurchase>[0] & {
   ga_client_id?: string; email?: string; metadata?: {measurement_consent?:string;ga_client_id?:string;ga_session_id?:number;analytics_test?:boolean}
-}, revoked=false) {
+}, revoked=false, userAgent?: string | null) {
   const sale=confirmedPurchase(r);
   const client=validClientId(r.ga_client_id || r.metadata?.ga_client_id);
   const base={reserva_id:r.id,transaction_id:r.id,valor:Number(r.total),monto_abonado:Number(r.monto_pagado),cliente_vinculado:Boolean(client)};
@@ -26,8 +26,8 @@ export async function auditWebpayPurchase(r: Parameters<typeof confirmedPurchase
     try {
       if (destino==='ga4') result=await trackServerPurchase({transaction_id:r.id,value:base.valor,currency:'CLP',client_id:client,session_id:r.metadata?.ga_session_id});
       else {
-        const sent=await trackMetaConversion({transaction_id:r.id,value:base.valor,currency:'CLP',email:r.email});
-        result=sent.success?{status:'http_accepted'}:{status:'failed',reason:'meta_delivery_unconfirmed'};
+        result=await trackMetaConversion({transaction_id:r.id, value:base.valor, paymentAmount:base.monto_abonado,
+          currency:'CLP', email:r.email, userAgent});
       }
     } catch {result={status:'failed',reason:'transport_error_or_timeout'};}
     const saved=await supabaseAdmin.from('analytics_entregas').update({estado:result.status,detalle:result.reason??null,

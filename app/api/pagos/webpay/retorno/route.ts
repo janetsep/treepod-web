@@ -52,7 +52,7 @@ async function handleReturn(req: Request) {
 
         try {
           await auditWebpayPurchase({...reserva,total:result.total,estado:'pagado',monto_pagado:result.monto},
-            !consentAtReturn);
+            !consentAtReturn, req.headers.get('user-agent'));
         } catch {console.error('PURCHASE_AUDIT_UNAVAILABLE',{reservaId:reserva.id});}
 
         // 💾 Registrar conversión en Supabase (conversiones table)

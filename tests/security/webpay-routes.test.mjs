@@ -31,7 +31,7 @@ function route(name, rows, rpcResult={data:null,error:null}) {
     '@/lib/booking-attribution.mjs':attribution,
     './booking-attribution.mjs':attribution,
     '@/lib/server-analytics':{trackServerPurchase:async()=>{effects.push('ga4');return {status:'http_accepted'};}},
-    '@/lib/meta-capi':{trackMetaConversion:async()=>{effects.push('meta');return {success:true}}},
+    '@/lib/meta-capi':{trackMetaConversion:async()=>{effects.push('meta');return {status:'http_accepted'}}},
     '@/lib/track-conversion':{recordConversion:mockEffect,extractClientInfo:()=>({})},
   };
   const delivery={};
@@ -86,6 +86,25 @@ test('confirmed first callback audits delivery without changing the payment redi
   assert.equal(audit.valor,145000);
   assert.equal(audit.monto_abonado,72500);
 });
+test('replaying the same paid Webpay return by GET and POST sends Meta only once', async () => {
+  const paid = {data:{...reservation,total:570000,metadata:{measurement_consent:'granted'}}};
+  const lookup = () => [{data:{reserva_id:id}}, paid, {data:[]}];
+  const rpc = {data:{status:'registered', repetido:false, monto:285000, total:570000}};
+  const r = route('retorno', [...lookup(), {error:null}, {error:null}, {error:null}, ...lookup(), ...lookup()], rpc);
+  const url = 'https://domostreepod.cl/api/pagos/webpay/retorno';
+  const token = 'qa_webpay_token_123';
+  const headers = {cookie:'treepod_medicion_v1=allow','user-agent':'SyntheticBrowser/1.0'};
+  for (const method of ['GET','POST','GET']) {
+    const request = method==='GET' ? new Request(url+'?token_ws='+token,{headers})
+      : new Request(url,{method, headers, body:new URLSearchParams({token_ws:token})});
+    const response = await r.handler[method](request);
+    assert.equal(new URL(response.headers.get('location')).searchParams.get('status'),'SUCCESS');
+    rpc.data.repetido = true;
+  }
+  assert.equal(r.effects.filter(e => e==='meta').length, 1);
+  assert.equal(r.calls.filter(c => c[0]==='analytics_entregas' && c[1]==='insert' && c[2].destino==='meta').length, 1);
+});
+
 test('test callback is excluded from GA4 while the authorized payment still succeeds',async()=>{
   const r=route('retorno',[{data:{reserva_id:id}},{data:{...reservation,total:500}},{data:[]},{error:null},{error:null},{error:null},{error:null}],
     {data:{status:'registered',repetido:false,monto:250,total:500}});

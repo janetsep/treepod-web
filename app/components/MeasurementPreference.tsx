@@ -52,7 +52,9 @@ export default function MeasurementPreference() {
     window.dispatchEvent(new Event('treepod:consent'));
     if (!allow && choice==='granted') location.reload();
   }
-  const enabled=choice==='granted' && bookingTraffic()==='guest';
+  // Only the payment callback can report a purchase. Old receipt links may carry payment details.
+  const isReceipt = /^\/confirmacion\/?$/.test(path ?? '');
+  const enabled=choice==='granted' && !isReceipt && bookingTraffic()==='guest';
   return <>
     {enabled && <Script id="treepod-measurement-tags" strategy="afterInteractive">{`
       window.dataLayer=window.dataLayer||[];
