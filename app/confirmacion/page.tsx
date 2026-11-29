@@ -6,6 +6,7 @@ import Stepper from '../components/Stepper';
 import TriBullet from '../components/deco/TriBullet';
 import GeoArc from '../components/deco/GeoArc';
 import { btnPrimary, linkLine } from '../components/deco/cta';
+import { trackEvent } from '../lib/analytics';
 import GuestForm from '../components/GuestForm';
 
 // Las fechas llegan como 'YYYY-MM-DD'. new Date('YYYY-MM-DD') las interpreta como
@@ -242,14 +243,7 @@ function ConfirmacionContent() {
                     <a
                         href="https://wa.me/56984643307?text=Hola,%20tengo%20una%20consulta%20sobre%20mi%20reserva"
                         className={`${linkLine} !text-sm`}
-                        onClick={() => {
-                            if (typeof window !== 'undefined') {
-                                (window as any).dataLayer?.push({
-                                    event: 'whatsapp_click',
-                                    page_location: 'confirmacion'
-                                });
-                            }
-                        }}
+                        onClick={() => trackEvent('whatsapp_click', { page_location: 'confirmacion' })}
                     >
                         ¿Dudas? Escríbenos por WhatsApp <span aria-hidden="true">→</span>
                     </a>

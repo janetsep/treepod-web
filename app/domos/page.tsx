@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import CinematicSection from "../components/CinematicSection";
+import { measurementAllowed } from "../../lib/booking-attribution.mjs";
+import { bookingTraffic } from "../lib/analytics";
 import TourVideo from "../components/TourVideo";
 import SectionFolio from "../components/SectionFolio";
 import TriBullet from "../components/deco/TriBullet";
@@ -48,7 +50,7 @@ export default function DomosPage() {
     const [price1Night, setPrice1Night] = useState<string | null>(null);
     useEffect(() => {
         // Disparar evento view_item_list a GA4
-        if (typeof window !== 'undefined') {
+        if (measurementAllowed() && bookingTraffic() === 'guest') {
             const analyticsWindow = window as Window & { dataLayer?: Array<Record<string, unknown>> };
             analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
             analyticsWindow.dataLayer.push({

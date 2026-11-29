@@ -46,18 +46,19 @@ async function handleReturn(req: Request) {
         // optimizan a la baja. Lo que se le cobra al cliente NO cambia: cambia
         // solo la cifra con la que los anuncios deciden a quien mostrarse.
         const valorVenta = Number(result.total);
+        const consentAtReturn = consentFrom(req.headers.get('cookie') || '') === 'granted';
         const purchase = confirmedPurchase({...reserva, estado: 'pagado',
           monto_pagado: result.monto, numero_transaccion: token});
 
         try {
           await auditWebpayPurchase({...reserva,total:result.total,estado:'pagado',monto_pagado:result.monto},
-            consentFrom(req.headers.get('cookie') || '') === 'denied');
+            !consentAtReturn);
         } catch {console.error('PURCHASE_AUDIT_UNAVAILABLE',{reservaId:reserva.id});}
 
         // 💾 Registrar conversión en Supabase (conversiones table)
         // Esto permite análisis histórico y atribución
         try {
-          if (purchase) await recordConversion({
+          if (purchase && consentAtReturn && reserva.metadata?.measurement_consent === 'granted') await recordConversion({
             transaction_id: reserva.id,
             reserva_id: reserva.id,
             value: valorVenta,
@@ -71,7 +72,6 @@ async function handleReturn(req: Request) {
             utm_term: reserva.utm_term || undefined,
             conversion_timestamp: new Date().toISOString()
           });
-          console.log("💾 Conversión registrada en Supabase para análisis");
         } catch (conversionError) {
           console.error("CONVERSION_RECORD_FAILED");
         }

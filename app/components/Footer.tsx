@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import Logo from "./Logo";
+import MeasurementPreference from "./MeasurementPreference";
 import GeoDivider from "./deco/GeoDivider";
 import GeoArc from "./deco/GeoArc";
 import TriBullet from "./deco/TriBullet";
@@ -137,6 +138,7 @@ export default function Footer() {
                             <Link href="/terminos" className="hover:text-[#00ADEF] transition-colors">Términos</Link>
                         </div>
                     </div>
+                    <MeasurementPreference />
                 </div>
             </div>
         </footer>

@@ -77,7 +77,7 @@ test('create does not disclose other reservations and never returns an unbound t
 test('confirmed first callback audits delivery without changing the payment redirect',async()=>{
   const r=route('retorno',[{data:{reserva_id:id}},{data:{...reservation,total:145000,ga_client_id:"123.456",metadata:{measurement_consent:"granted"}}},{data:[]},{error:null},{error:null},{error:null},{error:null}],
     {data:{status:'registered',repetido:false,monto:72500,total:145000}});
-  const response=await r.handler.GET(new Request('https://domostreepod.cl/api/pagos/webpay/retorno?token_ws=synthetic_token_123'));
+  const response=await r.handler.GET(new Request('https://domostreepod.cl/api/pagos/webpay/retorno?token_ws=synthetic_token_123',{headers:{cookie:'treepod_medicion_v1=allow'}}));
   assert.equal(new URL(response.headers.get('location')).searchParams.get('status'),'SUCCESS');
   assert.equal(r.effects.filter(e=>e==='ga4').length,1);
   const audit=r.calls.find(c=>c[0]==='analytics_entregas'&&c[1]==='insert')[2];
@@ -97,10 +97,10 @@ test('test callback is excluded from GA4 while the authorized payment still succ
 });
 
 test('missing consent or original visitor is visible per destination without blocking the receipt',async()=>{
- for(const [consent,idValue,reason,meta] of [['granted',null,'original_client_id_missing',1],['denied','100.200','consent_not_granted',0],['unknown',null,'consent_not_granted',0]]){
+ for(const [consent,idValue,reason,meta,cookie='allow'] of [['granted',null,'original_client_id_missing',1],['denied','100.200','consent_not_granted',0],['unknown',null,'consent_not_granted',0],['granted','100.200','consent_not_granted',0,'deny'],['granted','100.200','consent_not_granted',0,'']]){
    const rows=[{data:{reserva_id:id}},{data:{...reservation,total:570000,metadata:{measurement_consent:consent},ga_client_id:idValue}},{data:[]},{error:null},{error:null},{error:null}];
    const r=route('retorno',rows,{data:{status:'registered',repetido:false,monto:285000,total:570000}});
-   const res=await r.handler.POST(new Request('https://domostreepod.cl/api/pagos/webpay/retorno',{method:'POST',body:new URLSearchParams({token_ws:'synthetic_token_123'})}));
+   const res=await r.handler.POST(new Request('https://domostreepod.cl/api/pagos/webpay/retorno',{method:'POST',headers:cookie?{cookie:'treepod_medicion_v1='+cookie}:{},body:new URLSearchParams({token_ws:'synthetic_token_123'})}));
    assert.equal(new URL(res.headers.get('location')).searchParams.get('status'),'SUCCESS');
    const audit=r.calls.find(c=>c[0]==='analytics_entregas'&&c[1]==='insert'&&c[2].destino==='ga4')[2];
    assert.equal(audit.detalle,reason);assert.equal(audit.transaction_id,id);

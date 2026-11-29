@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Fraunces, Figtree } from 'next/font/google';
 import './globals.css';
-import MeasurementPreference from './components/MeasurementPreference';
 import { Suspense } from 'react';
 import AdminAwareLayout from './components/AdminAwareLayout';
 import AuthRecoveryRedirect from './components/AuthRecoveryRedirect';
@@ -81,7 +80,6 @@ export default function RootLayout({
         <AdminAwareLayout>
           {children}
         </AdminAwareLayout>
-        <MeasurementPreference />
         {/* Clarity se carga una sola vez desde GTM-KFDWNCT (etiqueta 63).
             Proyecto vigente: vbv05w93w9, Domos Treepod. */}
 
