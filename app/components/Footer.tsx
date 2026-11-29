@@ -20,7 +20,7 @@ export default function Footer() {
             </div>
             <GeoArc className="absolute bottom-0 right-0 w-[420px] max-w-[70vw] text-[#00ADEF]/12 pointer-events-none" />
 
-            <div className="relative mx-auto max-w-[1280px] px-5 md:px-10 pt-14 pb-10">
+            <div className="relative mx-auto max-w-[1280px] px-5 md:px-10 pt-14 pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-10">
                 {/* Cierre editorial */}
                 <p className="font-display italic text-[clamp(2rem,5vw,3.5rem)] leading-tight text-[#F7F3EC] mb-14">
                     Nos vemos en el bosque.
