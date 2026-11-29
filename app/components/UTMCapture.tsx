@@ -1,90 +1,38 @@
 'use client';
+import {useEffect} from 'react';
+import {useSearchParams} from 'next/navigation';
+import {campaignFields,measurementAllowed} from '../../lib/booking-attribution.mjs';
+import {captureGaIdentity} from '../lib/analytics';
 
-import { useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
-
-export interface UTMParams {
-  utm_source?: string;
-  utm_medium?: string;
-  utm_campaign?: string;
-  utm_content?: string;
-  utm_term?: string;
-  // Identificadores de clic del anuncio. Sin ellos no se pueden subir
-  // conversiones offline a Google Ads / Meta: las reservas que cierran por
-  // WhatsApp quedan invisibles para el algoritmo.
-  gclid?: string;
-  fbclid?: string;
+export interface UTMParams {utm_source?:string;utm_medium?:string;utm_campaign?:string;utm_content?:string;utm_term?:string;gclid?:string;fbclid?:string}
+const key='treepod_campaign_v1';
+function read():{fields?:UTMParams;landing?:string;clickAt?:string} {
+  if (!measurementAllowed()) return {};
+  try {const row=JSON.parse(localStorage.getItem(key)||'null');return row?.until>Date.now()?row:{};} catch {return {};}
 }
-
-const STORAGE_KEY = 'treepod_utms';
-const LANDING_KEY = 'treepod_landing_page';
-const TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 dias
-
-function setWithExpiry(key: string, value: string) {
-  localStorage.setItem(key, JSON.stringify({ value, expiry: Date.now() + TTL_MS }));
+export function getStoredUTMs():UTMParams & {click_id_captured_at?:string} {
+  const row=read();
+  return {...row.fields,...(row.clickAt?{click_id_captured_at:row.clickAt}:{})};
 }
-
-function getWithExpiry(key: string): string | null {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return null;
-    const { value, expiry } = JSON.parse(raw);
-    if (Date.now() > expiry) { localStorage.removeItem(key); return null; }
-    return value;
-  } catch { return null; }
-}
-
-export function getStoredUTMs(): UTMParams {
-  if (typeof window === 'undefined') return {};
-  try {
-    const stored = getWithExpiry(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : {};
-  } catch { return {}; }
-}
-
-export function getStoredLandingPage(): string | null {
-  if (typeof window === 'undefined') return null;
-  return getWithExpiry(LANDING_KEY);
-}
-
+export function getStoredLandingPage() {return read().landing || null;}
 export default function UTMCapture() {
-  const searchParams = useSearchParams();
-
-  useEffect(() => {
-    try {
-      if (!getWithExpiry(LANDING_KEY)) {
-        setWithExpiry(LANDING_KEY, window.location.pathname + window.location.search);
+  const search=useSearchParams();
+  useEffect(()=>{
+    function capture() {
+      if (!measurementAllowed() || location.pathname.startsWith('/admin')) return;
+      const current=read();
+      const fields:UTMParams=campaignFields(Object.fromEntries(new URLSearchParams(location.search)));
+      // Keep a tagged arrival together; an untagged navigation preserves it.
+      // The quote's own return link is navigation within this journey.
+      const internalQuote=fields.utm_source==='cotizacion' && fields.utm_medium==='email' && !fields.gclid && !fields.fbclid;
+      if (!current.landing || (Object.keys(fields).length && !(internalQuote && Object.keys(current.fields||{}).length))) {
+        const sameClick = (fields.gclid || fields.fbclid) && fields.gclid===current.fields?.gclid && fields.fbclid===current.fields?.fbclid;
+        const clickAt = fields.gclid || fields.fbclid ? (sameClick && current.clickAt || new Date().toISOString()) : undefined;
+        try {localStorage.setItem(key,JSON.stringify({landing:location.pathname, fields,clickAt,until:Date.now()+30*86400000}));} catch {}
       }
-    } catch {}
-
-    const utmKeys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
-    const incoming: UTMParams = {};
-    utmKeys.forEach((key) => {
-      const value = searchParams.get(key);
-      if (value) incoming[key as keyof UTMParams] = value;
-    });
-
-    // El etiquetado automático de Google Ads agrega SOLO gclid, sin utm_*: por eso
-    // hasta ahora el 95% de las reservas llegaba sin ninguna atribución.
-    const gclid = searchParams.get('gclid') || undefined;
-    const fbclid = searchParams.get('fbclid') || undefined;
-
-    if (Object.keys(incoming).length === 0 && !gclid && !fbclid) return;
-
-    const existing = getStoredUTMs();
-    // Los utm mantienen el primer contacto (no se pisan). El id de clic, en cambio,
-    // se actualiza siempre: la conversión se atribuye al último clic del anuncio.
-    const merged: UTMParams = Object.keys(existing).length > 0 ? { ...existing } : { ...existing, ...incoming };
-    if (gclid) merged.gclid = gclid;
-    if (fbclid) merged.fbclid = fbclid;
-
-    try {
-      setWithExpiry(STORAGE_KEY, JSON.stringify(merged));
-      if (window.dataLayer) {
-        window.dataLayer.push({ event: 'utm_captured', ...merged, source: 'glamping_ecosystem' });
-      }
-    } catch {}
-  }, [searchParams]);
-
+      void captureGaIdentity();
+    }
+    capture();window.addEventListener('treepod:consent',capture);return ()=>window.removeEventListener('treepod:consent',capture);
+  },[search]);
   return null;
 }

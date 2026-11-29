@@ -56,14 +56,14 @@ export async function recordConversion(data: ConversionRecord) {
             .single();
 
         if (error) {
-            console.error('❌ Error registrando conversión en Supabase:', error.message);
+            console.error('CONVERSION_RECORD_FAILED', error.code);
             throw error;
         }
 
         console.log(`✅ Conversión registrada: ${data.transaction_id} (${data.value} ${data.currency})`);
         return result;
     } catch (error) {
-        console.error('🔥 Critical error in recordConversion:', error);
+        console.error('CONVERSION_RECORD_UNAVAILABLE');
         throw error;
     }
 }

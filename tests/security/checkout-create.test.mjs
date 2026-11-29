@@ -1,3 +1,4 @@
+import * as attribution from '../../lib/booking-attribution.mjs';
 import * as dates from '../../lib/booking-date-selection.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,6 +30,7 @@ function handler(rows,price=190000) {
   };
   const mocks={
     '@/lib/booking-date-selection':dates,
+    '@/lib/booking-attribution.mjs':attribution,
     'next/server':{NextResponse:{json:Response.json}},
     '@/lib/supabase-admin':{supabaseAdmin:client},
     '@/lib/whatsapp-alert':{sendWhatsAppAlert:async()=>{throw Error('Unexpected notification');}},
@@ -39,7 +41,7 @@ function handler(rows,price=190000) {
   const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
   const exports={};
   vm.runInNewContext(code,{exports,require:key=>{assert(key in mocks,`Unexpected import ${key}`);return mocks[key];},Response,Date,Intl,Set,Map,console:{log(){},warn(){},error(){}},process:{env:{NODE_ENV:'production'}}});
-  return {calls,post:payload=>exports.POST(new Request('https://domostreepod.cl/api/reservas/crear',{method:'POST',body:JSON.stringify(payload)}))};
+  return {calls,post:(payload,cookie='')=>exports.POST(new Request('https://domostreepod.cl/api/reservas/crear',{method:'POST',headers:{cookie},body:JSON.stringify(payload)}))};
 }
 
 test('email-only checkout works with the existing schema fallback and preserves the quoted total',async()=>{
@@ -92,4 +94,16 @@ test('explicit dome is honored and never substituted if it becomes occupied', as
   const busy = handler([stock,empty,{data:[{domo_id:other.id}],error:null}]);
   assert.equal((await busy.post({...body,domo_id:other.id})).status,409);
   assert.equal(busy.calls.some(c=>c.method === 'insert'),false);
+});
+
+test('real checkout stores only permitted attribution and never returns it',async()=>{
+  for(const [cookie,client,expected] of [['treepod_medicion_v1=allow','123.456','123.456'],['treepod_medicion_v1=allow','invalid',null],['treepod_medicion_v1=deny','123.456',null],['','123.456',null]]){
+    const h=handler([domes,empty,empty,{data:{id:reservation}},empty,{error:null}]);
+    const response=await h.post({...body,ga_client_id:client,ga_session_id:1250,gclid:'synthetic-click',utm_campaign:'spring'},cookie);
+    assert.equal(response.status,200);
+    const row=h.calls.find(c=>c.method==='insert').args[0];
+    assert.equal(row.ga_client_id,expected);
+    assert.equal(Boolean(row.gclid),cookie.endsWith('allow'));
+    assert(!JSON.stringify(await response.json()).includes('synthetic-click'));
+  }
 });

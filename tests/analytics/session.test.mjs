@@ -1,3 +1,6 @@
+import {beforeEach,afterEach} from 'node:test';
+beforeEach(()=>{globalThis.document={cookie:'treepod_medicion_v1=allow'};});
+afterEach(()=>{delete globalThis.document;});
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {getGaSessionId} from '../../app/lib/analytics.ts';

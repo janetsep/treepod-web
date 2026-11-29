@@ -104,7 +104,7 @@ export default function GuestForm({ reservaId, initialData, onSave }: GuestFormP
             </div>
 
             <p className="text-[12px] leading-relaxed text-[#5B5348]">
-                La confirmación se enviará a <strong className="text-[#1E1B16]">{formData.email}</strong>.
+                Usaremos el correo que ingresaste al reservar.
             </p>
 
             {error && (

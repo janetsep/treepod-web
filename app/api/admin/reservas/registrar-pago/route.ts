@@ -1,3 +1,4 @@
+import {markDeliveryForReview} from "@/lib/purchase-delivery";
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getVerifiedAdmin } from "@/lib/admin-auth";
@@ -34,6 +35,9 @@ export async function POST(request: Request) {
             const message = known[error.message];
             if (!message) console.error("Pago manual no persistido", error.code);
             return NextResponse.json({ error: message || "No se pudo guardar el pago completo. Puedes reintentar la misma operación." }, { status: message ? 409 : 500 });
+        }
+        if (!data.repetido && metodo === 'transferencia' && Number(data.monto_pagado)===montoNum) {
+            await markDeliveryForReview(reservaId, Number(data.saldo)+montoNum, montoNum, 'verified_transfer');
         }
         if (!data.repetido) {
             const { data: r } = await supabaseAdmin.from("reservas")

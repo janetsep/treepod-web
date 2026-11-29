@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import { Fraunces, Figtree } from 'next/font/google';
 import './globals.css';
-import Script from 'next/script';
+import MeasurementPreference from './components/MeasurementPreference';
 import { Suspense } from 'react';
 import AdminAwareLayout from './components/AdminAwareLayout';
 import AuthRecoveryRedirect from './components/AuthRecoveryRedirect';
-import DebugGTM from './components/DebugGTM';
+
 import UTMCapture from './components/UTMCapture';
 import JsonLdSchemas from './components/JsonLdSchemas';
 
@@ -55,13 +55,6 @@ export const metadata: Metadata = {
   // Sin twitter:*, X/Twitter usa los og:* de cada página, que sí son correctos.
 };
 
-// Apply the same boundary before loading third-party tags on a fresh document.
-const externalMeasurementAllowed = `(function(){
-  if (!['domostreepod.cl','www.domostreepod.cl'].includes(location.hostname) ||
-      /^\\/admin(?:\\/|$)/.test(location.pathname) || new URLSearchParams(location.search).get('prueba_reserva') === '1') return false;
-  try { return !sessionStorage.getItem('treepod_booking_traffic'); } catch { return true; }
-})()`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -74,51 +67,7 @@ export default function RootLayout({
     // --font-display quedaba vacía y todos los .display-*/.folio/h1-h6 caían en
     // silencio a Figtree.
     <html lang="es" suppressHydrationWarning className={`${playfair.variable} ${inter.variable}`}>
-      <head>
-
-        {/* Google Tag Manager - Base Code */}
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`
-            if (${externalMeasurementAllowed}) (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-KFDWNCT');
-          `}
-        </Script>
-
-        {/* GTM configura GA4 una sola vez (etiqueta 42) y mide page_view.
-            Otro config con send_page_view:false puede suprimir esas visitas. */}
-
-        {/* Meta Pixel - Tracking Conversiones */}
-        <Script id="meta-pixel" strategy="afterInteractive">
-          {`
-            if (${externalMeasurementAllowed}) {
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '2854221251389085');
-            fbq('track', 'PageView');
-            }
-          `}
-        </Script>
-      </head>
       <body suppressHydrationWarning className="antialiased">
-        {/* Google Tag Manager (noscript) - Fallback */}
-        {process.env.TREEPOD_BOOKING_PREVIEW !== '1' && <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-KFDWNCT"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>}
-
         {/* UTM Capture — captura parámetros de campaña al llegar al sitio */}
         <Suspense fallback={null}>
           <UTMCapture />
@@ -129,10 +78,10 @@ export default function RootLayout({
 
         {/* AdminAwareLayout gestiona la UI según la ruta (Admin vs Web) */}
         <AuthRecoveryRedirect />
-        {process.env.NODE_ENV === 'development' && process.env.TREEPOD_BOOKING_PREVIEW !== '1' && <DebugGTM enabled={true} />}
         <AdminAwareLayout>
           {children}
         </AdminAwareLayout>
+        <MeasurementPreference />
         {/* Clarity se carga una sola vez desde GTM-KFDWNCT (etiqueta 63).
             Proyecto vigente: vbv05w93w9, Domos Treepod. */}
 

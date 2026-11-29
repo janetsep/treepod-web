@@ -80,7 +80,7 @@ export async function trackMetaConversion(
     const event: MetaConversionEvent = {
         event_name: 'Purchase',
         event_time: now,
-        event_id: `${data.transaction_id}_${now}`, // Unique ID for deduplication
+        event_id: data.transaction_id, // Unique ID for deduplication
         custom_data: {
             value: data.value,
             currency: data.currency,
@@ -110,6 +110,7 @@ export async function trackMetaConversion(
     try {
         const response = await fetch(url, {
             method: 'POST',
+            signal: AbortSignal.timeout(5000),
             headers: {
                 'Content-Type': 'application/json',
             },
@@ -120,26 +121,12 @@ export async function trackMetaConversion(
         });
 
         if (!response.ok) {
-            const errorData = await response.json();
-            console.error('❌ Meta CAPI Error:', errorData);
-            return {
-                success: false,
-                error: `Meta API Error: ${response.statusText}`,
-                response: errorData
-            };
+            return {success:false,error:'upstream_error'};
         }
-
-        const result = await response.json();
-        console.log(`✅ Meta CAPI: Conversión registrada (${data.transaction_id}) por $${data.value}`);
-        console.log('📊 Meta CAPI Response:', result);
-
-        return { success: true, response: result };
-    } catch (error) {
-        console.error('🔥 Meta CAPI Critical Error:', error);
-        return {
-            success: false,
-            error: `Critical error: ${error instanceof Error ? error.message : String(error)}`
-        };
+        const result=await response.json();
+        return {success: result.events_received === 1};
+    } catch {
+        return {success:false,error:'transport_error'};
     }
 }
 

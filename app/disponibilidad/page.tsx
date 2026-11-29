@@ -11,7 +11,7 @@ import Image from "next/image";
 import { format } from "date-fns";
 import { useEffect, useEffectEvent, useState, Suspense, useRef } from "react";
 import { supabase } from "@/lib/supabase";
-import { getGaClientId, getGaSessionId, trackEvent, trackEventAndWait } from "../lib/analytics";
+import { bookingTraffic, captureGaIdentity, trackEvent, trackEventAndWait } from "../lib/analytics";
 import { getStoredUTMs } from '../components/UTMCapture';
 import { RefreshCw } from "lucide-react";
 import Stepper from '../components/Stepper';
@@ -428,7 +428,7 @@ function DisponibilidadContent() {
           fecha_inicio: entrada,
           fecha_fin: salida,
           total: calcularTotalConServicios() || null,
-          landing_page: typeof window !== "undefined" ? window.location.pathname + window.location.search : null,
+          landing_page: typeof window !== "undefined" ? window.location.pathname : null,
           ...utms,
         }),
       }).catch(() => { /* fire-and-forget: nunca interrumpe la reserva */ });
@@ -640,8 +640,8 @@ function DisponibilidadContent() {
           apellido: apellido.trim(),
           email: email.trim().toLowerCase(),
           telefono: telefono.trim(),
-          ga_client_id: getGaClientId(),
-          ga_session_id: await getGaSessionId(),
+          booking_traffic: bookingTraffic(),
+          ...(await captureGaIdentity()),
           ...utms, // ← NUEVO: expande utm_source, utm_medium, utm_campaign, etc.
           servicios: Array.from(serviciosSeleccionados).map(id => {
             const s = servicios.find(srv => srv.id === id);

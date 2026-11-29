@@ -1,3 +1,4 @@
+import {measurementAllowed,validClientId} from '../../lib/booking-attribution.mjs';
 export type AnalyticsEventName =
   | "click_service_details"
   | "checkout_email_missing"
@@ -186,7 +187,7 @@ export function trackEvent(
   eventName: AnalyticsEventName,
   params?: Record<string, unknown>
 ) {
-  if (typeof window === "undefined" || internalEvent(eventName)) return;
+  if (typeof window === "undefined" || internalEvent(eventName) || !measurementAllowed()) return;
 
   // La cola existe aunque GTM todavía esté descargándose.
   googleTag();
@@ -226,7 +227,7 @@ export function trackEventAndWait(
   params?: Record<string, unknown>,
   esperaMaxMs = 800
 ): Promise<void> {
-  if (typeof window === "undefined" || internalEvent(eventName)) return Promise.resolve();
+  if (typeof window === "undefined" || internalEvent(eventName) || !measurementAllowed()) return Promise.resolve();
 
   window.dataLayer = window.dataLayer || [];
   return new Promise<void>((resolve) => {
@@ -252,68 +253,28 @@ export function trackEventAndWait(
   });
 }
 
-/** Devuelve el client_id que GA4 ya asignó al navegador (_ga=GA1.1.x.y). */
-export function getGaClientId(): string | undefined {
-  if (typeof document === "undefined") return undefined;
-  const gaCookie = document.cookie
-    .split("; ")
-    .find((cookie) => cookie.startsWith("_ga="))
-    ?.split("=")
-    .slice(1)
-    .join("=");
-
-  if (!gaCookie) return undefined;
-  const parts = gaCookie.split(".");
-  return parts.length >= 4 ? parts.slice(-2).join(".") : undefined;
-}
-
-/** Ask the Google tag for the active session; never guess its cookie format. */
-export function getGaSessionId(): Promise<number | undefined> {
-  const measurementId = gaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
-  if (typeof window === 'undefined' || !measurementId) {
-    return Promise.resolve(undefined);
-  }
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => resolve(undefined), 300);
-    try {
-      googleTag()('get', measurementId, 'session_id', (value: unknown) => {
-        clearTimeout(timer);
-        const sessionId = Number(value);
-        resolve(Number.isSafeInteger(sessionId) && sessionId > 0 ? sessionId : undefined);
-      });
-    } catch {
-      clearTimeout(timer);
-      resolve(undefined);
-    }
+function readGaField(field: 'client_id'|'session_id'): Promise<unknown> {
+  const destination = gaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
+  if (!measurementAllowed() || !destination || typeof window === 'undefined') return Promise.resolve(undefined);
+  return new Promise(resolve=>{
+    const timer=setTimeout(()=>resolve(undefined),400);
+    try {googleTag()('get',destination,field,(value: unknown)=>{clearTimeout(timer);resolve(value);});}
+    catch {clearTimeout(timer);resolve(undefined);}
   });
 }
-
-/** Envía solo la conversión de Ads; GA4 recibe `purchase` desde el servidor. */
-export function trackGoogleAdsPurchase(data: {
-  transactionId: string;
-  value: number;
-}) {
-  if (typeof window === "undefined") return false;
-  const sendTo = process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_SEND_TO;
-  if (!sendTo) {
-    console.warn("Google Ads: falta NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_SEND_TO");
-    return false;
-  }
-
-  const dedupeKey = `treepod_google_ads_purchase_${data.transactionId}`;
+export async function getGaSessionId() {
+  const value=Number(await readGaField('session_id'));
+  return Number.isSafeInteger(value) && value>0 ? value : undefined;
+}
+export async function captureGaIdentity() {
+  if (!measurementAllowed() || bookingTraffic() !== 'guest') return {};
+  const [fromTag,session]=await Promise.all([readGaField('client_id'),getGaSessionId()]);
+  if (!measurementAllowed()) return {};
+  const cookie=document.cookie.match(/(?:^|;\s*)_ga=GA\d+\.\d+\.(\d+\.\d+)(?:;|$)/)?.[1];
+  let client=validClientId(fromTag) || validClientId(cookie);
   try {
-    if (localStorage.getItem(dedupeKey)) return false;
-  } catch { /* La deduplicación de Ads conserva transaction_id como respaldo. */ }
-
-  window.dataLayer = window.dataLayer || [];
-  googleTag()("event", "conversion", {
-    send_to: sendTo,
-    value: data.value,
-    currency: "CLP",
-    transaction_id: data.transactionId,
-  });
-  try {
-    localStorage.setItem(dedupeKey, new Date().toISOString());
-  } catch { /* Algunos navegadores bloquean storage; Ads deduplica transaction_id. */ }
-  return true;
+    if (client) sessionStorage.setItem('treepod_ga_client_v1',client);
+    else client=validClientId(sessionStorage.getItem('treepod_ga_client_v1'));
+  } catch {}
+  return {ga_client_id:client,ga_session_id:session};
 }

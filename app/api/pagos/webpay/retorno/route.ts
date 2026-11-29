@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { NotificationService } from "@/services/NotificationService";
 import { confirmedPurchase } from '@/lib/purchase-policy';
-import { trackServerPurchase } from "@/lib/server-analytics";
-import { trackMetaConversion } from "@/lib/meta-capi";
-import { recordConversion, extractClientInfo } from "@/lib/track-conversion";
+import { auditWebpayPurchase } from "@/lib/purchase-delivery";
+import {consentFrom} from "@/lib/booking-attribution.mjs";
+import {recordConversion} from "@/lib/track-conversion";
 import { createWebpayProvider, resolveWebpayReturn } from "@/lib/webpay-provider";
 
 async function handleReturn(req: Request) {
@@ -49,84 +49,31 @@ async function handleReturn(req: Request) {
         const purchase = confirmedPurchase({...reserva, estado: 'pagado',
           monto_pagado: result.monto, numero_transaccion: token});
 
-        // 🎯 Lógica de Medición de Servidor (GA4 Measurement Protocol)
-        // Se ejecuta ANTES del redirect para asegurar que el dato se envíe si el usuario cierra la pestaña
         try {
-          const delivery = purchase ? await trackServerPurchase({
-            transaction_id: token || reserva.id,
-            value: valorVenta,
-            currency: 'CLP',
-            client_id: reserva.ga_client_id || undefined,
-            session_id: reserva.metadata?.ga_session_id,
-            check_in: reserva.fecha_inicio,
-            check_out: reserva.fecha_fin,
-            guests: reserva.adultos,
-            dome_id: reserva.domo_id,
-            dome_name: reserva.domos?.nombre,
-            items: [{
-              item_id: reserva.domo_id || 'reserva_treepod',
-              item_name: reserva.domos?.nombre || 'Reserva TreePod',
-              price: valorVenta,
-              quantity: 1
-            }]
-          }) : {status: 'excluded' as const, reason: 'test_or_invalid_reservation'};
-          const {error: auditError} = await supabaseAdmin.from('analytics_entregas').upsert({
-            reserva_id: reserva.id, destino: 'ga4', transaction_id: token,
-            valor: valorVenta, monto_abonado: Number(result.monto),
-            estado: delivery.status, detalle: delivery.reason ?? null,
-            cliente_vinculado: Boolean(reserva.ga_client_id),
-            actualizado_en: new Date().toISOString(),
-          }, {onConflict: 'reserva_id,destino'});
-          if (auditError) console.error('GA4_DELIVERY_AUDIT_FAILED', {reservaId: reserva.id});
-        } catch (analyticsError) {
-          console.error("⚠️ Error disparando medición de servidor:", analyticsError);
-        }
-
-        // 📊 Meta Conversions API (CAPI) - CRÍTICO para Meta Ads optimization
-        // Envía conversión directamente a Meta para que pueda optimizar las campañas
-        try {
-          const clientInfo = extractClientInfo(Object.fromEntries(req.headers));
-          await trackMetaConversion({
-            transaction_id: token || reserva.id,
-            value: valorVenta,
-            currency: 'CLP',
-            content_name: 'Reserva TreePod',
-            content_ids: ['reserva_treepod'],
-            num_items: 1,
-            email: reserva.email,
-            first_name: reserva.nombre,
-            last_name: reserva.apellido,
-            event_source_url: `${baseUrl}/confirmacion`,
-            ...clientInfo
-          });
-          console.log("🎯 Meta CAPI: Conversión enviada para optimización de anuncios");
-        } catch (metaError) {
-          console.error("⚠️ Error enviando a Meta CAPI:", metaError);
-        }
+          await auditWebpayPurchase({...reserva,total:result.total,estado:'pagado',monto_pagado:result.monto},
+            consentFrom(req.headers.get('cookie') || '') === 'denied');
+        } catch {console.error('PURCHASE_AUDIT_UNAVAILABLE',{reservaId:reserva.id});}
 
         // 💾 Registrar conversión en Supabase (conversiones table)
         // Esto permite análisis histórico y atribución
         try {
-          const clientInfo = extractClientInfo(Object.fromEntries(req.headers));
           if (purchase) await recordConversion({
-            transaction_id: token || reserva.id,
+            transaction_id: reserva.id,
             reserva_id: reserva.id,
             value: valorVenta,
             currency: 'CLP',
             conversion_type: 'purchase',
-            source: reserva.utm_source || 'direct',
+            source: reserva.utm_source || 'unknown',
             utm_source: reserva.utm_source || undefined,
             utm_medium: reserva.utm_medium || undefined,
             utm_campaign: reserva.utm_campaign || undefined,
             utm_content: reserva.utm_content || undefined,
             utm_term: reserva.utm_term || undefined,
-            user_agent: clientInfo.user_agent,
-            ip_address: clientInfo.ip_address,
             conversion_timestamp: new Date().toISOString()
           });
           console.log("💾 Conversión registrada en Supabase para análisis");
         } catch (conversionError) {
-          console.error("⚠️ Error registrando conversión en Supabase:", conversionError);
+          console.error("CONVERSION_RECORD_FAILED");
         }
 
         // Disparar Email de Bienvenida (Conserjería Digital)
@@ -151,7 +98,7 @@ async function handleReturn(req: Request) {
             );
             console.log("📧 Email de bienvenida enviado exitosamente");
           } catch (emailError) {
-            console.error("⚠️ Error enviando email de bienvenida:", emailError);
+            console.error("WELCOME_MAIL_FAILED");
           }
         } else {
           console.warn("⚠️ No se pudo enviar email de bienvenida: email no disponible en la reserva", {
@@ -189,7 +136,7 @@ async function handleReturn(req: Request) {
           });
           console.log("📅 Reserva web sincronizada con Google Calendar");
         } catch (calErr) {
-          console.error("⚠️ Error sincronizando reserva web con Google Calendar:", calErr);
+          console.error("CALENDAR_SYNC_FAILED");
         }
 
       } catch (error) {
@@ -200,9 +147,6 @@ async function handleReturn(req: Request) {
 
     const redirectUrl = new URL('/confirmacion',baseUrl);
     redirectUrl.searchParams.set('reserva_id',reserva.id);
-    redirectUrl.searchParams.set('amount',String(result.monto));
-    redirectUrl.searchParams.set('valor_venta',String(result.total));
-    redirectUrl.searchParams.set('transaction_id',token);
     redirectUrl.searchParams.set('status','SUCCESS');
     return NextResponse.redirect(redirectUrl,303);
   } catch {

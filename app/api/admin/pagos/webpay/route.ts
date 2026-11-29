@@ -1,3 +1,4 @@
+import {markDeliveryForReview} from "@/lib/purchase-delivery";
 import {getVerifiedAdmin} from '@/lib/admin-auth';
 import {supabaseAdmin} from '@/lib/supabase-admin';
 import {createWebpayProvider} from '@/lib/webpay-provider';
@@ -25,6 +26,7 @@ export async function POST(request:Request) {
     const receipt=await createWebpayProvider().status(attempt.token);
     const {data:result,error:saveError}=await supabaseAdmin.rpc('confirmar_webpay_atomico',{p_token:attempt.token,p_respuesta:receipt});
     if(saveError || !result) return Response.json({error:'No se pudo registrar el resultado. No solicites otro pago.'},{status:503});
+    if(result.status==='registered' && !result.repetido) await markDeliveryForReview(reserva_id,Number(result.total),Number(result.monto),'recovered_webpay');
     await supabaseAdmin.from('admin_access_logs').insert({email:admin.email,action:'webpay_reviewed',details:JSON.stringify({reserva_id,status:result.status})});
     return Response.json({status:result.status},{headers:{'Cache-Control':'private, no-store'}});
   } catch {

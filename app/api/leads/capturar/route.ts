@@ -1,3 +1,4 @@
+import {reservationAttribution} from '@/lib/booking-attribution.mjs';
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
@@ -12,6 +13,7 @@ import { supabaseAdmin } from "@/lib/supabase-admin";
 export async function POST(req: Request) {
     try {
         const body = await req.json();
+    const attr: Record<string, any> = reservationAttribution(body,req.headers.get("cookie"));
         const email = String(body.email || "").trim().toLowerCase();
         // Leads sin fechas: lead magnets (guía, alerta de nieve).
         const esGuia = ["guia-las-trancas", "alerta-nieve"].includes(body.utm_content);
@@ -57,22 +59,22 @@ export async function POST(req: Request) {
             fecha_fin,
             total: body.total ?? null,
             completed: false,
-            utm_source: body.utm_source || null,
-            utm_medium: body.utm_medium || null,
-            utm_campaign: body.utm_campaign || null,
-            utm_content: body.utm_content || null,
-            utm_term: body.utm_term || null,
-            landing_page: body.landing_page || null,
-            session_id: body.session_id || null,
+            utm_source: attr.utm_source || null,
+            utm_medium: attr.utm_medium || null,
+            utm_campaign: attr.utm_campaign || null,
+            utm_content: esGuia ? body.utm_content : attr.utm_content || null,
+            utm_term: attr.utm_term || null,
+            landing_page: attr.metadata.measurement_consent === "granted" && /^\/[a-z0-9/-]{0,100}$/i.test(body.landing_page || "") ? body.landing_page : null,
+            session_id: null,
             // Con esto, una reserva que después se cierra por WhatsApp todavía se
             // puede atribuir al anuncio que la originó (conversión offline).
-            gclid: body.gclid || null,
-            fbclid: body.fbclid || null,
+            gclid: attr.gclid || null,
+            fbclid: attr.fbclid || null,
         });
 
         if (error) {
-            console.warn("⚠️ leads/capturar:", error.message);
-            return NextResponse.json({ error: error.message }, { status: 500 });
+            console.warn("LEAD_SAVE_FAILED",error.code);
+            return NextResponse.json({ error: "No pudimos guardar la consulta" }, { status: 500 });
         }
 
         return NextResponse.json({ success: true });

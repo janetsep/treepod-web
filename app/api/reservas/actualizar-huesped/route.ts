@@ -85,7 +85,7 @@ export async function POST(req: Request) {
       .update(updateData)
       .eq("id", reservaId)
       .eq("estado", "pagado")
-      .select("id, nombre, apellido, email, telefono")
+      .select("id")
       .single();
 
     if (updateError || !actualizada) {

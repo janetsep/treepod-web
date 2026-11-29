@@ -12,19 +12,22 @@ export async function GET(request: Request) {
     const { data, error } = await supabaseAdmin
         .from("reservas")
         .select(`
-            *,
+            id,estado,created_at,expires_at,fecha_inicio,fecha_fin,adultos,domo_id,total,monto_pagado,precio_original,descuento_detalle,nombre,apellido,telefono,email,
             domos (nombre),
             reserva_servicios (
-                *,
+                id,cantidad,precio_unitario,total,
                 servicios (nombre)
             )
         `)
         .eq("id", id)
+        .is("deleted_at",null)
         .single();
 
     if (error || !data) {
         return NextResponse.json({ error: "Reserva no encontrada" }, { status: 404 });
     }
 
-    return NextResponse.json(data);
+    const {nombre,apellido,telefono,email,...summary}=data;
+    return NextResponse.json({...summary,tiene_correo:Boolean(email),datos_llegada_completos:Boolean(nombre && apellido && telefono)},
+      {headers:{'Cache-Control':'private, no-store'}});
 }

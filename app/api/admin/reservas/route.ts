@@ -12,7 +12,7 @@ export async function GET(request: Request) {
             .select(`
         *,
         domos (nombre),
-        webpay_intentos(estado),
+        webpay_intentos(estado), analytics_entregas(destino,estado,detalle),
         clientes (id, nombre, apellido, email, telefono, rut, vip_tier),
         reserva_servicios (id, cantidad, precio_unitario, total, es_cortesia, servicios (id, nombre))
       `)
@@ -21,7 +21,9 @@ export async function GET(request: Request) {
             .order("id")
             .range(from, to));
 
-        return NextResponse.json(data);
+        return NextResponse.json(data.map(({gclid,fbclid,ga_client_id,payment_intent_id,numero_transaccion,metadata,...row})=>({
+            ...row,metadata:metadata ? Object.fromEntries(Object.entries(metadata).filter(([key])=>!['ga_client_id','ga_session_id','gclid','fbclid'].includes(key))) : null,tiene_click:Boolean(gclid || fbclid),tiene_referencia_pago:Boolean(payment_intent_id || numero_transaccion),
+        })),{headers:{'Cache-Control':'private, no-store'}});
     } catch (err: any) {
         return NextResponse.json({ error: err.message }, { status: 500 });
     }

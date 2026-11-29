@@ -38,7 +38,7 @@ interface Reserva {
   total: number;
   nombre: string | null;
   apellido: string | null;
-  email: string;
+  tiene_correo: boolean;
   telefono?: string | null;
   rut: string;
   adultos: number;
@@ -120,7 +120,7 @@ function ReservaContent({ id }: { id: string }) {
 
   const paymentViewSent = useRef(false);
   useEffect(() => {
-    const readyToPay = !!reserva?.email;
+    const readyToPay = !!reserva?.tiene_correo;
     if (readyToPay && reserva && !paymentViewSent.current) {
       paymentViewSent.current = true;
       trackEvent("select_payment_method", {
@@ -173,7 +173,7 @@ function ReservaContent({ id }: { id: string }) {
           </p>
           <p className="mt-6 text-[#5B5348] leading-relaxed max-w-lg">
             Tu domo geodésico te espera. Enviamos los detalles de tu estadía a{" "}
-            <span className="font-semibold text-[#1E1B16]">{reserva.email}</span>.
+            <span className="font-semibold text-[#1E1B16]">tu correo de reserva</span>.
           </p>
 
           {/* Datos reales de la estadía en tabla de leyenda con puntos */}
@@ -249,7 +249,7 @@ function ReservaContent({ id }: { id: string }) {
   const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1;
   const total = reserva.total;
 
-  const isReadyToPay = !!reserva.email;
+  const isReadyToPay = !!reserva.tiene_correo;
 
   return (
     <div className="min-h-screen bg-[#F7F3EC] text-[#1E1B16] font-sans transition-colors duration-300">
@@ -483,7 +483,7 @@ function ReservaContent({ id }: { id: string }) {
 
                     <div className="border border-[#1E1B16]/12 border-l-4 border-l-[#00ADEF] rounded-[2px] p-5 md:p-6">
                       <h3 className="font-display font-medium text-lg text-[#1E1B16]">Webpay Plus</h3>
-                      <p className="text-[12px] text-[#5B5348] mt-1 break-all">Confirmación a {reserva.email}</p>
+                      <p className="text-[12px] text-[#5B5348] mt-1 break-all">Confirmación a tu correo de reserva</p>
 
                       <p className="text-sm text-[#5B5348] mt-4 mb-5 leading-relaxed">
                         Paga el 50% para confirmar. Webpay procesa tu tarjeta de forma segura; TreePod no guarda esos datos.

@@ -1,5 +1,6 @@
 "use client";
 
+import DeliveryDetails from "./components/DeliveryDetails";
 import {reservationRetries} from "@/lib/reservation-retries";
 import { adminFetch } from "@/lib/admin-fetch";
 import { useEffect, useState } from "react";
@@ -351,7 +352,7 @@ export default function AdminDashboard() {
     // Estadía pagada del año en curso, sin folio DTE y que NO se pagó con Transbank (esos emiten solos).
     const esTransbankDoc = (r: any) => {
         const mp = `${r.metodo_pago || ""} ${r.metodo_pago_inicial || ""}`.toLowerCase();
-        return mp.includes("webpay") || mp.includes("transbank") || !!r.payment_intent_id || !!r.numero_transaccion;
+        return mp.includes("webpay") || mp.includes("transbank") || r.tiene_referencia_pago;
     };
     // Se considera EMITIDA si tiene folio DTE registrado O si tiene el archivo de la
     // boleta/factura subido (comprobante_url) — para Janet ese archivo ES el documento emitido.
@@ -1030,6 +1031,7 @@ export default function AdminDashboard() {
                                                                     </div>
                                                                 );
                                                             })()}
+                                                         {Number(reserva.monto_pagado)>0 && <DeliveryDetails rows={reserva.analytics_entregas||[]} click={reserva.tiene_click} utm={Boolean(reserva.utm_campaign)} transfer={!reserva.webpay_intentos?.some((a:{estado:string})=>a.estado==='registrado')} />}
                                                             {retryGroups.children.has(reserva.id) && <details className="mt-2 text-xs text-gray-700">
                                                               <summary className="cursor-pointer underline">{retryGroups.children.get(reserva.id)!.length} {retryGroups.children.get(reserva.id)!.length === 1 ? 'intento de pago anterior' : 'intentos de pago anteriores'}</summary>
                                                               <ul className="mt-1 space-y-1">{retryGroups.children.get(reserva.id)!.map(r=><li key={r.id}>

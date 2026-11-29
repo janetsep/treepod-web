@@ -1,14 +1,12 @@
 'use client';
 
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Stepper from '../components/Stepper';
 import TriBullet from '../components/deco/TriBullet';
 import GeoArc from '../components/deco/GeoArc';
 import { btnPrimary, linkLine } from '../components/deco/cta';
-import { trackGoogleAdsPurchase } from '../lib/analytics';
 import GuestForm from '../components/GuestForm';
-import { confirmedPurchase } from '@/lib/purchase-policy';
 
 // Las fechas llegan como 'YYYY-MM-DD'. new Date('YYYY-MM-DD') las interpreta como
 // medianoche UTC, que en Chile (UTC-4) cae el día ANTERIOR: mostraba check-in y
@@ -29,24 +27,10 @@ function ConfirmacionContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
     const [reserva, setReserva] = useState<any>(null);
-    const [montoPagado, setMontoPagado] = useState<number | null>(null);
     const [loading, setLoading] = useState(true);
-    const sentPurchases = useRef(new Set<string>());
 
     useEffect(() => {
         const reservaId = searchParams.get('reserva_id');
-        const amount = searchParams.get('amount');
-        const transactionId = searchParams.get('transaction_id');
-
-        // Capturar el monto real pagado desde el query param de Transbank
-        if (amount) {
-            const parsed = parseInt(amount, 10);
-            if (!isNaN(parsed)) setMontoPagado(parsed);
-        }
-
-        // Note: GA4 purchase event will be triggered after reserva data is loaded
-
-        // Vía endpoint de servidor (service role): la anon key no puede leer reservas por RLS.
         if (reservaId) {
             fetch(`/api/reservas/obtener?id=${reservaId}`)
                 .then((res) => (res.ok ? res.json() : null))
@@ -56,78 +40,6 @@ function ConfirmacionContent() {
                     } else {
                         setReserva(data);
 
-                        // Disparar evento purchase a GA4/GTM con datos completos
-                        const amount = searchParams.get('amount');
-                        const transactionId = searchParams.get('transaction_id');
-
-                        // Solo disparar la conversión si el pago NO fue rechazado.
-                        const purchase = confirmedPurchase(data);
-                        const pagoOk = searchParams.get('status') !== 'FAILURE' && purchase !== null;
-                        if (purchase && !sentPurchases.current.has(purchase.transactionId) && pagoOk && typeof window !== 'undefined') {
-                            sentPurchases.current.add(purchase.transactionId);
-                            const domoName = data.domos?.nombre || 'TreePod Domo';
-                            console.log('🎯 Disparando evento purchase a GA4 con datos completos', {
-                                reservaId: data.id,
-                                amount,
-                                domoName,
-                                transactionId
-                            });
-
-                            // Valor de la VENTA para GA4/Meta/Google Ads: el total de la
-                            // reserva, no el 50% que cobra Webpay. "amount" se sigue usando
-                            // para mostrarle al cliente lo que pago; no se toca.
-                            const valorVenta = purchase.value;
-                            const paymentAmount = purchase.paymentAmount;
-                            const confirmedTransactionId = purchase.transactionId;
-
-                            (window as any).dataLayer = (window as any).dataLayer || [];
-                            // Keep the existing GTM purchase trigger. Browser and server
-                            // use the same confirmed transaction id for deduplication.
-                            (window as any).dataLayer.push({
-                                event: 'purchase',
-                                transaction_id: confirmedTransactionId,
-                                value: valorVenta,
-                                payment_amount: paymentAmount,
-                                currency: 'CLP',
-                                check_in: data.fecha_inicio,
-                                check_out: data.fecha_fin,
-                                guests: data.adultos,
-                                dome_id: data.domo_id,
-                                dome_name: domoName,
-                                items: [{
-                                    item_id: data.id,
-                                    item_name: `Reserva ${domoName}`,
-                                    category: 'Glamping',
-                                    price: valorVenta,
-                                    quantity: 1
-                                }]
-                            });
-
-                            trackGoogleAdsPurchase({
-                                transactionId: confirmedTransactionId,
-                                value: valorVenta,
-                            });
-
-                            // Meta Pixel (Facebook) - Tracking de Compra Real. El
-                            // mismo eventID de CAPI permite que Meta deduplique.
-                            // CRÍTICO: Esto envía la conversión a Meta Ads para optimizar campaña
-                            if ((window as any).fbq) {
-                                (window as any).fbq('track', 'Purchase', {
-                                    value: valorVenta,
-                                    currency: 'CLP',
-                                    content_name: `Reserva ${domoName}`,
-                                    content_ids: [data.id],
-                                    num_items: 1
-                                }, { eventID: confirmedTransactionId });
-                                console.log('✅ Meta Pixel Purchase event enviado:', { reservaId: data.id, amount, domoName });
-                            } else {
-                                console.warn('⚠️ fbq no disponible - Meta Pixel puede no estar cargado');
-                            }
-
-                            // Mark as sent to prevent duplicates
-
-                            console.log('✅ Evento purchase enviado a dataLayer y Meta Pixel con datos completos');
-                        }
                     }
                     setLoading(false);
                 })
@@ -191,17 +103,10 @@ function ConfirmacionContent() {
         );
     }
 
-    // Monto real: priorizamos query param > DB > fallback 50%
-    const abono = montoPagado != null
-        ? montoPagado
-        : (reserva.monto_pagado != null && reserva.monto_pagado > 0)
-            ? reserva.monto_pagado
-            : Math.round(reserva.total * 0.5);
-    const saldo = reserva.total - abono;
-    const datosLlegadaCompletos = !!(
-        reserva.nombre && reserva.apellido && reserva.telefono
-    );
-
+    if (reserva.estado!=='pagado' || !(reserva.monto_pagado>0)) return <main className="pt-32 px-6 text-center">Tu pago aún no tiene confirmación.</main>;
+    const abono=Number(reserva.monto_pagado);
+    const saldo=reserva.total-abono;
+    const datosLlegadaCompletos=reserva.datos_llegada_completos;
     return (
         <div className="relative min-h-screen bg-[#F7F3EC] font-sans text-[#1E1B16] overflow-hidden">
             {/* Arco geodésico en cyan/10, colgando del borde superior: página editorial */}
@@ -221,8 +126,7 @@ function ConfirmacionContent() {
                     Nº Reserva: #{reserva.id.slice(-5).toUpperCase()}
                 </p>
                 <p className="mt-6 text-[#5B5348] leading-relaxed max-w-lg">
-                    Tu pago fue confirmado. Enviamos los detalles de tu estadía a{' '}
-                    <span className="font-semibold text-[#1E1B16]">{reserva.email}</span>.
+                    Tu pago fue confirmado. Enviamos los detalles al correo de tu reserva.
                 </p>
 
                 {/* Datos reales de la estadía en tabla de leyenda con puntos */}
@@ -231,9 +135,6 @@ function ConfirmacionContent() {
                         ['Domo', reserva.domos?.nombre || 'TreePod'],
                         ['Llegada', formatFecha(reserva.fecha_inicio)],
                         ['Salida', formatFecha(reserva.fecha_fin)],
-                        ...(datosLlegadaCompletos
-                            ? [['Huésped', `${reserva.nombre} ${reserva.apellido}`]]
-                            : []),
                     ].map(([k, v]) => (
                         <div key={k} className="flex items-baseline gap-3 py-3.5 border-b border-[#1E1B16]/10">
                             <TriBullet className="w-2.5 h-2 text-[#00ADEF] shrink-0 self-center" />
@@ -296,7 +197,7 @@ function ConfirmacionContent() {
                             <div>
                                 <h2 className="font-display font-medium text-xl">Datos de llegada listos</h2>
                                 <p className="text-sm text-[#5B5348] mt-1">
-                                    Coordinaremos contigo al {reserva.telefono}.
+                                    Ya tenemos los datos para coordinar tu ingreso.
                                 </p>
                             </div>
                         </div>
@@ -309,7 +210,7 @@ function ConfirmacionContent() {
                             <GuestForm
                                 reservaId={reserva.id}
                                 initialData={reserva}
-                                onSave={(data) => setReserva({ ...reserva, ...data })}
+                                onSave={() => setReserva({ ...reserva, datos_llegada_completos:true })}
                             />
                         </>
                     )}
@@ -321,7 +222,7 @@ function ConfirmacionContent() {
                     <ul className="text-sm text-[#5B5348] space-y-3">
                         <li className="flex items-start gap-3">
                             <TriBullet className="w-2 h-1.5 text-[#00ADEF] shrink-0 mt-1.5" />
-                            <span>Recibirás un email de confirmación en <span className="font-semibold text-[#1E1B16]">{reserva.email}</span></span>
+                            <span>Recibirás un email de confirmación en el correo de tu reserva</span>
                         </li>
                         <li className="flex items-start gap-3">
                             <TriBullet className="w-2 h-1.5 text-[#00ADEF] shrink-0 mt-1.5" />

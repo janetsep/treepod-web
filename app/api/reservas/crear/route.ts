@@ -1,3 +1,4 @@
+import {reservationAttribution} from '@/lib/booking-attribution.mjs';
 import { minimumBookingDate, bookingCutoffMessage } from "@/lib/booking-date-selection";
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
@@ -25,15 +26,6 @@ export async function POST(req: Request) {
       apellido,
       email,
       telefono,
-      utm_source,
-      utm_medium,
-      utm_campaign,
-      utm_content,
-      utm_term,
-      gclid,
-      fbclid,
-      ga_client_id,
-      ga_session_id,
     } = body as {
       entrada?: string;
       salida?: string;
@@ -232,20 +224,7 @@ export async function POST(req: Request) {
       apellido: apellido?.trim() || null,
       email: email.trim().toLowerCase(),
       telefono: telefono?.trim() || null,
-      // UTM Attribution — NUEVO
-      utm_source: utm_source || null,
-      utm_medium: utm_medium || null,
-      utm_campaign: utm_campaign || null,
-      utm_content: utm_content || null,
-      utm_term: utm_term || null,
-      // Identificadores de clic: habilitan subir la reserva como conversión offline
-      // a Google Ads / Meta aunque el cierre haya ocurrido después y por otro canal.
-      gclid: gclid || null,
-      fbclid: fbclid || null,
-      click_id_captured_at: gclid || fbclid ? new Date().toISOString() : null,
-      ga_client_id: ga_client_id || null,
-      metadata: Number.isSafeInteger(ga_session_id) && Number(ga_session_id) > 0
-        ? {ga_session_id} : {},
+      ...reservationAttribution(body, req.headers.get("cookie")),
     };
 
     let { data, error } = await supabaseAdmin
@@ -264,7 +243,11 @@ export async function POST(req: Request) {
       console.warn("⚠️ Las columnas de descuento no existen en la tabla 'reservas'. Reintentando inserción básica.");
       // Mantener el checkout operativo si el deploy de aplicación se adelanta a
       // la migración de ga_client_id. En ese caso solo se pierde esa atribución.
-      const { ga_client_id: _gaClientId, ...compatiblePayload } = insertPayload;
+      const compatiblePayload = {...insertPayload};
+      if (/ga_client_id/.test(error.message)) {
+        compatiblePayload.metadata = {...compatiblePayload.metadata, ga_client_id: compatiblePayload.ga_client_id};
+        delete compatiblePayload.ga_client_id;
+      }
       const retry = await supabaseAdmin
         .from("reservas")
         .insert(compatiblePayload)
@@ -278,11 +261,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "El cupo cambió mientras reservabas. Revisa los domos disponibles." }, { status: 409 });
     }
     if (error || !data) {
-      console.error("❌ Error final en insert de reserva:", error);
+      console.error("RESERVATION_CREATE_FAILED", error?.code);
       return NextResponse.json(
         {
           error: "Error creando reserva",
-          details: error?.message || "Error desconocido en la base de datos",
+
           code: error?.code
         },
         { status: 500 }

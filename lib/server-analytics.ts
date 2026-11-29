@@ -48,7 +48,7 @@ export async function trackServerPurchase(data: PurchaseData): Promise<PurchaseD
 
     // Never invent a GA4 user: a synthetic id cannot be reconciled with the
     // browser's purchase and can defeat transaction deduplication/attribution.
-    if (!data.client_id?.trim()) {
+    if (!/^\d{1,20}\.\d{1,20}$/.test(data.client_id ?? '')) {
         return {status: 'excluded', reason: 'original_client_id_missing'};
     }
     const clientId = data.client_id;
@@ -63,6 +63,7 @@ export async function trackServerPurchase(data: PurchaseData): Promise<PurchaseD
 
     const payload = {
         client_id: clientId,
+        consent: {ad_personalization:'DENIED', ad_user_data:'GRANTED'},
         events: [{
             name: 'purchase',
             params: {

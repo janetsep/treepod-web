@@ -1,3 +1,4 @@
+import {reservationAttribution} from '@/lib/booking-attribution.mjs';
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { supabaseAdmin } from "@/lib/supabase-admin";
@@ -35,6 +36,7 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
+    const attr: Record<string, any> = reservationAttribution(body,req.headers.get("cookie"));
     const email = String(body.email || "").trim().toLowerCase();
     const fecha_inicio = String(body.fecha_inicio || "");
     const fecha_fin = String(body.fecha_fin || "");
@@ -90,17 +92,17 @@ export async function POST(req: Request) {
           fecha_fin,
           total,
           completed: false,
-          utm_source: body.utm_source || null,
-          utm_medium: body.utm_medium || null,
-          utm_campaign: body.utm_campaign || null,
+          utm_source: attr.utm_source || null,
+          utm_medium: attr.utm_medium || null,
+          utm_campaign: attr.utm_campaign || null,
           utm_content: "cotizacion_por_correo",
-          landing_page: body.landing_page || null,
-          gclid: body.gclid || null,
-          fbclid: body.fbclid || null,
+          landing_page: attr.metadata.measurement_consent === "granted" && /^\/[a-z0-9/-]{0,100}$/i.test(body.landing_page || "") ? body.landing_page : null,
+          gclid: attr.gclid || null,
+          fbclid: attr.fbclid || null,
         });
       }
     } catch (e) {
-      console.error("No se pudo guardar el contacto de la cotizacion:", e);
+      console.error("QUOTE_LEAD_SAVE_FAILED");
     }
 
     if (!process.env.RESEND_API_KEY) {
@@ -136,16 +138,17 @@ export async function POST(req: Request) {
 </div>`.trim();
 
     const resend = new Resend(process.env.RESEND_API_KEY);
-    await resend.emails.send({
+    const delivery = await resend.emails.send({
       from: "TreePod <info@domostreepod.cl>",
       to: [email],
       subject: `El precio de tu estadía en TreePod: ${fechaLarga(fecha_inicio)} al ${fechaLarga(fecha_fin)}`,
       html,
     });
 
+    if (delivery.error) return NextResponse.json({error:'No pudimos enviar la cotización.'},{status:502});
     return NextResponse.json({ ok: true });
   } catch (e: any) {
-    console.error("Error enviando la cotizacion:", e);
+    console.error("QUOTE_EMAIL_FAILED");
     return NextResponse.json({ error: "No pudimos enviarlo. Intenta de nuevo." }, { status: 500 });
   }
 }

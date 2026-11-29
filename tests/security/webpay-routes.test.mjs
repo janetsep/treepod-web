@@ -1,3 +1,4 @@
+import * as attribution from '../../lib/booking-attribution.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -13,7 +14,7 @@ function route(name, rows, rpcResult={data:null,error:null}) {
       const result=rows.shift();
       if(!result) throw new Error(`Unexpected query: ${table}`);
       const chain={then(resolve){return Promise.resolve(result).then(resolve);}};
-      for(const method of ['select','eq','is','maybeSingle','upsert']) chain[method]=(...args)=>{calls.push([table,method,...args]);return chain;};
+      for(const method of ['select','eq','is','maybeSingle','upsert','insert','update']) chain[method]=(...args)=>{calls.push([table,method,...args]);return chain;};
       return chain;
     },
     async rpc(...args){calls.push(['rpc',...args]);return rpcResult;},
@@ -27,10 +28,15 @@ function route(name, rows, rpcResult={data:null,error:null}) {
     '@/lib/webpay-provider':{createWebpayProvider:()=>provider,resolveWebpayReturn:async()=>receipt,webpayApproved:r=>r.status==='AUTHORIZED'&&r.response_code===0},
     '@/services/NotificationService':{NotificationService:{sendWelcomeEmail:mockEffect,syncReservaToCalendar:mockEffect}},
     '@/lib/purchase-policy':{confirmedPurchase},
+    '@/lib/booking-attribution.mjs':attribution,
+    './booking-attribution.mjs':attribution,
     '@/lib/server-analytics':{trackServerPurchase:async()=>{effects.push('ga4');return {status:'http_accepted'};}},
-    '@/lib/meta-capi':{trackMetaConversion:mockEffect},
+    '@/lib/meta-capi':{trackMetaConversion:async()=>{effects.push('meta');return {success:true}}},
     '@/lib/track-conversion':{recordConversion:mockEffect,extractClientInfo:()=>({})},
   };
+  const delivery={};
+  vm.runInNewContext(ts.transpileModule(readFileSync(new URL('../../lib/purchase-delivery.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:delivery,require:k=>mocks[k],console,process:{env:{NODE_ENV:'production'}}});
+  mocks['@/lib/purchase-delivery'] = delivery;
   const code=ts.transpileModule(readFileSync(new URL(`../../app/api/pagos/webpay/${name}/route.ts`,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
   const exports={};
   vm.runInNewContext(code,{exports,require:key=>{if(!(key in mocks))throw new Error(`Unexpected module ${key}`);return mocks[key];},URL,Response,crypto,process:{env:{NODE_ENV:'production'}},console:{log(){},warn(){},error(){}}});
@@ -69,22 +75,41 @@ test('create does not disclose other reservations and never returns an unbound t
 });
 
 test('confirmed first callback audits delivery without changing the payment redirect',async()=>{
-  const r=route('retorno',[{data:{reserva_id:id}},{data:{...reservation,total:145000}},{data:[]},{error:null}],
+  const r=route('retorno',[{data:{reserva_id:id}},{data:{...reservation,total:145000,ga_client_id:"123.456",metadata:{measurement_consent:"granted"}}},{data:[]},{error:null},{error:null},{error:null},{error:null}],
     {data:{status:'registered',repetido:false,monto:72500,total:145000}});
   const response=await r.handler.GET(new Request('https://domostreepod.cl/api/pagos/webpay/retorno?token_ws=synthetic_token_123'));
   assert.equal(new URL(response.headers.get('location')).searchParams.get('status'),'SUCCESS');
   assert.equal(r.effects.filter(e=>e==='ga4').length,1);
-  const audit=r.calls.find(c=>c[0]==='analytics_entregas'&&c[1]==='upsert')[2];
-  assert.equal(audit.estado,'http_accepted');
+  const audit=r.calls.find(c=>c[0]==='analytics_entregas'&&c[1]==='insert')[2];
+  assert.equal(audit.estado,'pending');
+  assert(r.calls.some(c=>c[0]==='analytics_entregas' && c[1]==='update' && c[2].estado==='http_accepted'));
   assert.equal(audit.valor,145000);
   assert.equal(audit.monto_abonado,72500);
 });
 test('test callback is excluded from GA4 while the authorized payment still succeeds',async()=>{
-  const r=route('retorno',[{data:{reserva_id:id}},{data:{...reservation,total:500}},{data:[]},{error:null}],
+  const r=route('retorno',[{data:{reserva_id:id}},{data:{...reservation,total:500}},{data:[]},{error:null},{error:null},{error:null},{error:null}],
     {data:{status:'registered',repetido:false,monto:250,total:500}});
   const response=await r.handler.GET(new Request('https://domostreepod.cl/api/pagos/webpay/retorno?token_ws=synthetic_token_123'));
   assert.equal(new URL(response.headers.get('location')).searchParams.get('status'),'SUCCESS');
   assert.equal(r.effects.filter(e=>e==='ga4').length,0);
-  const audit=r.calls.find(c=>c[0]==='analytics_entregas'&&c[1]==='upsert')[2];
+  const audit=r.calls.find(c=>c[0]==='analytics_entregas'&&c[1]==='insert')[2];
   assert.equal(audit.estado,'excluded');
+});
+
+test('missing consent or original visitor is visible per destination without blocking the receipt',async()=>{
+ for(const [consent,idValue,reason,meta] of [['granted',null,'original_client_id_missing',1],['denied','100.200','consent_not_granted',0],['unknown',null,'consent_not_granted',0]]){
+   const rows=[{data:{reserva_id:id}},{data:{...reservation,total:570000,metadata:{measurement_consent:consent},ga_client_id:idValue}},{data:[]},{error:null},{error:null},{error:null}];
+   const r=route('retorno',rows,{data:{status:'registered',repetido:false,monto:285000,total:570000}});
+   const res=await r.handler.POST(new Request('https://domostreepod.cl/api/pagos/webpay/retorno',{method:'POST',body:new URLSearchParams({token_ws:'synthetic_token_123'})}));
+   assert.equal(new URL(res.headers.get('location')).searchParams.get('status'),'SUCCESS');
+   const audit=r.calls.find(c=>c[0]==='analytics_entregas'&&c[1]==='insert'&&c[2].destino==='ga4')[2];
+   assert.equal(audit.detalle,reason);assert.equal(audit.transaction_id,id);
+   assert.equal(r.effects.filter(e=>e==='ga4').length,0);assert.equal(r.effects.filter(e=>e==='meta').length,meta);
+ }
+});
+test('an existing per-destination claim prevents a second external dispatch',async()=>{
+ const rows=[{data:{reserva_id:id}},{data:{...reservation,total:570000,metadata:{measurement_consent:'granted'},ga_client_id:'100.200'}},{data:[]},{error:{code:'23505'}},{error:{code:'23505'}}];
+ const r=route('retorno',rows,{data:{status:'registered',repetido:false,monto:285000,total:570000}});
+ await r.handler.GET(new Request('https://domostreepod.cl/api/pagos/webpay/retorno?token_ws=synthetic_token_123'));
+ assert.equal(r.effects.filter(e=>['meta','ga4'].includes(e)).length,0);
 });
