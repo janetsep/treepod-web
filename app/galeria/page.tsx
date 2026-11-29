@@ -1,5 +1,6 @@
 "use client";
 
+import previews from "../domos/photo-previews.json";
 import Image from "next/image";
 import Link from "next/link";
 import CinematicSection from "../components/CinematicSection";
@@ -67,6 +68,7 @@ export default function GaleriaPage() {
                 text="Conoce los domos y los espacios que compartimos en el bosque."
                 ctaText="Ver disponibilidad"
                 ctaHref="/disponibilidad"
+                firstPhoto={previews["/images/real/NOdomoaereo.jpeg"]}
                 priority
                 titleAs="h1"
                 photoCaption="Vista aérea, Valle Las Trancas"
@@ -95,7 +97,7 @@ export default function GaleriaPage() {
 
                 <section className="mx-auto max-w-[1280px] px-5 md:px-10">
                     {/* Muro de contactos: fotos rectas con pie de foto editorial */}
-                    <div className="columns-1 md:columns-2 lg:columns-3 gap-5 space-y-8">
+                    <div className="md:columns-2 lg:columns-3 gap-5 space-y-8">
                         {GALLERY_IMAGES.map((img) => (
                             <figure key={img.src} id={img.id} className="break-inside-avoid scroll-mt-28">
                                 <div
@@ -106,9 +108,11 @@ export default function GaleriaPage() {
                                     <Image
                                         alt={img.alt}
                                         src={img.src}
+                                        placeholder="blur"
+                                        blurDataURL={previews[img.src as keyof typeof previews]}
                                         fill
                                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                        className="object-cover transform group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                                        className="object-cover md:group-hover:scale-[1.03] md:transition-transform md:duration-700 ease-out"
                                         style={{ objectPosition: img.objectPosition || 'center' }}
                                     />
                                 </div>

@@ -16,7 +16,8 @@ interface Props {
   ctaSlot?: React.ReactNode;
   align?: "left" | "center"; // compat: la composición ancla siempre abajo-izquierda
   position?: string; // object-position
-  priority?: boolean; // marcar como LCP cuando es el hero de la página
+  priority?: boolean;
+  firstPhoto?: string; // marcar como LCP cuando es el hero de la página
   titleAs?: "h1" | "h2"; // h1 cuando el hero es el título principal de la página
   stat?: string; // dato protagonista abajo-derecha (ej: "12")
   statCaption?: string; // pie del dato (ej: "minutos a Nevados de Chillán")
@@ -47,6 +48,7 @@ export default function CinematicSection({
   ctaSlot,
   position = "center",
   priority = false,
+  firstPhoto,
   titleAs = "h2",
   stat,
   statCaption,
@@ -65,7 +67,9 @@ export default function CinematicSection({
         alt={alt}
         quality={75}
         priority={priority}
-        preview={imageBlurDataURL}
+        preview={firstPhoto ?? imageBlurDataURL}
+        immediate={Boolean(firstPhoto)}
+        fetchPriority={firstPhoto ? "high" : undefined}
         sizes="100vw"
         className={`object-cover ${videoSrc ? "" : "ken-burns-soft"}`}
         style={{ objectPosition: position }}

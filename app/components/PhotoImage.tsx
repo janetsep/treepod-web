@@ -5,6 +5,7 @@ import { useState } from "react";
 
 type Props = Omit<ImageProps, "fill" | "width" | "height" | "placeholder" | "blurDataURL"> & {
   preview?: string;
+  immediate?: boolean;
   containerClassName?: string;
 };
 
@@ -12,6 +13,7 @@ type Props = Omit<ImageProps, "fill" | "width" | "height" | "placeholder" | "blu
 // Aquí solo la foto ya decodificada gana opacidad, sin dejar un cuadro vacío.
 export default function PhotoImage({
   preview,
+  immediate = false,
   containerClassName = "",
   className = "",
   style,
@@ -25,7 +27,7 @@ export default function PhotoImage({
   return (
     <span
       className={`photo-image absolute inset-0 ${containerClassName}`}
-      data-loaded={loadedSrc === src || !preview}
+      data-loaded={immediate || loadedSrc === src || !preview}
     >
       {preview && (
         <span
@@ -36,7 +38,7 @@ export default function PhotoImage({
             backgroundImage: `url("${preview}")`,
             backgroundSize: "cover",
             backgroundPosition: style?.objectPosition ?? "center",
-            filter: "blur(8px)",
+            filter: immediate ? undefined : "blur(8px)",
           }}
         />
       )}

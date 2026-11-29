@@ -8,9 +8,11 @@ type TourVideoProps = {
   label: string;
   firstFrame?: string;
   startWhenVisible?: boolean;
+  width?: number;
+  height?: number;
 };
 
-export default function TourVideo({ src, poster, label, firstFrame, startWhenVisible = false }: TourVideoProps) {
+export default function TourVideo({ src, poster, label, firstFrame, startWhenVisible = false, width = 1080, height = 916 }: TourVideoProps) {
   // The first frame arrives in the HTML. Keep it until its sharp version has decoded.
   const [image, setImage] = useState(firstFrame ?? poster);
   const [playing, setPlaying] = useState(false);
@@ -56,9 +58,9 @@ export default function TourVideo({ src, poster, label, firstFrame, startWhenVis
         if (video.paused) playTour(video);
         else video.pause();
       }}>
-      <video ref={videoRef} loop muted playsInline preload="none" width={1080} height={916} poster={image}
+      <video ref={videoRef} loop muted playsInline preload="none" width={width} height={height} style={{ aspectRatio: `${width} / ${height}` }} poster={image}
         aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-        className="pointer-events-none block aspect-[270/229] h-auto w-full [&::-webkit-media-controls-start-playback-button]:hidden">
+        className="pointer-events-none block h-auto w-full [&::-webkit-media-controls-start-playback-button]:hidden">
         <source src={src} type="video/mp4" />
       </video>
     </button>

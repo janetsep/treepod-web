@@ -11,10 +11,7 @@ import SectionFolio from "../components/SectionFolio";
 import TriBullet from "../components/deco/TriBullet";
 import GeoDivider from "../components/deco/GeoDivider";
 
-// Evita espacios vacíos mientras Next.js descarga y optimiza las fotografías.
-// Es una miniatura SVG local de menos de 200 bytes, sin una petición adicional.
-const imageBlurDataURL =
-    "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc4JyBoZWlnaHQ9JzYnPjxyZWN0IHdpZHRoPSc4JyBoZWlnaHQ9JzYnIGZpbGw9JyNlOGU1ZGYnLz48L3N2Zz4=";
+import previews from "./photo-previews.json";
 
 // Ficha técnica como índice de revista: numeral, título y dato — sin iconos en cajitas.
 const fichaTecnica = [
@@ -89,6 +86,7 @@ export default function DomosPage() {
                 text="Duerme en medio del bosque nativo, sin renunciar a ninguna comodidad."
                 ctaText="Ver disponibilidad y precio"
                 ctaHref="/disponibilidad#reservar"
+                firstPhoto={previews["/images/Galeria/lastrancas-exterior-domo-8-2.jpg"]}
                 priority
                 titleAs="h1"
                 photoCaption="Exterior del domo, Valle Las Trancas"
@@ -119,11 +117,12 @@ export default function DomosPage() {
                         <div className="relative aspect-[4/3] bg-white border border-[#1E1B16]/15 rounded-[2px] p-3">
                             <div className="relative w-full h-full">
                                 <Image
-                                    src="/images/concept/concept-bg-real.png"
+                                    unoptimized
+                                    src="/images/concept/concept-bg-real.webp"
                                     alt="Croquis Arquitectónico Domo"
                                     fill
                                     placeholder="blur"
-                                    blurDataURL={imageBlurDataURL}
+                                    blurDataURL={previews["/images/concept/concept-bg-real.png"]}
                                     sizes="(max-width: 1024px) 100vw, 33vw"
                                     className="object-contain mix-blend-multiply"
                                 />
@@ -144,18 +143,13 @@ export default function DomosPage() {
                     <div className="col-span-12 md:col-span-7">
                         <figure>
                             <div className="relative overflow-hidden rounded-[2px] bg-[#1E1B16]">
-                                <video
-                                    className="w-full h-auto block"
-                                    autoPlay
-                                    muted
-                                    loop
-                                    playsInline
-                                    preload="none"
-                                    poster="/images/hero/poster-pasarela.jpg"
-                                    aria-label="Recorrido por las pasarelas de madera hasta la entrada de un domo"
-                                >
-                                    <source src="/videos/pasarela-domos.mp4" type="video/mp4" />
-                                </video>
+                                <TourVideo
+                                    src="/videos/pasarela-domos.mp4"
+                                    poster="/images/hero/poster-pasarela.webp"
+                                    label="el recorrido por las pasarelas"
+                                    width={1280} height={720}
+                                    startWhenVisible
+                                />
                             </div>
                             <figcaption className="mt-2 flex items-center gap-2">
                                 <span className="w-5 h-px bg-[#00ADEF]" aria-hidden="true" />
@@ -190,7 +184,7 @@ export default function DomosPage() {
                             <figure id="video-del-domo" className="scroll-mt-24">
                                 <TourVideo
                                     src="/videos/fotografias-profesionales-treepod.mp4"
-                                    poster="/images/hero/fotografias-profesionales-treepod.jpg"
+                                    poster="/images/hero/fotografias-profesionales-treepod.webp"
                                     label="el video del interior del domo"
                                     startWhenVisible
                                 />
@@ -245,22 +239,24 @@ export default function DomosPage() {
                             <div className="grid grid-cols-2 gap-2 h-[420px] md:h-[500px] group">
                                 <div className="relative overflow-hidden rounded-[2px] h-full">
                                     <Image
-                                        src="/images/EquipamientoParaTuEstadia/Cocina.jpg"
+                                        unoptimized
+                                        src="/images/EquipamientoParaTuEstadia/Cocina.webp"
                                         alt="Cocina y Kitchenette Real en Domo TreePod"
                                         fill
                                         placeholder="blur"
-                                        blurDataURL={imageBlurDataURL}
+                                        blurDataURL={previews["/images/EquipamientoParaTuEstadia/Cocina.jpg"]}
                                         sizes="(max-width: 768px) 50vw, 35vw"
                                         className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                                     />
                                 </div>
                                 <div className="relative overflow-hidden rounded-[2px] h-full">
                                     <Image
-                                        src="/images/interiors/CafeteraNespresso.jpg"
+                                        unoptimized
+                                        src="/images/interiors/CafeteraNespresso.webp"
                                         alt="Cafetera Nespresso en el domo"
                                         fill
                                         placeholder="blur"
-                                        blurDataURL={imageBlurDataURL}
+                                        blurDataURL={previews["/images/interiors/CafeteraNespresso.jpg"]}
                                         sizes="(max-width: 768px) 50vw, 35vw"
                                         className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                                     />

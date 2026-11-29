@@ -16,6 +16,8 @@ export default function RevealOnScroll() {
     // riesgo de secciones ocultas hasta el failsafe. La página ya tiene sus propias
     // animaciones (animate-fade-in), así que se excluye del auto-reveal.
     if (pathname?.startsWith("/disponibilidad")) return;
+    // A tall photo gallery can never reach the reveal threshold on a phone.
+    if (pathname === "/domos" || pathname === "/galeria") return;
 
     let safety: number | undefined;
     const id = window.setTimeout(() => {
