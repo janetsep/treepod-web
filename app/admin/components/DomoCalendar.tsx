@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { occupiesCalendar } from "@/lib/calendar-occupancy";
+import { useEffect, useState } from "react";
 
 interface Domo {
     id: string;
@@ -13,6 +14,8 @@ interface Reserva {
     fecha_fin: string;
     domo_id: string;
     estado: string;
+    expires_at?: string | null;
+    email?: string | null;
     nombre: string;
     apellido: string;
 }
@@ -86,10 +89,18 @@ export default function DomoCalendar({ reservas, domos }: DomoCalendarProps) {
     const dateToStr = (date: Date) =>
         `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
+    const [now, setNow] = useState(Date.now);
+    useEffect(() => {
+        const expiry = reservas.filter(r => r.estado === 'pendiente_pago' && r.expires_at)
+            .map(r => Date.parse(r.expires_at!)).filter(t => t > now);
+        if (!expiry.length) return;
+        const timer = setTimeout(() => setNow(Date.now()), Math.max(1, Math.min(...expiry) - Date.now() + 1));
+        return () => clearTimeout(timer);
+    }, [reservas, now]);
+    const active = reservas.filter(r => occupiesCalendar(r, now));
     const isReserved = (domoId: string, date: Date) => {
         const dateStr = dateToStr(date);
-        return reservas.filter(r => {
-            if (r.estado === 'cancelada') return false;
+        return active.filter(r => {
             if (r.domo_id !== domoId) return false;
             // Ocupa las NOCHES [fecha_inicio, fecha_fin): el día de checkout queda libre.
             return r.fecha_inicio <= dateStr && r.fecha_fin > dateStr;

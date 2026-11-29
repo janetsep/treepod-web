@@ -1,5 +1,6 @@
 "use client";
 
+import {reservationRetries} from "@/lib/reservation-retries";
 import { adminFetch } from "@/lib/admin-fetch";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -379,14 +380,16 @@ export default function AdminDashboard() {
         : (soloProximas && !soloPorEmitir)
             ? validReservas.filter((r: any) => r.fecha_fin >= todayStr)
             : validReservas;
+    const retryGroups = reservationRetries(validReservas);
     const filteredReservas = baseReservas.filter((r: any) => {
+        if (!domoFilter && !searchTerm && retryGroups.nested.has(r.id)) return false;
         if (soloPorEmitir && !faltaEmitir(r)) return false;
         if (domoFilter && r.domo_id !== domoFilter) return false;
         if (!searchTerm) return true;
         const clientName = `${r.clientes?.nombre || ""} ${r.clientes?.apellido || ""} ${r.nombre || ""} ${r.apellido || ""}`.toLowerCase();
         const email = (r.email || r.clientes?.email || "").toLowerCase();
         const search = searchTerm.toLowerCase();
-        return clientName.includes(search) || email.includes(search) || r.id.toLowerCase().includes(search);
+        return clientName.includes(search) || email.includes(search) || r.id.toLowerCase().includes(search.replace(/^#/, ""));
     });
 
     // Orden por defecto:
@@ -416,7 +419,7 @@ export default function AdminDashboard() {
     }, [searchTerm, domoFilter, soloPorEmitir]);
 
     // Filtered lists
-    const upcomingReservations = validReservas.filter((r: any) => r.fecha_inicio >= todayStr);
+    const upcomingReservations = validReservas.filter((r: any) => r.fecha_inicio >= todayStr && ['pagado','confirmado','confirmada','pendiente','pending_transfer_confirmation'].includes(r.estado));
     const pastReservations = validReservas.filter((r: any) => r.fecha_inicio < todayStr);
 
     // Vista operativa HOY (solo reservas firmes)
@@ -961,7 +964,7 @@ export default function AdminDashboard() {
                                                                 )}
                                                             </div>
                                                             <div className="flex items-center gap-2">
-                                                                <span className="text-[8px] font-black text-primary/60 uppercase tracking-tighter bg-primary/5 px-1 py-0.5 rounded">#{reserva.id.slice(0, 8).toUpperCase()}</span>
+                                                                <span className="text-[8px] font-black text-primary/60 uppercase tracking-tighter bg-primary/5 px-1 py-0.5 rounded">#{reserva.id.slice(-5).toUpperCase()}</span>
                                                                 {faltaEmitir(reserva) && adminRole !== 'viewer' && (
                                                                     <button
                                                                         onClick={() => openEditReserva(reserva)}
@@ -1021,12 +1024,17 @@ export default function AdminDashboard() {
                                                                             </div>
                                                                         ))}
                                                                         <div className="flex justify-between gap-3 pt-1 border-t border-gray-100 font-black text-gray-700">
-                                                                            <span>Total vendido</span>
+                                                                            <span>{reserva.estado === 'expirada' ? 'Total cotizado' : 'Total de la estadía'}</span>
                                                                             <span>${(Number(reserva.total) || 0).toLocaleString('es-CL')}</span>
                                                                         </div>
                                                                     </div>
                                                                 );
                                                             })()}
+                                                            {retryGroups.children.has(reserva.id) && <details className="mt-2 text-xs text-gray-700">
+                                                              <summary className="cursor-pointer underline">{retryGroups.children.get(reserva.id)!.length} {retryGroups.children.get(reserva.id)!.length === 1 ? 'intento de pago anterior' : 'intentos de pago anteriores'}</summary>
+                                                              <ul className="mt-1 space-y-1">{retryGroups.children.get(reserva.id)!.map(r=><li key={r.id}>
+                                                                {new Date(r.created_at).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',timeZone:'America/Santiago'})} · {r.domos?.nombre} · {r.webpay_intentos.every((a: {estado:string})=>a.estado==='rechazado')?'Rechazado': 'Expirado sin abono'} · #{r.id.slice(-5).toUpperCase()}
+                                                              </li>)}</ul></details>}
                                                         </td>
                                                         <td className="px-4 py-4">
                                                             <div className="text-gray-800 font-bold text-[11px] whitespace-nowrap">

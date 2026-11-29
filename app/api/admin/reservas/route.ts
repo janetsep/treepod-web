@@ -12,6 +12,7 @@ export async function GET(request: Request) {
             .select(`
         *,
         domos (nombre),
+        webpay_intentos(estado),
         clientes (id, nombre, apellido, email, telefono, rut, vip_tier),
         reserva_servicios (id, cantidad, precio_unitario, total, es_cortesia, servicios (id, nombre))
       `)
