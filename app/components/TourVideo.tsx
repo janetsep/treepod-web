@@ -60,7 +60,7 @@ export default function TourVideo({ src, poster, label, firstFrame, startWhenVis
       }}>
       <video ref={videoRef} loop muted playsInline preload="none" width={width} height={height} style={{ aspectRatio: `${width} / ${height}` }} poster={image}
         aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-        className="pointer-events-none block h-auto w-full [&::-webkit-media-controls-start-playback-button]:hidden">
+        className="pointer-events-none block h-auto w-full object-cover [&::-webkit-media-controls-start-playback-button]:hidden">
         <source src={src} type="video/mp4" />
       </video>
     </button>

@@ -35,13 +35,16 @@ const nextConfig: NextConfig = {
     ],
   },
   async rewrites() {
-    return [
+    return { beforeFiles: [
+      { source: '/', has: [{ type: 'query', key: 'prueba_reserva', value: '1' }], destination: '/experimento-portada?desdePortada=1' },
+      { source: '/', has: [{ type: 'cookie', key: 'treepod_medicion_v1', value: 'allow' }], destination: '/experimento-portada?desdePortada=1' },
+    ], afterFiles: [
       // Airbnb requiere que la URL termine en .ics
       {
         source: '/api/calendar/:domoId.ics',
         destination: '/api/calendar/:domoId',
       },
-    ];
+    ], fallback: [] };
   },
   async redirects() {
     return [

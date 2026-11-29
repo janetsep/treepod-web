@@ -1,3 +1,4 @@
+import {bookingExposure} from '@/lib/home-experiment';
 import {reservationAttribution} from '@/lib/booking-attribution.mjs';
 import { minimumBookingDate, bookingCutoffMessage } from "@/lib/booking-date-selection";
 import { NextResponse } from "next/server";
@@ -226,6 +227,9 @@ export async function POST(req: Request) {
       telefono: telefono?.trim() || null,
       ...reservationAttribution(body, req.headers.get("cookie")),
     };
+
+    const exposure = bookingExposure(req.headers.get("cookie") || "", body.booking_traffic);
+    if (exposure) insertPayload.metadata.portada_visita_v1 = exposure.id;
 
     let { data, error } = await supabaseAdmin
       .from("reservas")

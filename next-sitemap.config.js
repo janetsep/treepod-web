@@ -7,6 +7,7 @@ module.exports = {
         '/admin',
         '/admin/*',
         '/confirmacion',
+        '/experimento-portada',
         '/landing',
         '/guia', // página de "gracias" (thank-you del lead magnet), noindex
         '/reserva',

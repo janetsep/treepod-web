@@ -1,4 +1,5 @@
 import * as attribution from '../../lib/booking-attribution.mjs';
+import * as experiment from '../../lib/home-experiment.ts';
 import * as dates from '../../lib/booking-date-selection.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -30,6 +31,7 @@ function handler(rows,price=190000) {
   };
   const mocks={
     '@/lib/booking-date-selection':dates,
+    '@/lib/home-experiment':experiment,
     '@/lib/booking-attribution.mjs':attribution,
     'next/server':{NextResponse:{json:Response.json}},
     '@/lib/supabase-admin':{supabaseAdmin:client},
@@ -105,5 +107,17 @@ test('real checkout stores only permitted attribution and never returns it',asyn
     assert.equal(row.ga_client_id,expected);
     assert.equal(Boolean(row.gclid),cookie.endsWith('allow'));
     assert(!JSON.stringify(await response.json()).includes('synthetic-click'));
+  }
+});
+
+test('checkout links only the consenting guest to their actual signed home assignment',async()=>{
+  process.env.SUPABASE_SERVICE_ROLE_KEY='checkout-fixture-only';
+  const ticket=experiment.makeTicket();
+  for (const [choice,traffic,linked] of [['allow','guest',true],['deny','guest',false],['allow','test',false]]) {
+    const h=handler([domes,empty,empty,{data:{id:reservation}},empty,{error:null}]);
+    const response=await h.post({...body,booking_traffic:traffic},'treepod_medicion_v1='+choice+'; treepod_portada_v1='+ticket);
+    assert.equal(response.status,200);
+    assert.equal(h.calls.find(c=>c.method==='insert').args[0].metadata.portada_visita_v1,linked?experiment.readTicket(ticket).id:undefined);
+    assert(!(await response.text()).includes(experiment.readTicket(ticket).id));
   }
 });

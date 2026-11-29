@@ -74,6 +74,13 @@ export default function GaleriaPage() {
                 photoCaption="Vista aérea, Valle Las Trancas"
             />
 
+            <section id="pelicula-treepod" aria-labelledby="titulo-pelicula" className="mx-auto max-w-4xl scroll-mt-24 px-5 py-8 md:py-14">
+                <h2 id="titulo-pelicula" className="mb-4 font-display text-3xl">Un recorrido por TreePod</h2>
+                <video controls playsInline preload="none" width="1280" height="720"
+                    aria-label="Película de TreePod con música, vistas de los domos, el invernadero y la sala de estar y comedor"
+                    className="block aspect-video w-full rounded-[2px]" poster="/images/hero/portada-bosque.webp"
+                    src="/videos/pelicula-treepod.mp4" />
+            </section>
             <GeoDivider left="30%" />
 
             <main className="py-8 md:py-24 bg-white">
