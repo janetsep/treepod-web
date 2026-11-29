@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import CinematicSection from "../components/CinematicSection";
+import TourVideo from "../components/TourVideo";
 import SectionFolio from "../components/SectionFolio";
 import TriBullet from "../components/deco/TriBullet";
 import GeoDivider from "../components/deco/GeoDivider";
@@ -184,13 +185,14 @@ export default function DomosPage() {
                     {/* Block A: Dormitorio / Descanso */}
                     <div className="grid grid-cols-12 gap-x-4 md:gap-x-6 gap-y-10 items-center">
                         <div className="col-span-12 md:col-span-7">
-                            <figure className="col-span-12 md:col-span-6">
-                            <video controls muted playsInline preload="none" width={1080} height={916}
-                                className="block w-full h-auto" poster="/images/hero/fotografias-profesionales-treepod.jpg"
-                                aria-label="El interior del domo y lo que incluye la estadía">
-                                <source src="/videos/fotografias-profesionales-treepod.mp4" type="video/mp4" />
-                            </video>
-                        </figure>
+                            <figure id="video-del-domo" className="scroll-mt-24">
+                                <TourVideo
+                                    src="/videos/fotografias-profesionales-treepod.mp4"
+                                    poster="/images/hero/fotografias-profesionales-treepod.jpg"
+                                    label="el video del interior del domo"
+                                    startWhenVisible
+                                />
+                            </figure>
                         </div>
                         <div className="col-span-12 md:col-span-5 space-y-6">
                             <p className="flex items-baseline gap-3">
