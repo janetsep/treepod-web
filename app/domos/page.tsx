@@ -39,7 +39,7 @@ const fichaTecnica = [
     },
     {
         titulo: "Calor 24/7",
-        detalle: "Estufa a pellet automática, sin humo y sin cargar leña. Tu domo cálido aunque afuera nieve.",
+        detalle: "Estufa a pellet automática, sin humo y sin cargar leña, para mantener el domo temperado.",
     },
 ];
 
@@ -193,7 +193,7 @@ export default function DomosPage() {
                         <div className="col-span-12 md:col-span-5 space-y-6">
                             <p className="flex items-baseline gap-3">
                                 <TriBullet />
-                                <span className="font-display italic text-lg text-[#1E1B16]">Afuera nevando, tú en polera</span>
+                                <span className="font-display italic text-lg text-[#1E1B16]">Descansa rodeado de bosque</span>
                             </p>
                             <h3 className="font-display font-medium text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] text-[#1E1B16]">
                                 Cama con vista <span className="italic">panorámica</span>
@@ -202,7 +202,7 @@ export default function DomosPage() {
                                 Despierta con energía viendo y escuchando el bosque directamente desde tu cama.
                             </p>
                             <p className="text-[#5B5348] leading-relaxed text-base md:text-lg">
-                                <strong className="text-[#1E1B16]">Calor las 24 horas:</strong> Tu domo cuenta con estufa a pellet automática y programable. Afuera puede estar bajo cero, pero adentro mantienes una temperatura agradable de día y de noche.
+                                <strong className="text-[#1E1B16]">Temperatura agradable:</strong> Tu domo cuenta con estufa a pellet automática y programable para los días y noches más frescos.
                             </p>
                         </div>
                     </div>
@@ -243,8 +243,7 @@ export default function DomosPage() {
                                         src="/images/EquipamientoParaTuEstadia/Cocina.webp"
                                         alt="Cocina y Kitchenette Real en Domo TreePod"
                                         fill
-                                        placeholder="blur"
-                                        blurDataURL={previews["/images/EquipamientoParaTuEstadia/Cocina.jpg"]}
+                                        loading="eager"
                                         sizes="(max-width: 768px) 50vw, 35vw"
                                         className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                                     />
@@ -255,8 +254,7 @@ export default function DomosPage() {
                                         src="/images/interiors/CafeteraNespresso.webp"
                                         alt="Cafetera Nespresso en el domo"
                                         fill
-                                        placeholder="blur"
-                                        blurDataURL={previews["/images/interiors/CafeteraNespresso.jpg"]}
+                                        loading="eager"
                                         sizes="(max-width: 768px) 50vw, 35vw"
                                         className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                                     />

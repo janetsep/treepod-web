@@ -105,7 +105,7 @@ export default function GaleriaPage() {
                 <section className="mx-auto max-w-[1280px] px-5 md:px-10">
                     {/* Muro de contactos: fotos rectas con pie de foto editorial */}
                     <div className="md:columns-2 lg:columns-3 gap-5 space-y-8">
-                        {GALLERY_IMAGES.map((img) => (
+                        {GALLERY_IMAGES.map((img, index) => (
                             <figure key={img.src} id={img.id} className="break-inside-avoid scroll-mt-28">
                                 <div
                                     className={`relative w-full overflow-hidden rounded-[2px] group
@@ -117,6 +117,7 @@ export default function GaleriaPage() {
                                         src={img.src}
                                         placeholder="blur"
                                         blurDataURL={previews[img.src as keyof typeof previews]}
+                                        loading={index < 4 ? "eager" : "lazy"}
                                         fill
                                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                         className="object-cover md:group-hover:scale-[1.03] md:transition-transform md:duration-700 ease-out"
