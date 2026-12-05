@@ -1,6 +1,8 @@
 "use client";
 
 import previews from "../domos/photo-previews.json";
+import optimizedImages from "./optimized-images.json";
+import heroPreview from "./hero-preview.json";
 import Image from "next/image";
 import Link from "next/link";
 import CinematicSection from "../components/CinematicSection";
@@ -68,7 +70,7 @@ export default function GaleriaPage() {
                 text="Conoce los domos y los espacios que compartimos en el bosque."
                 ctaText="Ver disponibilidad"
                 ctaHref="/disponibilidad"
-                firstPhoto={previews["/images/real/NOdomoaereo.jpeg"]}
+                firstPhoto={heroPreview}
                 priority
                 titleAs="h1"
                 photoCaption="Vista aérea, Valle Las Trancas"
@@ -114,7 +116,8 @@ export default function GaleriaPage() {
                                 >
                                     <Image
                                         alt={img.alt}
-                                        src={img.src}
+                                        src={optimizedImages[img.src as keyof typeof optimizedImages] ?? img.src}
+                                        unoptimized
                                         placeholder="blur"
                                         blurDataURL={previews[img.src as keyof typeof previews]}
                                         loading={index < 4 ? "eager" : "lazy"}

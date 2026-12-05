@@ -13,8 +13,7 @@ type TourVideoProps = {
 };
 
 export default function TourVideo({ src, poster, label, firstFrame, startWhenVisible = false, width = 1080, height = 916 }: TourVideoProps) {
-  // The first frame arrives in the HTML. Keep it until its sharp version has decoded.
-  const [image, setImage] = useState(firstFrame ?? poster);
+  // The inline poster matches the first video frame and avoids a second image swap.
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   function playTour(video: HTMLVideoElement) {
@@ -37,18 +36,6 @@ export default function TourVideo({ src, poster, label, firstFrame, startWhenVis
     playTour(video);
   }, [startWhenVisible]);
 
-  useEffect(() => {
-    if (!firstFrame) return;
-    let active = true;
-    const full = new Image();
-    full.fetchPriority = 'high';
-    full.src = poster;
-    full.decode().then(() => {
-      if (active) setImage(poster);
-    }).catch(() => { /* Keep the inline frame. */ });
-    return () => { active = false; };
-  }, [firstFrame, poster]);
-
   return (
     <button type="button" className="block w-full cursor-pointer focus-visible:outline-2"
       aria-label={`${playing ? 'Pausar' : 'Reproducir'} ${label}`}
@@ -58,7 +45,7 @@ export default function TourVideo({ src, poster, label, firstFrame, startWhenVis
         if (video.paused) playTour(video);
         else video.pause();
       }}>
-      <video ref={videoRef} loop muted playsInline preload="none" width={width} height={height} style={{ aspectRatio: `${width} / ${height}` }} poster={image}
+      <video ref={videoRef} loop muted playsInline preload="none" width={width} height={height} style={{ aspectRatio: `${width} / ${height}` }} poster={firstFrame ?? poster}
         aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
         className="pointer-events-none block h-auto w-full object-cover [&::-webkit-media-controls-start-playback-button]:hidden">
         <source src={src} type="video/mp4" />
