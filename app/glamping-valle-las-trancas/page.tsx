@@ -22,7 +22,6 @@ export const metadata: Metadata = {
         'donde dormir en las trancas',
         'alojamiento nevados de chillán',
         'alojamiento termas de chillán',
-        'glamping con tinaja las trancas',
         'domos geodésicos las trancas',
     ],
     alternates: {
@@ -64,11 +63,6 @@ const jsonLd = {
         "longitude": -71.5069
     },
     "priceRange": "$$",
-    "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "209"
-    },
     "amenityFeature": [
         { "@type": "LocationFeatureSpecification", "name": "Bosque nativo privado", "value": true },
         { "@type": "LocationFeatureSpecification", "name": "Estufa a pellet automática", "value": true },
@@ -80,10 +74,6 @@ const jsonLd = {
 
 // Índice de lo que incluye la estadía: filas numeradas, sin iconos ni tarjetas
 const queIncluye = [
-    {
-        title: "Tinaja privada de ciprés (servicio adicional)",
-        desc: "Tinaja privada de agua caliente con pasarela por el bosque, sin compartir con nadie. Disponible para contratar como servicio adicional."
-    },
     {
         title: "Estufa a pellet automática: calor constante",
         desc: "Olvídate de pasar frío. La estufa programable mantiene tu domo cálido toda la noche. Afuera puede estar bajo cero, adentro estarás en polera."
@@ -112,11 +102,6 @@ const galeria = [
         src: "/images/EquipamientoParaTuEstadia/interior-cama-estufa.jpg",
         alt: "Interior cálido del domo con cama matrimonial y estufa a pellet",
         caption: "Interior equipado · cama matrimonial y estufa a pellet",
-    },
-    {
-        src: "/images/wellness/Tinaja1.jpg",
-        alt: "Tinaja privada de ciprés en el bosque nativo de Las Trancas",
-        caption: "Tinaja privada · ciprés, servicio de temporada",
     },
     {
         src: "/images/EquipamientoParaTuEstadia/Cocina.jpg",
@@ -281,7 +266,6 @@ export default function GlampingValleLasTrancasPage() {
                             <h3 className="dato text-[#1E1B16] mb-6">Equipamiento</h3>
                             <ul className="space-y-3.5">
                                 {[
-                                    "Tinaja privada de ciprés (servicio adicional)",
                                     "Estufa a pellet automática y programable",
                                     "Cama matrimonial y dos individuales, ropa de cama de calidad",
                                     "Cocina equipada con Nespresso",
@@ -327,7 +311,7 @@ export default function GlampingValleLasTrancasPage() {
             {/* N° 04 — RESEÑAS */}
             <section className="py-16 md:py-24 bg-white">
                 <div className="mx-auto max-w-[1280px] px-5 md:px-10">
-                    <SectionFolio num="N° 04" label="Reseñas reales" note="4,9 · 209 reseñas" />
+                    <SectionFolio num="N° 04" label="Reseñas reales" note="Opiniones de huéspedes" />
 
                     <div className="grid grid-cols-12 gap-x-4 md:gap-x-6 mb-12">
                         <div className="col-span-12 lg:col-span-8">
@@ -336,7 +320,7 @@ export default function GlampingValleLasTrancasPage() {
                             </h2>
                             <p className="mt-5 flex items-center gap-2 dato text-[#5B5348]">
                                 <TriBullet className="w-2 h-1.5 text-[#00ADEF] shrink-0" />
-                                4,9 estrellas con 209 reseñas en todas las plataformas
+                                Opiniones de huéspedes en nuestras plataformas
                             </p>
                         </div>
                     </div>

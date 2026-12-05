@@ -15,7 +15,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "¿Cuál es la política de cancelación?",
-    a: "Con más de 15 días de antelación al check-in puedes reembolsar o reprogramar según las condiciones contratadas, contactándonos directamente. Dentro de los 14 días previos o en caso de No-Show no aplica devolución. Una rebaja de noches cuenta como cancelación sobre esas noches. El detalle exacto queda en tu comprobante de reserva.",
+    a: "Con 15 días o más de antelación al check-in puedes solicitar reembolso o reprogramación según las condiciones contratadas, contactándonos directamente. Dentro de los 14 días previos o en caso de No-Show no aplica devolución. Una rebaja de noches cuenta como cancelación sobre esas noches. El detalle exacto queda en tu comprobante de reserva.",
   },
   {
     q: "¿Aceptan mascotas?",
@@ -23,7 +23,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "¿Qué incluye el domo?",
-    a: "El domo viene totalmente equipado: cama cómoda, calefacción automática (cero humo, cero frío), baño privado, cocina equipada con cafetera Nespresso y WiFi Starlink. La tinaja caliente privada al aire libre es un adicional opcional de temporada: no opera en invierno y vuelve en primavera.",
+    a: "El domo viene totalmente equipado: cama cómoda, calefacción automática (cero humo, cero frío), baño privado, cocina equipada con cafetera Nespresso y WiFi Starlink.",
   },
   {
     q: "¿Cómo llego a TreePod?",

@@ -35,14 +35,13 @@ const facts: Array<[string, string, string]> = [
     ["Drive to Nevados de Chillán ski resort", "12 min", "Ski in the morning, thermal baths in the afternoon, and come back to a warm dome in the forest."],
     ["Automatic pellet stove", "no wood", "The stove is programmable and refills itself. Your dome stays warm through the night, even when it snows outside."],
     ["Starlink satellite Wi-Fi", "high speed", "Real internet in the mountains: upload your powder photos or take a work call."],
-    ["Kitchen in your dome + barbecue", "included", "Full kitchen, Nespresso coffee machine, and a barbecue grill we bring to your dome."],
+    ["Kitchen in your dome", "included", "Full kitchen and Nespresso coffee machine. Barbecue service is available at an additional cost; please ask about availability."],
     ["Parking next to your dome", "free", "Load and unload your ski gear a few steps from the door."],
     ["Capacity per dome", "up to 4", "One queen bed plus a loft. We have 4 domes in total."],
 ];
 
 const goodToKnow = [
     "No pets, to protect the native forest wildlife.",
-    "The wood-fired hot tub is a seasonal service (spring to autumn). It does not operate during the ski season.",
     "Ski and snowboard rental shops are available in Las Trancas village, minutes from the domes.",
     "In winter, carabineros may require snow chains on the road to the ski resort. Carry them.",
 ];
@@ -58,8 +57,6 @@ export default function EnglishSkiPage() {
                 text="TreePod is a 4-dome glamping in the native forest of Valle Las Trancas, on the road to Nevados de Chillán — one of South America's best-known powder destinations."
                 priority
                 titleAs="h1"
-                stat="4,9"
-                statCaption="209 reviews across all platforms"
                 photoCaption="Spring at TreePod, Valle Las Trancas"
             />
 

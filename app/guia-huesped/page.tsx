@@ -33,15 +33,6 @@ export default function GuestGuidePage() {
             ]
         },
         {
-            title: "Tinaja de Ciprés (servicio adicional)",
-            content: "Nuestras tinajas de ciprés son de uso simple. El agua se calienta con una caldera de leña. Está disponible para contratar como servicio adicional.",
-            items: [
-                "Tiempo de calentamiento: 3 a 4 horas",
-                "Uso privado, solo para tu domo",
-                "Disponible solo en temporada (consúltanos)"
-            ]
-        },
-        {
             title: "Sabores del Valle",
             content: "La gastronomía de Las Trancas es parte del viaje. Aquí nuestras recomendaciones locales favoritas:",
             items: [

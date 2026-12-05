@@ -40,13 +40,13 @@ export default function LandingPage() {
           <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-6">
             <div>
               <p className="dato text-[#5B5348]">Valoración general</p>
-              <p className="mt-2 font-display italic text-3xl tabular-nums text-[#1E1B16]">4,9</p>
+              <p className="mt-2 font-display italic text-3xl tabular-nums text-[#1E1B16]">Opiniones</p>
             </div>
 
             <div>
               <p className="dato text-[#5B5348]">Reseñas reales</p>
               <p className="mt-2 font-medium text-[#1E1B16]">
-                209 reseñas en todas las plataformas
+                Opiniones en nuestras plataformas
               </p>
             </div>
           </div>
@@ -61,7 +61,6 @@ export default function LandingPage() {
             "Domo equipado",
             "Calefacción a pellet",
             "WiFi Starlink",
-            "Tinaja privada (servicio de temporada)",
           ].map((item) => (
             <li key={item} className="flex items-start gap-3 border-b border-dotted border-[#1E1B16]/15 pb-3">
               <TriBullet className="w-2.5 h-2 text-[#00ADEF] shrink-0 mt-1.5" />

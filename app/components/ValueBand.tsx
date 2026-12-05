@@ -6,7 +6,7 @@ import TriBullet from "./deco/TriBullet";
 
 const items = [
   { t: "Solo 4 domos", s: "en medio del bosque nativo" },
-  { t: "4,9 · 209 reseñas", s: "verificadas en nuestras plataformas" },
+  { t: "Opiniones de huéspedes", s: "verificadas en nuestras plataformas" },
   { t: "Cerca de Nevados de Chillán", s: "nieve, termas y montaña en el valle" },
   { t: "Atención personal", s: "de Janet y Jaime, sus dueños" },
 ];

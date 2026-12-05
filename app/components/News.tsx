@@ -35,7 +35,7 @@ export default function News() {
       href: "/glamping-valle-las-trancas",
     },
     {
-      image: "/images/wellness/Tinaja5.jpg",
+      image: "/images/real/domo-bajo-bosque.jpg",
       title: "Escapada Romántica",
       description:
         "Una escapada para dos: cena íntima, bosque nativo, el cielo estrellado de Las Trancas y un domo solo para ustedes.",

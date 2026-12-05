@@ -100,11 +100,6 @@ export default function OtonoValleLasTrancasPage() {
                         caption: "Bosque en otoño · colores dorados y naranjas",
                     },
                     {
-                        src: "/images/wellness/Tinaja1.jpg",
-                        alt: "Tinaja de ciprés rodeada de bosque nativo",
-                        caption: "Tinaja en el bosque · servicio adicional, disponible para contratar",
-                    },
-                    {
                         src: "/images/EquipamientoParaTuEstadia/interior-cama-estufa.jpg",
                         alt: "Interior cálido del domo con estufa a pellet encendida",
                         caption: "Interior cálido · estufa a pellet automática",
@@ -123,7 +118,7 @@ export default function OtonoValleLasTrancasPage() {
             }}
             resenas={{
                 title: <>Lo que dicen <span className="italic">nuestros huéspedes</span></>,
-                lead: "4,9 estrellas con 209 reseñas en todas las plataformas",
+                lead: "Opiniones de huéspedes en nuestras plataformas",
                 cta: {
                     href: reservaHref,
                     eventName: "click_reservar_otono",

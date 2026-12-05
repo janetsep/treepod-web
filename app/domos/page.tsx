@@ -12,6 +12,7 @@ import TriBullet from "../components/deco/TriBullet";
 import GeoDivider from "../components/deco/GeoDivider";
 
 import previews from "./photo-previews.json";
+import heroPreview from "./hero-preview.json";
 
 // Ficha técnica como índice de revista: numeral, título y dato — sin iconos en cajitas.
 const fichaTecnica = [
@@ -79,14 +80,14 @@ export default function DomosPage() {
         <div className="bg-white font-sans text-[#1E1B16] min-h-screen">
 
             <CinematicSection
-                image="/images/Galeria/lastrancas-exterior-domo-8-2.jpg"
+                image="/images/Galeria/domo-treepod-camara-18-2.jpg"
                 alt="Domo geodésico TreePod en Valle Las Trancas"
                 eyebrow="Los domos"
                 title={<>Domos geodésicos equipados,<br className="hidden md:block" /> inmersos en el bosque nativo</>}
                 text="Duerme en medio del bosque nativo, sin renunciar a ninguna comodidad."
                 ctaText="Ver disponibilidad y precio"
                 ctaHref="/disponibilidad#reservar"
-                firstPhoto={previews["/images/Galeria/lastrancas-exterior-domo-8-2.jpg"]}
+                firstPhoto={heroPreview}
                 priority
                 titleAs="h1"
                 photoCaption="Exterior del domo, Valle Las Trancas"

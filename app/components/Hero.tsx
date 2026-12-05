@@ -15,7 +15,7 @@ export default function Hero({variant = "A"}: {variant?: "A" | "B"}) {
       <div className="px-4 py-3 md:p-0">
         <h1 className="sr-only md:not-sr-only md:mb-4 md:font-display md:text-4xl">Cuatro domos privados en el bosque de Las Trancas</h1>
         <BookingWidget embedded />
-        <a href="#reviews" className="mt-3 block text-sm underline">4,9 · 209 reseñas</a>
+        <a href="#reviews" className="mt-3 block text-sm underline">Opiniones de huéspedes</a>
       </div>
     </div>
   </section>;

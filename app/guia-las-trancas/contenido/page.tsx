@@ -61,7 +61,7 @@ const EXPERIENCIAS: Array<{ titulo: string; texto: string }> = [
   {
     titulo: "Una noche en el bosque nativo",
     texto:
-      "La experiencia que nadie te cuenta: el silencio del bosque de noche, el cielo cordillerano estrellado y despertar entre robles. Es lo que nosotros ofrecemos en Domos TreePod (km 72): domos geodésicos calefaccionados en pleno bosque nativo, con tinaja de ciprés en temporada (primavera a otoño).",
+      "La experiencia que nadie te cuenta: el silencio del bosque de noche, el cielo cordillerano estrellado y despertar entre robles. Es lo que nosotros ofrecemos en Domos TreePod (km 72): domos geodésicos calefaccionados en pleno bosque nativo.",
   },
 ];
 
@@ -117,7 +117,7 @@ export default function GuiaContenidoPage() {
             Ver disponibilidad en Domos TreePod
           </Link>
           <p className="caption-editorial mt-3">
-            4,9★ · 209 reseñas · Registro SERNATUR N° 36805
+            Opiniones de huéspedes · Registro SERNATUR N° 36805
           </p>
         </section>
       </main>

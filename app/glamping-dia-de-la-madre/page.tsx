@@ -17,8 +17,6 @@ export const metadata: Metadata = {
         'glamping día de la madre chillán',
         'glamping chillán',
         'domos equipados ñuble',
-        'glamping con tinaja',
-        'escapada romántica con tinaja',
         'domos en chillán',
         'regalo día de la madre experiencia',
         'glamping ñuble',
@@ -36,7 +34,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'Glamping para el Día de la Madre | Domos TreePod Valle Las Trancas',
         description: 'Regala una noche en domos geodésicos en Valle Las Trancas. Una escapada para mamá, entre bosque nativo y montaña.',
-        images: ['/images/wellness/Tinaja1.jpg'],
+        images: ['/images/real/domo-bajo-bosque.jpg'],
         type: 'website',
         locale: 'es_CL',
     },
@@ -66,19 +64,10 @@ const jsonLd = {
         "addressCountry": "CL"
     },
     "priceRange": "$$",
-    "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "209"
-    },
 };
 
 // La experiencia como índice numerado de revista, sin iconos ni tarjetas
 const experiencia = [
-    {
-        title: "Tinaja de ciprés (servicio adicional)",
-        desc: "Agua caliente, vista a la montaña y cielo estrellado. Disponible para contratar como servicio adicional."
-    },
     {
         title: "Domo geodésico equipado",
         desc: "Cama matrimonial y dos camas individuales, ropa de cama de calidad, calefacción, baño privado y vistas al bosque nativo de Ñuble."
@@ -113,8 +102,8 @@ export default function GlampingDiaDeLaMadrePage() {
 
             {/* PORTADA — foto a sangre, leyenda abajo-izquierda */}
             <CinematicSection
-                image="/images/wellness/Tinaja1.jpg"
-                alt="Tinaja de ciprés en Domos TreePod Valle Las Trancas — Día de la Madre"
+                image="/images/real/domo-bajo-bosque.jpg"
+                alt="Domo en el bosque de Valle Las Trancas"
                 eyebrow="10 de Mayo 2026 · Día de la Madre"
                 eyebrowKicker
                 title={<>Un regalo que mamá va a recordar siempre</>}
@@ -123,7 +112,7 @@ export default function GlampingDiaDeLaMadrePage() {
                 titleAs="h1"
                 stat="10"
                 statCaption="de mayo · Día de la Madre"
-                photoCaption="Tinaja de ciprés, Valle Las Trancas"
+                photoCaption="Domo en Valle Las Trancas"
                 ctaSlot={
                     <div className="flex flex-col sm:flex-row sm:items-center gap-6">
                         <TrackedLink

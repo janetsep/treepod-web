@@ -130,7 +130,7 @@ export default function FiestasPatriasPage() {
             }}
             resenas={{
                 title: <>Lo que dicen <span className="italic">nuestros huéspedes</span></>,
-                lead: "4,9 · 209 reseñas de todas las plataformas",
+                lead: "Opiniones de huéspedes en nuestras plataformas",
                 cta: {
                     href: reservaHref,
                     eventName: "click_reservar_fiestas_patrias_testimonios",

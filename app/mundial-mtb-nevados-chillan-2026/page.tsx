@@ -64,7 +64,7 @@ export default function MundialMtbPage() {
                 eyebrow="Mundial UCI MTB 2026 · Nevados de Chillán"
                 eyebrowKicker
                 title={<>Tú te concentras en pedalear. Nosotros te damos dónde descansar y recuperarte.</>}
-                text="La base para tu equipo durante el Mundial UCI MTB 2026 en Nevados de Chillán. Domos en Valle Las Trancas, con tinaja privada para recuperarte (servicio de temporada)."
+                text="La base para tu equipo durante el Mundial UCI MTB 2026 en Nevados de Chillán. Domos en Valle Las Trancas, rodeados de bosque nativo."
                 priority
                 titleAs="h1"
                 stat="26–29"
@@ -132,53 +132,6 @@ export default function MundialMtbPage() {
             </section>
 
             <GeoDivider left="46%" />
-
-            {/* N° 02 — RECUPERACIÓN DEPORTIVA (TINAJA): artículo asimétrico */}
-            <section className="py-16 md:py-24 bg-white">
-                <div className="mx-auto max-w-[1280px] px-5 md:px-10">
-                    <SectionFolio num="N° 02" label="Recuperación" note="Servicio de temporada" />
-
-                    <div className="grid grid-cols-12 gap-x-4 md:gap-x-6 gap-y-10 items-center">
-                        <figure className="col-span-12 lg:col-span-7">
-                            <div className="relative aspect-[4/3] w-full rounded-[2px] overflow-hidden">
-                                <Image
-                                    src="/images/wellness/Tinaja1.jpg"
-                                    alt="Tinaja caliente de recuperación"
-                                    fill
-                                    sizes="(max-width: 1024px) 100vw, 50vw"
-                                    className="object-cover"
-                                />
-                            </div>
-                            <figcaption className="mt-2 flex items-center gap-2">
-                                <span className="w-5 h-px bg-[#00ADEF]" aria-hidden="true" />
-                                <span className="caption-editorial">Agua caliente al volver del cerro</span>
-                            </figcaption>
-                        </figure>
-
-                        <div className="col-span-12 lg:col-span-5">
-                            <p className="dato text-[#5B5348] mb-4">Recuperación para tus piernas</p>
-                            <h2 className="display-lg text-[#1E1B16]">
-                                Tu propia <span className="italic underline decoration-[#00ADEF] decoration-[3px] underline-offset-[6px]">tinaja caliente</span>
-                            </h2>
-                            <p className="text-[15px] md:text-base text-[#5B5348] leading-relaxed mt-6 mb-8">
-                                Después de horas en el cerro, el agua caliente ayuda a relajar y descargar las piernas para el día siguiente. La tinaja está disponible para contratar como servicio adicional.
-                            </p>
-                            <ul className="space-y-3.5">
-                                {[
-                                    "Lista a buena temperatura cuando vuelves de la montaña.",
-                                    "Uso exclusivo para tu domo: reservas tu hora sin compartir.",
-                                    "Tranquilidad en el bosque nativo para descansar la mente."
-                                ].map((item, i) => (
-                                    <li key={i} className="flex items-start gap-3 border-b border-dotted border-[#1E1B16]/15 pb-3 last:border-0">
-                                        <TriBullet className="w-2.5 h-2 text-[#00ADEF] shrink-0 mt-1.5" />
-                                        <span className="text-[15px] text-[#1E1B16] leading-relaxed">{item}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
 
             <GeoDivider left="78%" />
 

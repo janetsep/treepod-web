@@ -57,8 +57,6 @@ export default function PortugueseSkiPage() {
                 text="O TreePod é um glamping de 4 domos no bosque nativo do Valle Las Trancas, na estrada para o Nevados de Chillán — um dos destinos de neve mais conhecidos da América do Sul."
                 priority
                 titleAs="h1"
-                stat="4,9"
-                statCaption="209 avaliações em todas as plataformas"
                 photoCaption="Primavera no TreePod, Valle Las Trancas"
             />
 

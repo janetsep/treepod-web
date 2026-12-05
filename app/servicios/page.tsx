@@ -15,17 +15,6 @@ import { btnPrimary } from '../components/deco/cta';
 export default function ServicesPage() {
     const mainServices = [
         {
-            title: "Tinaja privada bajo las estrellas",
-            subtitle: "Uso exclusivo · Servicio adicional",
-            description: "Tu propia tinaja de ciprés al aire libre, temperada a leña y con vista al bosque. Sin compartir. Disponible para contratar como servicio adicional por $48.000.",
-            image: "/images/wellness/Tinaja1.jpg",
-            alt: "Tinaja privada de ciprés al aire libre en TreePod",
-            caption: "Tinaja privada, al aire libre",
-            features: ["Servicio adicional · $48.000", "Uso exclusivo, sin compartir", "Agua caliente a leña, al aire libre"],
-            buttonText: "Ver disponibilidad y precio",
-            href: "/disponibilidad"
-        },
-        {
             title: "Desayuno en tu domo y parrilla a domicilio",
             subtitle: "Servicios adicionales",
             description: "Puedes agregar un desayuno cordillerano servido en tu domo o pedir la parrilla para tu terraza. Ambos son servicios adicionales.",
@@ -47,7 +36,7 @@ export default function ServicesPage() {
                 alt="Comida servida al aire libre entre el bosque nativo de TreePod"
                 eyebrow="Servicios TreePod"
                 title={<>Todo listo para que<br className="hidden md:block" /> no muevas un dedo</>}
-                text="Desayuno, parrilla y tinaja privada disponibles como servicios adicionales."
+                text="Desayuno y parrilla disponibles como servicios adicionales."
                 ctaText="Ver disponibilidad y precio"
                 ctaHref="/disponibilidad"
                 priority

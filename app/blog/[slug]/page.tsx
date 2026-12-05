@@ -83,7 +83,7 @@ Días largos y temperaturas agradables para recorrer el valle a pie.
 El bosque nativo se llena de tonos rojos, dorados y ocres. Es la temporada favorita de fotógrafos y de quienes buscan tranquilidad: hay menos visitantes y los paisajes están en su mejor momento.
 
 ### Descanso junto a la estufa
-Las noches frescas son perfectas para un asado con la parrilla en tu domo o un libro junto a la estufa. La tinaja al aire libre es un servicio de temporada: consúltanos si estará disponible en la fecha de tu visita.
+Las noches frescas son perfectas para un asado con la parrilla en tu domo o un libro junto a la estufa.
 
 ## Resumen rápido
 
@@ -293,7 +293,7 @@ Si quieres armar el panorama completo según la época del año, revisa nuestra 
         title: 'Termas de Chillán por el Día desde Valle Las Trancas',
         excerpt: 'Cómo ir a las termas por el día desde el valle: cuándo conviene, qué llevar y dónde ver las entradas vigentes.',
         metaDescription: 'Termas de Chillán por el día desde Valle Las Trancas: a minutos en auto, qué llevar, cuándo ir y dónde revisar precios y horarios actualizados.',
-        image: '/images/wellness/Tinaja1.jpg',
+        image: '/images/real/NODomoPrimavera.jpg',
         content: `
 Ir a las termas es el panorama clásico del valle, y desde Las Trancas se hace fácil por el día: las piscinas termales están a unos **12 minutos en auto**, subiendo por la misma Ruta N-55.
 
@@ -577,7 +577,7 @@ La gracia del domo en invierno es simple: su forma geodésica distribuye el calo
 - **Termas de Chillán**: piscinas termales de origen volcánico, un panorama perfecto para el día después del ski.
 - **El valle**: restaurantes de montaña y cafeterías a minutos del glamping. Te dejamos recomendaciones al llegar.
 
-Nuestra tinaja de exterior está disponible como servicio adicional. Puedes seleccionarla al reservar; su disponibilidad se confirma para las fechas de tu estadía.
+
 
 ## ¿Es seguro llegar en invierno con auto?
 
@@ -613,7 +613,7 @@ Reserva directo y paga solo el 50% de abono; el saldo se paga en el check-in. [V
     'escapada-romantica-glamping-chile': {
         title: 'Escapada Romántica en Chile: un Domo en el Bosque para Dos',
         excerpt: 'Por qué un domo geodésico en Las Trancas le gana al hotel de siempre: cielo desde la cama, bosque privado y cero logística.',
-        metaDescription: 'Escapada romántica en Chile: glamping para dos en un domo geodésico en Valle Las Trancas. Tinaja de temporada, desayuno en el bosque y cielo estrellado desde la cama.',
+        metaDescription: 'Escapada romántica en Chile: glamping para dos en un domo geodésico en Valle Las Trancas. Desayuno en el bosque y cielo estrellado desde la cama.',
         image: '/images/Galeria/Domo3noche.jpeg',
         content: `
 El plan romántico de siempre — hotel, cena, spa — está bien. Pero no sorprende a nadie. Si lo que buscas es un fin de semana que se recuerde, cambia la habitación por un domo geodésico en un bosque nativo de la cordillera.
@@ -627,7 +627,7 @@ Cada domo es un espacio privado para dos personas, con capacidad máxima para cu
 ## Los momentos que hacen la escapada
 
 - **El amanecer desde la cama**: la luz entra por la cúpula y el bosque aparece de a poco. Nadie se levanta temprano en vacaciones, hasta que amanece así.
-- **La tinaja de ciprés para dos** (servicio adicional, con reserva): agua caliente mineralizada de vertientes del río Chillán, al aire libre, rodeados de robles. Puedes contratarla para tu estadía.
+
 - **Desayuno en el domo** (adicional opcional): productos locales del valle servidos en tu domo, coordinando el horario al reservar.
 - **El asado en el domo**: pídenos la parrilla, te la llevamos al domo y cierras el día con un asado entre los árboles.
 
@@ -985,7 +985,7 @@ export default async function BlogPost({ params }: Props) {
                                 <span className="italic text-[#00ADEF]">en bosque nativo</span>
                             </h2>
                             <p className="lead text-[#F7F3EC]/80 mt-6 max-w-2xl font-display italic">
-                                Calefacción a pellet las 24 horas, WiFi Starlink y tinaja privada en temporada. Reserva directa con abono del 50%.
+                                Calefacción a pellet las 24 horas, WiFi Starlink. Reserva directa con abono del 50%.
                             </p>
                         </div>
                         <div className="col-span-12 lg:col-span-4 flex flex-col lg:items-end gap-6">

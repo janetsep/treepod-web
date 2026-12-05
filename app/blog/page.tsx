@@ -35,7 +35,7 @@ const blogPosts = [
     {
         slug: 'escapada-romantica-glamping-chile',
         title: 'Escapada Romántica en Chile: un Domo en el Bosque para Dos',
-        excerpt: 'Por qué un domo geodésico en Las Trancas le gana al hotel de siempre: el amanecer desde la cama, tinaja de temporada para dos y cero logística. Ideas para un fin de semana distinto.',
+        excerpt: 'Por qué un domo geodésico en Las Trancas le gana al hotel de siempre: el amanecer desde la cama y la tranquilidad del bosque. Ideas para un fin de semana distinto.',
         image: '/images/Galeria/Domo3noche.jpeg',
         category: 'Guías',
         readTime: '4 min',
@@ -148,7 +148,7 @@ const blogPosts = [
         slug: 'termas-chillan-por-el-dia-desde-las-trancas',
         title: 'Termas de Chillán por el Día desde Valle Las Trancas',
         excerpt: 'Cómo ir a las termas por el día desde el valle: cuándo conviene, qué llevar y dónde revisar las entradas vigentes sin datos vencidos.',
-        image: '/images/wellness/Tinaja1.jpg',
+        image: '/images/real/NODomoPrimavera.jpg',
         category: 'Termas',
         readTime: '4 min',
         publishDate: '2026-07-06',

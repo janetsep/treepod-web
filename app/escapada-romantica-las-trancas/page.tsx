@@ -11,8 +11,8 @@ import GeoDivider from '../components/deco/GeoDivider';
 import { btnPrimary, btnPrimaryDark, linkLineDark } from '../components/deco/cta';
 
 export const metadata: Metadata = {
-    title: 'Escapada Romántica con Tinaja en Las Trancas | TreePod',
-    description: 'Domo privado para dos en el bosque de Las Trancas: tinaja de ciprés en temporada, estufa a pellet y cielo estrellado. Reserva directo, sin comisiones.',
+    title: 'Escapada Romántica en Las Trancas | TreePod',
+    description: 'Domo privado para dos en el bosque de Las Trancas: estufa a pellet y cielo estrellado. Reserva directo, sin comisiones.',
     keywords: [
         'escapada romantica las trancas',
         'escapada romantica chile',
@@ -20,17 +20,15 @@ export const metadata: Metadata = {
         'domos romanticos las trancas',
         'escapada de pareja chile',
         'aniversario las trancas',
-        'tinaja privada pareja',
         'glamping parejas chile',
         'noche romantica domos',
-        'escapada romantica con tinaja',
     ],
     alternates: {
         canonical: '/escapada-romantica-las-trancas',
     },
     openGraph: {
-        title: 'Escapada Romántica con Tinaja en Las Trancas | TreePod',
-        description: 'Domo privado para dos en el bosque de Las Trancas: tinaja de ciprés en temporada, estufa a pellet y cielo estrellado.',
+        title: 'Escapada Romántica en Las Trancas | TreePod',
+        description: 'Domo privado para dos en el bosque de Las Trancas: estufa a pellet y cielo estrellado.',
         images: ['/images/Galeria/domo-iluminado-noche.jpg'],
         type: 'website',
         locale: 'es_CL',
@@ -43,10 +41,6 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(w
 
 // Razones como índice numerado de revista, sin iconos ni tarjetas
 const razones = [
-    {
-        title: "Un domo solo para ustedes",
-        desc: "Cada domo está separado del resto e inmerso en bosque nativo, con su propio acceso. Sin pasillos de hotel. La tinaja de ciprés está disponible como servicio adicional para contratar durante tu estadía."
-    },
     {
         title: "Noches bajo las estrellas sin salir del domo",
         desc: "El domo geodésico tiene panorámicas amplias. Desde la cama ves las estrellas y el bosque nativo, sin salir de las cobijas."
@@ -74,11 +68,6 @@ const galeria = [
         src: "/images/Galeria/noche-domo-iluminado-2-2.jpg",
         alt: "Domo iluminado para una noche romántica",
         caption: "Noche en el domo · iluminación cálida",
-    },
-    {
-        src: "/images/wellness/Tinaja5.jpg",
-        alt: "Tinaja privada de ciprés para dos",
-        caption: "Tinaja de ciprés · servicio adicional, disponible para contratar",
     },
     {
         src: "/images/interiors/interior-domo-acogedor-89-2.jpg",
@@ -222,7 +211,7 @@ export default function EscapadaRomanticaPage() {
             {/* N° 03 — RESEÑAS */}
             <section className="py-16 md:py-24 bg-[#F7F3EC]">
                 <div className="mx-auto max-w-[1280px] px-5 md:px-10">
-                    <SectionFolio num="N° 03" label="Reseñas reales" note="4,9 · 209 reseñas" />
+                    <SectionFolio num="N° 03" label="Reseñas reales" note="Opiniones de huéspedes" />
 
                     <div className="grid grid-cols-12 gap-x-4 md:gap-x-6 mb-12">
                         <div className="col-span-12 lg:col-span-8">
@@ -231,7 +220,7 @@ export default function EscapadaRomanticaPage() {
                             </h2>
                             <p className="mt-5 flex items-center gap-2 dato text-[#5B5348]">
                                 <TriBullet className="w-2 h-1.5 text-[#00ADEF] shrink-0" />
-                                4,9 estrellas con 209 reseñas en todas las plataformas
+                                Opiniones de huéspedes en nuestras plataformas
                             </p>
                         </div>
                     </div>

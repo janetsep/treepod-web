@@ -61,10 +61,6 @@ export default function SemanaSantaPage() {
                         desc: "Duerme hasta la hora que quieras y despierta rodeado de bosque nativo, sin horarios que cumplir."
                     },
                     {
-                        title: "Bosque nativo y cielo estrellado",
-                        desc: "Domos separados entre sí e inmersos en bosque nativo. En las noches despejadas, el cielo de Las Trancas se llena de estrellas. La tinaja de ciprés está disponible para contratar como servicio adicional."
-                    },
-                    {
                         title: "Afuera hace frío, adentro estás en polera",
                         desc: "Nada de pasar frío en la montaña. Tu domo tiene una estufa a pellet automática que lo mantiene cálido de día y de noche."
                     },
@@ -91,11 +87,6 @@ export default function SemanaSantaPage() {
                         src: "/images/EquipamientoParaTuEstadia/Cocina.jpg",
                         alt: "Cocina completa del domo",
                         caption: "Cocina equipada · todo para cocinar",
-                    },
-                    {
-                        src: "/images/wellness/Tinaja1.jpg",
-                        alt: "Tinaja de ciprés rodeada de bosque nativo",
-                        caption: "Tinaja de ciprés · servicio adicional, disponible para contratar",
                     },
                     {
                         src: "/images/EquipamientoParaTuEstadia/interior-domo-acogedor-21-3.jpg",

@@ -21,7 +21,7 @@ export default async function GloriasNavalesPage() {
                 position: "center 30%",
                 eyebrow: "Finde Largo 21–24 Mayo · Valle Las Trancas",
                 title: <>Tu finde largo de Glorias Navales en el bosque nativo de Valle Las Trancas</>,
-                text: "4 días en la cordillera, con el bosque nativo y opción de tinaja privada (servicio adicional, disponible para contratar).",
+                text: "4 días en la cordillera, rodeados de bosque nativo.",
                 priceLine: priceText,
                 priceSub: "Glorias Navales · 21 al 24 Mayo 2026",
                 stat: "21–24",
@@ -50,10 +50,6 @@ export default async function GloriasNavalesPage() {
                         desc: "Mayo en Las Trancas tiene días templados, noches frescas y colores de otoño, lejos de las multitudes de la temporada alta de invierno."
                     },
                     {
-                        title: "Tinaja privada opcional (servicio de temporada)",
-                        desc: "Tinaja de ciprés con agua caliente, en uso exclusivo para tu domo. Está disponible para contratar como servicio adicional."
-                    },
-                    {
                         title: "Calefacción automática 24/7",
                         desc: "Las noches de mayo son frescas. Tu domo mantiene una temperatura agradable con estufa a pellet automática mientras afuera disfrutas el otoño."
                     },
@@ -75,11 +71,6 @@ export default async function GloriasNavalesPage() {
                         src: "/images/EquipamientoParaTuEstadia/interior-cama-estufa.jpg",
                         alt: "Interior cálido del domo con estufa automática",
                         caption: "Calor perfecto · estufa automática",
-                    },
-                    {
-                        src: "/images/wellness/Tinaja1.jpg",
-                        alt: "Tinaja privada en el bosque para Glorias Navales",
-                        caption: "Tinaja privada · servicio de temporada",
                     },
                     {
                         src: "/images/EquipamientoParaTuEstadia/Cocina.jpg",

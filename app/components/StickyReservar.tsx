@@ -74,7 +74,7 @@ export default function StickyReservar({hideOnMobile = false}: {hideOnMobile?: b
                   </span>
                 </div>
                 <div className="text-[10px] uppercase tracking-[0.1em] text-[#5B5348] truncate mt-0.5">
-                  /noche · 2 personas · 4,9 (209)
+                  /noche · 2 personas
                   {desde.nochesMin > 1 ? ` · ${desde.nochesMin}+ noches` : ""}
                 </div>
               </>

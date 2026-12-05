@@ -24,14 +24,6 @@ const amenities: {
   objectPosition?: string;
 }[] = [
   {
-    title: "Tinaja caliente privada al aire libre",
-    description:
-      "Tu propia tinaja de ciprés temperada a leña, con vista al bosque y sin compartir. Disponible para contratar como servicio adicional.",
-    seasonal: true,
-    image: "/images/wellness/Tinaja5.jpg",
-    objectPosition: "object-center",
-  },
-  {
     title: "Cero humo, cero frío",
     description:
       "Olvídate de cargar leña: la estufa automática mantiene tu domo cálido las 24 horas.",

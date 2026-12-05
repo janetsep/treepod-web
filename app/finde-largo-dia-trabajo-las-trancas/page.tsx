@@ -3,7 +3,7 @@ import SeasonalLanding from '../components/SeasonalLanding';
 
 export const metadata: Metadata = {
     title: 'Finde Largo Mayo Las Trancas | Escapada 1 Mayo Ñuble — TreePod',
-    description: 'Pasa el finde largo del día del trabajo en Valle Las Trancas. Domos geodésicos en bosque nativo, con tinaja privada opcional (servicio de temporada). Escapada 1 mayo Ñuble.',
+    description: 'Pasa el finde largo del día del trabajo en Valle Las Trancas. Domos geodésicos en bosque nativo. Escapada 1 mayo Ñuble.',
     keywords: ['finde largo mayo Las Trancas', 'escapada 1 mayo Ñuble', 'día del trabajo Valle Las Trancas', 'glamping finde largo', 'domos geodésicos mayo', 'alojamiento 1 mayo chile', 'finde largo ñuble', 'glamping día del trabajo'],
     // Landing de fecha pasada (finde largo 01-04 mayo 2026): noindex hasta
     // reutilizarla para la próxima edición, para no invitar a reservar fechas vencidas.
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     },
     openGraph: {
         title: 'Finde Largo Mayo Las Trancas | Escapada 1 Mayo Ñuble — TreePod',
-        description: 'Pasa el finde largo del día del trabajo en Valle Las Trancas. Domos geodésicos en bosque nativo, con tinaja privada opcional (servicio de temporada).',
+        description: 'Pasa el finde largo del día del trabajo en Valle Las Trancas. Domos geodésicos en bosque nativo.',
         images: ['/images/hero/Las Trancas Bosque Nativo 4.jpeg'],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Finde Largo Mayo Las Trancas | Escapada 1 Mayo Ñuble — TreePod',
-        description: 'Finde largo del día del trabajo en Valle Las Trancas. Domos en el bosque, con tinaja privada opcional (servicio de temporada).',
+        description: 'Finde largo del día del trabajo en Valle Las Trancas. Domos en el bosque.',
         images: ['/images/hero/Las Trancas Bosque Nativo 4.jpeg'],
     }
 };
@@ -42,7 +42,7 @@ export default function FindeLargoPage() {
                 alt: "Finde largo mayo Las Trancas TreePod",
                 eyebrow: "Finde Largo Mayo · Valle Las Trancas",
                 title: <>Tu finde largo del día del trabajo en el bosque nativo de Valle Las Trancas</>,
-                text: "Tres días en la montaña, con el bosque nativo y el otoño en la cordillera. Con opción de tinaja privada (servicio adicional, disponible para contratar).",
+                text: "Tres días en la montaña, con el bosque nativo y el otoño en la cordillera.",
                 priceLine: "Tarifas según temporada",
                 priceSub: "Revisa el precio de tus fechas en el calendario de reservas",
                 stat: "01–04",
@@ -71,10 +71,6 @@ export default function FindeLargoPage() {
                         desc: "Mayo en Las Trancas tiene días templados, noches frescas y colores de otoño, lejos de las multitudes de la temporada alta de invierno."
                     },
                     {
-                        title: "Tinaja privada opcional (servicio de temporada)",
-                        desc: "Tinaja de ciprés con agua caliente, en uso exclusivo para tu domo. Está disponible para contratar como servicio adicional."
-                    },
-                    {
                         title: "Calefacción automática 24/7",
                         desc: "Las noches de mayo son frescas. Tu domo mantiene una temperatura agradable con estufa a pellet automática mientras afuera disfrutas el otoño."
                     },
@@ -96,11 +92,6 @@ export default function FindeLargoPage() {
                         src: "/images/EquipamientoParaTuEstadia/interior-cama-estufa.jpg",
                         alt: "Interior cálido del domo con estufa automática",
                         caption: "Calor perfecto · estufa automática",
-                    },
-                    {
-                        src: "/images/wellness/Tinaja1.jpg",
-                        alt: "Tinaja privada en el bosque para el finde largo",
-                        caption: "Tinaja privada · servicio de temporada",
                     },
                     {
                         src: "/images/EquipamientoParaTuEstadia/Cocina.jpg",

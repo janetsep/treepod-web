@@ -35,9 +35,6 @@ const GALLERY_IMAGES: GalleryImage[] = [
 
     // --- EXPERIENCIA & WELLNESS ---
     { src: "/images/real/comidatreepod.jpg", alt: "Gastronomía local en la terraza", aspect: "landscape" },
-    { src: "/images/wellness/Tinaja5.jpg", alt: "Tinaja de madera en la terraza, rodeada de bosque nativo", caption: "Tinaja en el bosque", id: "tinaja-en-el-bosque", aspect: "landscape" },
-
-    // --- INTERIORES REALES ---
     { src: "/images/interiors/interior-domo-acogedor-89-2.jpg", alt: "Cama principal bajo la cúpula del domo, con el bosque alrededor", aspect: "landscape" },
     { src: "/images/interiors/interior-domo-acogedor-84-2.jpg", alt: "Kitchenette del domo: cafetera Nespresso y amenidades TreePod", aspect: "portrait" },
     { src: "/images/interiors/interior-domo-acogedor-66-2.jpg", alt: "Copas de vino y pan en la kitchenette del domo", aspect: "landscape" },

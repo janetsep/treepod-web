@@ -55,7 +55,7 @@ export default function TerminosPage() {
                     <h2 className="text-text-main font-display font-bold mt-10 mb-4 text-2xl">2. Política de Cancelación y Modificación</h2>
                     <p>Comprendemos que los planes pueden cambiar, sin embargo nuestras políticas protegen la disponibilidad limitada de nuestros domos.</p>
                     <ul className="list-disc pl-6 space-y-2 mb-6">
-                        <li><strong>Cancelaciones por parte del huésped:</strong> Con más de 15 días de antelación al check-in, se reembolsará o permitirá reprogramar según el contacto directo y las condiciones contratadas. Cancelaciones dentro de los 14 días previos o "No-Show" no aplican para devolución. El detalle final estará visible en tu comprobante de reserva de acuerdo a cada tarifa.</li>
+                        <li><strong>Cancelaciones por parte del huésped:</strong> Con 15 días o más de antelación al check-in, se permitirá solicitar reembolso o reprogramación según el contacto directo y las condiciones contratadas. Cancelaciones dentro de los 14 días previos o no presentación no aplican para devolución. El detalle final estará visible en tu comprobante de reserva de acuerdo a cada tarifa.</li>
                         <li><strong>Rebaja de noches:</strong> Cuentan como cancelación sobre esas noches en específico.</li>
                         <li><strong>Casos de fuerza mayor:</strong> Te pedimos contactarnos a través de los canales oficiales. Evaluaremos cada solicitud bajo nuestra exclusiva consideración y política interna.</li>
                     </ul>

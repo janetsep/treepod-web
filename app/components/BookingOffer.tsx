@@ -18,8 +18,8 @@ export default function BookingOffer({nights, guests, total, deposit, children}:
     <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] items-center gap-3 sm:gap-4">
       <div className="relative aspect-[4/3] self-start overflow-hidden rounded-[2px] bg-[#F7F3EC]">
         <Image
-          src="/images/EquipamientoParaTuEstadia/interior-domo-acogedor-21-3.jpg"
-          alt="Cama del domo TreePod junto al ventanal con vista al bosque"
+          src="/images/EquipamientoParaTuEstadia/interior-cama-estufa.jpg"
+          alt="Dormitorio del domo TreePod con cama y calefacción"
           fill
           sizes="(min-width: 1024px) 220px, (min-width: 640px) 35vw, 32vw"
           className="object-cover"
@@ -49,7 +49,7 @@ export default function BookingOffer({nights, guests, total, deposit, children}:
       <p className="text-[12px] text-[#5B5348] mt-2">Saldo al llegar: <span data-offer-balance className="font-semibold tabular-nums text-[#1E1B16]">{money(total-deposit)}</span></p>
     </div>
     <p className="text-xs leading-snug text-[#5B5348]">
-      Desayuno y extras con costo adicional. Tinaja de temporada, sujeta a disponibilidad.
+      Desayuno y extras con costo adicional, sujetos a disponibilidad.
     </p>
     {children}
   </section>;

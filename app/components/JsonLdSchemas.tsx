@@ -25,12 +25,8 @@ const LODGING_SCHEMA = {
   "geo": { "@type": "GeoCoordinates", "latitude": "-36.9116", "longitude": "-71.5069" },
   "image": "https://domostreepod.cl/images/hero/domo-treepod-camara-18-2.jpg",
   "priceRange": "$$",
-  // Sin starRating: en schema.org es la clasificación oficial del establecimiento
-  // (estrellas de hotel), no el promedio de reseñas; eso va en aggregateRating.
-  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "209", "bestRating": "5" },
   "amenityFeature": [
     { "@type": "LocationFeatureSpecification", "name": "WiFi Starlink", "value": true },
-    { "@type": "LocationFeatureSpecification", "name": "Tinaja de ciprés privada (servicio de temporada)", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "Estufa a pellet automática", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "Cafetera Nespresso", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "Cocina equipada", "value": true },

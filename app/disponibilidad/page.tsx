@@ -317,7 +317,7 @@ function DisponibilidadContent() {
         .order("precio", { ascending: true });
 
       if (error) throw error;
-      if (data) setServicios(data);
+      if (data) setServicios(data.filter((service: Servicio) => !service.nombre.toLowerCase().includes("tinaja")));
     } catch (err) {
       console.error("Error fetching services:", err);
     }
@@ -886,15 +886,15 @@ function DisponibilidadContent() {
           {/* Fila de confianza tipo masthead: el "50% hoy" es el reductor de
               fricción n° 1 y se ve también en mobile. */}
           <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 dato text-[#5B5348]">
-            {resultado ? <span className="font-semibold text-[#1E1B16]">
-              {resultado.noches} {resultado.noches === 1 ? 'noche' : 'noches'} · {adultos} {adultos === 1 ? 'persona' : 'personas'} · Total ${(calcularTotalConServicios() || 0).toLocaleString("es-CL")}
-            </span> : tarifaDesde && (
+            {ofertaDisponible ? <span className="font-semibold text-[#1E1B16]">
+              {ofertaDisponible.noches} {ofertaDisponible.noches === 1 ? 'noche' : 'noches'} · {adultos} {adultos === 1 ? 'persona' : 'personas'} · Total ${(calcularTotalConServicios() || 0).toLocaleString("es-CL")}
+            </span> : sinDisponibilidad ? <span className="font-semibold text-[#1E1B16]">Sin disponibilidad para las fechas elegidas</span> : tarifaDesde && (
               <>
                 <span className="font-semibold text-[#1E1B16]">Desde ${tarifaDesde.toLocaleString("es-CL")} por noche para 2 personas en estadías de 2 noches o más. También puedes consultar por 1 noche.</span>
                 <span className="text-[#5B5348]/40" aria-hidden="true">·</span>
               </>
             )}
-            <span>4,9 · 209 reseñas</span>
+            <span>Opiniones de huéspedes</span>
             <span className="text-[#5B5348]/40" aria-hidden="true">·</span>
             <span>Mejor precio directo, sin comisiones</span>
             <span className="text-[#5B5348]/40" aria-hidden="true">·</span>
@@ -1087,7 +1087,7 @@ function DisponibilidadContent() {
                           {isTinaja && (
                             <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5B5348] border-b border-dotted border-[#5B5348]/50 pb-0.5">
                               <TriBullet className="w-2 h-1.5 text-[#00ADEF] shrink-0" />
-                              Servicio adicional · $48.000
+                              Servicio adicional · ${(s.precio || 0).toLocaleString("es-CL")}
                             </span>
                           )}
                           <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">

@@ -1,11 +1,8 @@
 import SectionFolio from "./SectionFolio";
-import TriBullet from "./deco/TriBullet";
+import GoogleReviewSummary from "./GoogleReviewSummary";
 import { RESENAS, RESUMEN, DISTINCIONES, DISTINCION_PRINCIPAL, DISTINCION_SUPERHOST, type Resena } from "../data/resenas";
 
-// Artículo 02 — el dato real como titular: "4,9" gigante en Fraunces con la marca
-// de kilómetro al costado. Reseñas PROPIAS (reemplaza Elfsight): citas reales de
-// huéspedes desde app/data/resenas.ts. Texto renderizado en el HTML → indexable
-// por Google, cero JS externo, costo cero.
+// Reseñas destacadas enlazadas a su fuente y resumen de Google cuando esté configurado.
 
 function Estrellas({ n }: { n: number }) {
   return (
@@ -55,7 +52,7 @@ function TarjetaResena({ r }: { r: Resena }) {
 export function ResenasGrid() {
   return (
     <div className="grid gap-5 md:grid-cols-3 text-left">
-      {RESENAS.filter((r) => r.destacada).map((r, i) => (
+      {RESENAS.filter((r) => r.destacada && r.autor !== "Lidia y Andrés" && !r.texto.toLowerCase().includes("tinaja")).map((r, i) => (
         <TarjetaResena key={i} r={r} />
       ))}
     </div>
@@ -66,19 +63,14 @@ export default function Testimonios() {
   return (
     <section className="bg-[#F7F3EC] py-14 md:py-20" id="testimonios">
       <div className="mx-auto max-w-[1280px] px-5 md:px-10">
-        <SectionFolio num="N° 02" label="Huéspedes" note="Estas aguas tienen fama desde 1869" />
+        <SectionFolio num="N° 02" label="Huéspedes" note="Experiencias en TreePod" />
 
         <div className="grid grid-cols-12 gap-x-4 md:gap-x-6 gap-y-10">
           <div className="col-span-12 lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <h2 className="sr-only">Lo que dicen nuestros huéspedes</h2>
-              <div className="flex items-start gap-3" aria-hidden="true">
-                <TriBullet className="w-4 h-3.5 text-[#00ADEF] shrink-0 mt-5" />
-                <span className="font-display font-medium text-[clamp(5rem,10vw,9rem)] leading-none tabular-nums text-[#1E1B16]">
-                  {RESUMEN.rating}
-                </span>
-              </div>
-              <p className="caption-editorial mt-3">{RESUMEN.totalTexto}</p>
+              <p className="font-display text-3xl">Opiniones de nuestros huéspedes</p>
+              <GoogleReviewSummary />
 
               <ul className="mt-8 space-y-2 max-w-xs">
                 {RESUMEN.plataformas.map((p) => (
@@ -95,9 +87,6 @@ export default function Testimonios() {
                     ) : (
                       <span className="text-sm font-semibold text-[#1E1B16]">{p.nombre}</span>
                     )}
-                    <span className="text-sm text-[#5B5348] text-right">
-                      <strong className="text-[#1E1B16]">{p.rating}</strong>
-                    </span>
                   </li>
                 ))}
               </ul>
@@ -184,7 +173,7 @@ export default function Testimonios() {
 
           <div className="col-span-12 lg:col-span-8">
             <div className="columns-1 md:columns-2 gap-5">
-              {RESENAS.map((r, i) => (
+              {RESENAS.filter((r) => r.autor !== "Lidia y Andrés" && !r.texto.toLowerCase().includes("tinaja")).map((r, i) => (
                 <TarjetaResena key={i} r={r} />
               ))}
             </div>

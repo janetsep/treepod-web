@@ -21,7 +21,6 @@ export const metadata: Metadata = {
         'domos las trancas',
         'domos nevados de chillan',
         'domos en las trancas chillan',
-        'domos con tinaja chillán',
     ],
     alternates: {
         canonical: '/domos-geodesicos-chillan',
@@ -61,12 +60,7 @@ const jsonLd = {
         "latitude": -36.9116,
         "longitude": -71.5069
     },
-    "priceRange": "$$",
-    "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "209"
-    }
+    "priceRange": "$$"
 };
 
 // Especificaciones como índice numerado de revista, sin iconos ni tarjetas
@@ -82,10 +76,6 @@ const especificaciones = [
     {
         title: "Climatización inteligente con pellet",
         desc: "Estufa a pellet programable que mantiene el domo cálido toda la noche. No necesitas levantarte a alimentar el fuego: el domo amanece tibio incluso cuando afuera está nevando."
-    },
-    {
-        title: "Tinaja de ciprés privada (servicio adicional)",
-        desc: "Tinaja privada de agua caliente, sin compartir, disponible para contratar como servicio adicional."
     },
     {
         title: "A 12 minutos de Nevados de Chillán",
@@ -107,11 +97,6 @@ const galeria = [
         src: "/images/interiors/interior-vista-bosque.jpg",
         alt: "Vista panorámica del bosque desde el interior del domo",
         caption: "Vista panorámica al bosque nativo",
-    },
-    {
-        src: "/images/wellness/Tinaja5.jpg",
-        alt: "Tinaja privada de ciprés rodeada de bosque nativo",
-        caption: "Tinaja privada · servicio de temporada",
     },
     {
         src: "/images/EquipamientoParaTuEstadia/interior-domo-acogedor-21-3.jpg",
@@ -136,7 +121,7 @@ export default function DomosGeodesicosChillanPage() {
                 alt="Domo geodésico iluminado de noche en Valle Las Trancas, Chillán"
                 eyebrow="Domos Geodésicos · Valle Las Trancas · Chillán"
                 title={<>Domos geodésicos en Chillán: duerme bajo las estrellas <span className="italic underline decoration-[#00ADEF] decoration-[3px] underline-offset-[8px]">sin pasar frío</span></>}
-                text="Estructura geodésica con 38 m² de interior y vista al bosque nativo. Estufa a pellet automática, cocina equipada y WiFi Starlink. La tinaja privada está disponible para contratar como servicio adicional."
+                text="Estructura geodésica con 38 m² de interior y vista al bosque nativo. Estufa a pellet automática, cocina equipada y WiFi Starlink."
                 priority
                 titleAs="h1"
                 stat="38"
@@ -255,7 +240,7 @@ export default function DomosGeodesicosChillanPage() {
             {/* N° 03 — RESEÑAS */}
             <section className="py-16 md:py-24 bg-[#F7F3EC]">
                 <div className="mx-auto max-w-[1280px] px-5 md:px-10">
-                    <SectionFolio num="N° 03" label="Reseñas reales" note="4,9 · 209 reseñas" />
+                    <SectionFolio num="N° 03" label="Reseñas reales" note="Opiniones de huéspedes" />
 
                     <div className="grid grid-cols-12 gap-x-4 md:gap-x-6 mb-12">
                         <div className="col-span-12 lg:col-span-8">
@@ -264,7 +249,7 @@ export default function DomosGeodesicosChillanPage() {
                             </h2>
                             <p className="mt-5 flex items-center gap-2 dato text-[#5B5348]">
                                 <TriBullet className="w-2 h-1.5 text-[#00ADEF] shrink-0" />
-                                4,9 estrellas con 209 reseñas en todas las plataformas
+                                Opiniones de huéspedes en nuestras plataformas
                             </p>
                         </div>
                     </div>
