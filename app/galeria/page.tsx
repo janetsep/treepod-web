@@ -76,6 +76,14 @@ export default function GaleriaPage() {
                 photoCaption="Vista aérea, Valle Las Trancas"
             />
 
+            <section id="recorrido-un-minuto" aria-labelledby="titulo-recorrido" className="mx-auto max-w-4xl scroll-mt-24 px-5 pt-8 md:pt-14">
+                <h2 id="titulo-recorrido" className="mb-4 font-display text-3xl">TreePod en un minuto</h2>
+                <video controls playsInline preload="none" width="1280" height="720"
+                    aria-label="Recorrido de un minuto por los domos y espacios de TreePod"
+                    className="block aspect-video w-full rounded-[2px]" poster="/images/hero/recorrido-domos-un-minuto.jpg"
+                    src="/videos/recorrido-domos-un-minuto.mp4" />
+            </section>
+
             <section id="pelicula-treepod" aria-labelledby="titulo-pelicula" className="mx-auto max-w-4xl scroll-mt-24 px-5 py-8 md:py-14">
                 <h2 id="titulo-pelicula" className="mb-4 font-display text-3xl">Un recorrido por TreePod</h2>
                 <video controls playsInline preload="none" width="1280" height="720"
