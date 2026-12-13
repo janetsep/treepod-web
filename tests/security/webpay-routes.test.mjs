@@ -33,6 +33,7 @@ function route(name, rows, rpcResult={data:null,error:null}) {
     '@/lib/server-analytics':{trackServerPurchase:async()=>{effects.push('ga4');return {status:'http_accepted'};}},
     '@/lib/meta-capi':{trackMetaConversion:async()=>{effects.push('meta');return {status:'http_accepted'}}},
     '@/lib/track-conversion':{recordConversion:mockEffect,extractClientInfo:()=>({})},
+    '@/lib/google-ads-outbox':{queueGoogleAdsConversion:async(b)=>{effects.push('google_ads:'+b.total+':'+b.monto_pagado);return 'queued';}},
   };
   const delivery={};
   vm.runInNewContext(ts.transpileModule(readFileSync(new URL('../../lib/purchase-delivery.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:delivery,require:k=>mocks[k],console,process:{env:{NODE_ENV:'production'}}});
@@ -131,4 +132,19 @@ test('an existing per-destination claim prevents a second external dispatch',asy
  const r=route('retorno',rows,{data:{status:'registered',repetido:false,monto:285000,total:570000}});
  await r.handler.GET(new Request('https://domostreepod.cl/api/pagos/webpay/retorno?token_ws=synthetic_token_123'));
  assert.equal(r.effects.filter(e=>['meta','ga4'].includes(e)).length,0);
+});
+test('a paid booking from a Google Ads click is queued once for Google Ads with the full sale value',async()=>{
+  const ad={data:{...reservation,total:570000,gclid:'AbCdEfGhIj12345',metadata:{measurement_consent:'granted'}}};
+  const rpc={data:{status:'registered',repetido:false,monto:285000,total:570000}};
+  const r=route('retorno',[{data:{reserva_id:id}},ad,{data:[]},{error:null},{error:null},{error:null},{data:{reserva_id:id}},ad,{data:[]}],rpc);
+  await r.handler.GET(new Request('https://domostreepod.cl/api/pagos/webpay/retorno?token_ws=synthetic_token_123'));
+  rpc.data.repetido=true;
+  await r.handler.GET(new Request('https://domostreepod.cl/api/pagos/webpay/retorno?token_ws=synthetic_token_123'));
+  assert.deepEqual(r.effects.filter(e=>e.startsWith('google_ads')),['google_ads:570000:285000']);
+});
+test('a paid booking without an ad click is not sent to Google Ads',async()=>{
+  const r=route('retorno',[{data:{reserva_id:id}},{data:{...reservation,total:570000,metadata:{measurement_consent:'granted'}}},{data:[]},{error:null},{error:null},{error:null}],
+    {data:{status:'registered',repetido:false,monto:285000,total:570000}});
+  await r.handler.GET(new Request('https://domostreepod.cl/api/pagos/webpay/retorno?token_ws=synthetic_token_123'));
+  assert.equal(r.effects.filter(e=>e.startsWith('google_ads')).length,0);
 });
