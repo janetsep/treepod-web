@@ -5,6 +5,7 @@ import { confirmedPurchase } from '@/lib/purchase-policy';
 import { auditWebpayPurchase } from "@/lib/purchase-delivery";
 import {consentFrom} from "@/lib/booking-attribution.mjs";
 import {recordConversion} from "@/lib/track-conversion";
+import {queueGoogleAdsConversion} from "@/lib/google-ads-outbox";
 import { createWebpayProvider, resolveWebpayReturn } from "@/lib/webpay-provider";
 
 async function handleReturn(req: Request) {
@@ -55,6 +56,15 @@ async function handleReturn(req: Request) {
             !consentAtReturn, req.headers.get('user-agent'));
         } catch {console.error('PURCHASE_AUDIT_UNAVAILABLE',{reservaId:reserva.id});}
 
+        // Google Ads: a verified payment that came from an ad click (gclid saved with the
+        // guest's consent at booking time) is queued for the Google Ads upload. This does not
+        // depend on the browser tag or on the GA4 client id, which were losing sales.
+        try {
+          if (purchase && reserva.gclid) await queueGoogleAdsConversion({...reserva, estado:'pagado',
+            total: result.total, monto_pagado: result.monto,
+            pagado_at: reserva.pagado_at || new Date().toISOString()});
+        } catch {console.error('GOOGLE_ADS_OUTBOX_FAILED',{reservaId:reserva.id});}
+
         // 💾 Registrar conversión en Supabase (conversiones table)
         // Esto permite análisis histórico y atribución
         try {
@@ -64,7 +74,7 @@ async function handleReturn(req: Request) {
             value: valorVenta,
             currency: 'CLP',
             conversion_type: 'purchase',
-            source: reserva.utm_source || 'unknown',
+            source: reserva.gclid ? 'google_ads' : (reserva.utm_source || 'unknown'),
             utm_source: reserva.utm_source || undefined,
             utm_medium: reserva.utm_medium || undefined,
             utm_campaign: reserva.utm_campaign || undefined,
