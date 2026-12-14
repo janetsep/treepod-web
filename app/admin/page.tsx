@@ -442,6 +442,10 @@ export default function AdminDashboard() {
         }
     };
 
+    // Una reserva "pagado" con menos plata recibida que el total es un abono: sigue
+    // ocupando el domo igual que una pagada, solo cambia lo que se muestra.
+    const esAbono = (r: any) => r?.estado === 'pagado' && Number(r.monto_pagado) > 0 && Number(r.monto_pagado) < Number(r.total);
+
     // Fecha ISO (aaaa-mm-dd) → dd-mm-aaaa legible, sin desfases de zona horaria.
     const formatFecha = (iso: string | null | undefined) => {
         if (!iso) return "—";
@@ -1099,8 +1103,8 @@ export default function AdminDashboard() {
                                                             })()}
                                                         </td>
                                                         <td className="px-4 py-4">
-                                                            <span className={`px-2 py-1 rounded text-[7px] font-black uppercase tracking-[0.1em] shadow-sm ${getStatusColor(reserva.estado)}`}>
-                                                                {reserva.estado === 'pendiente_pago'
+                                                            <span className={`px-2 py-1 rounded text-[7px] font-black uppercase tracking-[0.1em] shadow-sm ${esAbono(reserva) ? 'bg-amber-100 text-amber-800' : getStatusColor(reserva.estado)}`}>
+                                                                {esAbono(reserva) ? 'Abono realizado' : reserva.estado === 'pendiente_pago'
                                                                     ? (reserva.expires_at && new Date(reserva.expires_at) < new Date() ? 'Carrito expirado' : 'Check-out Web')
                                                                     : getStatusLabel(reserva.estado)}
                                                             </span>

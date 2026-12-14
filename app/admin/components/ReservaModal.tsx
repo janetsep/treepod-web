@@ -744,7 +744,7 @@ export default function ReservaModal({ isOpen, onClose, onSave, domos, reservaTo
                                     disabled={isViewer}
                                     className={selectClasses}
                                 >
-                                    <option value="pagado">Pagado Total</option>
+                                    <option value="pagado">{Number(formData.monto_pagado) > 0 && Number(formData.monto_pagado) < Number(formData.total) ? "Abono realizado (ocupa el domo)" : "Pagado total"}</option>
                                     <option value="confirmado">Confirmada (Ocupado)</option>
                                     <option value="pendiente_pago">Abono Pendiente</option>
                                     <option value="pendiente">Manual Pendiente</option>
