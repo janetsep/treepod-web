@@ -37,3 +37,16 @@ test('Google Ads upload file uses the import format, Santiago time and the full 
     assert.equal(csv.length,3);
     assert.equal(csv[2],`"AbCdEfGhIj12345","${GOOGLE_ADS_CONVERSION_NAME}","2026-11-29 12:04:31","570000","CLP"`);
 });
+
+import { basicAuthMatches } from '../../lib/offline-review.ts';
+test('the scheduled Google Ads download needs the exact user and long password',()=>{
+    const user='googleads-treepod', pass='x'.repeat(32);
+    const header='Basic '+Buffer.from(user+':'+pass).toString('base64');
+    assert.equal(basicAuthMatches(header,user,pass),true);
+    assert.equal(basicAuthMatches(header,user,pass+'y'),false);
+    assert.equal(basicAuthMatches('Basic '+Buffer.from(user+':nope').toString('base64'),user,pass),false);
+    assert.equal(basicAuthMatches(null,user,pass),false);
+    // Not configured in Vercel: the file stays closed.
+    assert.equal(basicAuthMatches(header,undefined,undefined),false);
+    assert.equal(basicAuthMatches(header,user,'short'),false);
+});
