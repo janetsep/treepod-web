@@ -32,8 +32,8 @@ export default function ServicesPage() {
             <TrackView eventName="view_servicios" />
 
             <CinematicSection
-                image="/images/real/comidatreepod.jpg"
-                alt="Comida servida al aire libre entre el bosque nativo de TreePod"
+                image="/images/Galeria/Desayuno.jpg"
+                alt="Desayuno servido en la terraza del domo, en el bosque nativo de TreePod"
                 eyebrow="Servicios TreePod"
                 title={<>Todo listo para que<br className="hidden md:block" /> no muevas un dedo</>}
                 text="Desayuno y parrilla disponibles como servicios adicionales."

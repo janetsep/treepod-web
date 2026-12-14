@@ -34,7 +34,6 @@ const GALLERY_IMAGES: GalleryImage[] = [
     { src: "/images/Galeria/IMG_8984.JPG", alt: "Cielo estrellado sobre las copas del bosque", aspect: "landscape" },
 
     // --- EXPERIENCIA & WELLNESS ---
-    { src: "/images/real/comidatreepod.jpg", alt: "Gastronomía local en la terraza", aspect: "landscape" },
     { src: "/images/interiors/interior-domo-acogedor-89-2.jpg", alt: "Cama principal bajo la cúpula del domo, con el bosque alrededor", aspect: "landscape" },
     { src: "/images/interiors/interior-domo-acogedor-84-2.jpg", alt: "Kitchenette del domo: cafetera Nespresso y amenidades TreePod", aspect: "portrait" },
     { src: "/images/interiors/interior-domo-acogedor-66-2.jpg", alt: "Copas de vino y pan en la kitchenette del domo", aspect: "landscape" },
@@ -42,11 +41,8 @@ const GALLERY_IMAGES: GalleryImage[] = [
     { src: "/images/interiors/interior-domo-acogedor-21-4.jpg", alt: "Cama del domo con mesa de comedor y terraza al fondo", aspect: "landscape" },
 
     // --- ATMOSFERA & NOCHE ---
-    { src: "/images/Galeria/Domo3noche.jpeg", alt: "Domo TreePod iluminado durante la noche", aspect: "landscape" },
     { src: "/images/Galeria/domo-iluminado-noche.jpg", alt: "Resplandor del domo en la oscuridad del bosque", aspect: "portrait" },
     { src: "/images/Galeria/hero-night-2.jpg", alt: "Domo entre los árboles al caer la noche", aspect: "square" },
-    { src: "/images/Galeria/domo3noche1.jpeg", alt: "Cielo nocturno sobre los Nevados de Chillán", aspect: "landscape" },
-    { src: "/images/Galeria/lastrancas-exterior-domo-14-2.jpg", alt: "Río de montaña en el valle, Región de Ñuble", aspect: "portrait" },
 
     // --- NATURALEZA ---
     { src: "/images/Galeria/Las Trancas Bosque Nativo.jpeg", alt: "Bosque nativo con troncos caídos, Valle Las Trancas", aspect: "landscape" },

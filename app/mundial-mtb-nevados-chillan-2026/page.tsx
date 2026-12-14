@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'Alojamiento Mundial MTB 2026 | Domos TreePod',
         description: 'Domos para 4 personas en Valle Las Trancas, a minutos de Nevados de Chillán. Base para tu equipo en el Mundial MTB 2026.',
-        images: ['/images/Ciclista en sendero de bosque.png'],
+        images: ['/images/hero/domo-treepod-camara-18-2.jpg'],
     }
 };
 
@@ -59,8 +59,8 @@ export default function MundialMtbPage() {
 
             {/* PORTADA — foto a sangre, leyenda abajo-izquierda */}
             <CinematicSection
-                image="/images/Ciclista en sendero de bosque.png"
-                alt="Ciclista en sendero de bosque - Mundial MTB 2026"
+                image="/images/hero/domo-treepod-camara-18-2.jpg"
+                alt="Domo TreePod en el bosque de Valle Las Trancas"
                 eyebrow="Mundial UCI MTB 2026 · Nevados de Chillán"
                 eyebrowKicker
                 title={<>Tú te concentras en pedalear. Nosotros te damos dónde descansar y recuperarte.</>}

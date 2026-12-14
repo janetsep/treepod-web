@@ -105,7 +105,7 @@ export default function OtonoValleLasTrancasPage() {
                         caption: "Interior cálido · estufa a pellet automática",
                     },
                     {
-                        src: "/images/Galeria/lastrancas-exterior-domo-14-2.jpg",
+                        src: "/images/hero/domo-treepod-camara-18-2.jpg",
                         alt: "Domo TreePod rodeado de bosque nativo",
                         caption: "Tu domo en el bosque · entre el bosque nativo",
                     },

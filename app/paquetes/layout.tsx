@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
     title: 'Paquetes y Ofertas | Glamping TreePod Las Trancas',
-    description: 'Servicios extra para tu estadía: desayunos, cenas y sorpresas especiales en Valle Las Trancas.',
+    description: 'Servicios extra para tu estadía en Valle Las Trancas: desayuno servido en tu domo y detalles especiales.',
     alternates: {
         canonical: '/paquetes',
     },
     openGraph: {
         title: 'Paquetes y Ofertas | Glamping TreePod',
-        description: 'Servicios extra para tu estadía: desayunos y cenas en Valle Las Trancas.',
+        description: 'Servicios extra para tu estadía: desayuno servido en tu domo en Valle Las Trancas.',
         url: '/paquetes',
         // El openGraph del hijo reemplaza completo al del root: sin images aquí,
         // WhatsApp/Facebook no muestran vista previa al compartir esta página.
