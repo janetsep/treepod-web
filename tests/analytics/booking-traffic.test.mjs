@@ -28,3 +28,12 @@ test('guest WhatsApp click keeps its own event; staff and preview steps stay loc
     assert.equal(window.dataLayer.length,1);
   } finally { delete globalThis.window; }
 });
+
+import {arrivalSearch} from '../../lib/booking-attribution.mjs';
+test('an ad click from the first page survives a later consent on another page', () => {
+  assert.equal(arrivalSearch('', '?gclid=Abc_123'), '?gclid=Abc_123');
+  assert.equal(arrivalSearch('?page=2', '?gclid=Abc_123'), '?gclid=Abc_123');
+  assert.equal(arrivalSearch('?gclid=New_1', '?gclid=Old_1'), '?gclid=New_1');
+  assert.equal(arrivalSearch('?page=2', null), '?page=2');
+  assert.equal(arrivalSearch('?gclid=bad<x>', null), '?gclid=bad<x>');
+});
