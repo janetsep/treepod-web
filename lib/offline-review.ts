@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import type { PaidReservation } from './purchase-policy';
 
 type Candidate = PaidReservation & {pagado_at:string|null;gclid:string|null};
@@ -36,4 +37,18 @@ export function googleAdsUploadCsv(rows: OutboxRow[]): string {
         ['Google Click ID','Conversion Name','Conversion Time','Conversion Value','Conversion Currency'].join(','),
         ...ready.map(r=>[r.click_id,GOOGLE_ADS_CONVERSION_NAME,santiagoTime(r.fecha_pago),Number(r.valor),r.moneda].map(csvCell).join(',')),
     ].join('\r\n');
+}
+
+/**
+ * Google Ads "scheduled upload" fetches the file by HTTPS with a user name and password
+ * (HTTP Basic). Both values live only in Vercel environment variables.
+ */
+export function basicAuthMatches(header: string|null, user: string|undefined, password: string|undefined): boolean {
+    if (!user || !password || user.length<8 || password.length<24 || !header?.startsWith('Basic ')) return false;
+    let given = '';
+    try { given = Buffer.from(header.slice(6), 'base64').toString('utf8'); } catch { return false; }
+    const expected = Buffer.from(user+':'+password);
+    const actual = Buffer.from(given);
+    // Constant-time comparison so the password cannot be guessed letter by letter.
+    return actual.length===expected.length && timingSafeEqual(actual, expected);
 }
