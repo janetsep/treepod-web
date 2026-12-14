@@ -22,6 +22,28 @@ function formatFechaPublicacion(dateString: string) {
 // `comingSoon: true` marca artículos sin contenido desarrollado todavía
 const blogPosts = [
     {
+        slug: 'domos-en-las-trancas',
+        title: 'Domos en Valle Las Trancas: cómo son los domos de TreePod',
+        excerpt: 'Cuatro domos geodésicos entre árboles nativos en Valle Las Trancas. Cómo son por dentro, en qué se diferencian y cómo reservar.',
+        image: '/images/blog/domos-las-trancas-domo-pilares.jpg',
+        category: 'Guías',
+        readTime: '3 min',
+        publishDate: '2026-12-14',
+        author: 'TreePod Team',
+        tags: ['Domos', 'Glamping', 'Valle Las Trancas']
+    },
+    {
+        slug: 'donde-queda-valle-las-trancas',
+        title: '¿Dónde queda Valle Las Trancas? Cómo llegar desde Chillán, Concepción y Santiago',
+        excerpt: 'Valle Las Trancas está en la cordillera de Ñuble, comuna de Pinto. Cómo llegar y cuánto se demora desde Chillán, Concepción y Santiago.',
+        image: '/images/blog/donde-queda-las-trancas-ruta-n55.jpg',
+        category: 'Guías',
+        readTime: '3 min',
+        publishDate: '2026-12-14',
+        author: 'TreePod Team',
+        tags: ['Cómo llegar', 'Valle Las Trancas', 'Ñuble']
+    },
+    {
         slug: 'glamping-invierno-chile-las-trancas',
         title: 'Glamping en Invierno en Chile: Despertar en un Domo con Nieve',
         excerpt: 'Cómo es pasar el invierno en un domo geodésico en Las Trancas: calefacción automática las 24 horas, camas tibias y la nieve de Nevados de Chillán a 12 minutos. Con guía práctica para llegar seguro.',
