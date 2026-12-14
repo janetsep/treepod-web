@@ -68,8 +68,8 @@ export default function PaquetesPage() {
         <div className="bg-white font-sans text-[#1E1B16] min-h-screen flex flex-col">
 
             <CinematicSection
-                image="/images/Galeria/Desayuno.jpg"
-                alt="Desayuno servido en la terraza del domo, en Valle Las Trancas"
+                image="/images/interiors/interior-domo-acogedor-66-2.jpg"
+                alt="Copas de vino y pan en la cocina del domo TreePod"
                 eyebrow="Experiencias TreePod"
                 title={<>Suma <span className="bg-[#00ADEF] text-[#1E1B16] px-2 box-decoration-clone">detalles</span><br className="hidden md:block" /> a tu estadía</>}
                 text="Desayuno servido en tu domo y detalles para armar tu escapada a tu medida."
