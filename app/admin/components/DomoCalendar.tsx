@@ -18,6 +18,8 @@ interface Reserva {
     email?: string | null;
     nombre: string;
     apellido: string;
+    total?: number | string | null;
+    monto_pagado?: number | string | null;
 }
 
 interface DomoCalendarProps {
@@ -191,7 +193,8 @@ export default function DomoCalendar({ reservas, domos }: DomoCalendarProps) {
                                                 cellClass = "bg-red-500 text-white";
                                                 content = "!";
                                             } else if (res.estado === 'pagado') {
-                                                cellClass = "bg-green-500 text-white";
+                                                const abono = Number(res.monto_pagado) > 0 && Number(res.monto_pagado) < Number(res.total);
+                                                cellClass = abono ? "bg-emerald-300 text-emerald-950" : "bg-green-500 text-white";
                                                 content = res.id.slice(-5).toUpperCase();
                                             } else {
                                                 cellClass = "bg-yellow-400 text-white";
@@ -227,6 +230,7 @@ export default function DomoCalendar({ reservas, domos }: DomoCalendarProps) {
                 </div>
                 <div className="mt-4 flex gap-4 text-xs text-gray-900 justify-end">
                     <div className="flex items-center gap-2"><span className="w-4 h-4 bg-green-500 rounded"></span> Pagado</div>
+                    <div className="flex items-center gap-2"><span className="w-4 h-4 bg-emerald-300 rounded"></span> Abono realizado</div>
                     <div className="flex items-center gap-2"><span className="w-4 h-4 bg-yellow-400 rounded"></span> Pendiente</div>
                     <div className="flex items-center gap-2"><span className="w-4 h-4 bg-red-500 rounded"></span> Conflicto</div>
                 </div>
