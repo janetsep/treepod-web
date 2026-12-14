@@ -33,7 +33,9 @@ const availableArticles = [
     'ananuca-flor-roja-bosque-las-trancas',
     'lupinos-verano-las-trancas',
     'glamping-invierno-chile-las-trancas',
-    'escapada-romantica-glamping-chile'
+    'escapada-romantica-glamping-chile',
+    'domos-en-las-trancas',
+    'donde-queda-valle-las-trancas'
 ];
 
 const articleContent: Record<string, any> = {
@@ -610,6 +612,126 @@ Reserva directo y paga solo el 50% de abono; el saldo se paga en el check-in. [V
         readTime: '5 min',
         publishDate: '2026-07-10'
     },
+    'domos-en-las-trancas': {
+        title: 'Domos en Valle Las Trancas: cómo son los domos de TreePod',
+        metaTitle: 'Domos en Las Trancas | Glamping Domos TreePod',
+        excerpt: 'Cuatro domos geodésicos entre árboles nativos en Valle Las Trancas. Cómo son por dentro, en qué se diferencian y cómo reservar.',
+        metaDescription: 'Cuatro domos geodésicos entre árboles nativos en Valle Las Trancas, Ruta N-55 km 72. Baño privado, cocina, estufa a pellet y Starlink. Vea cómo son.',
+        image: '/images/blog/domos-las-trancas-domo-pilares.jpg',
+        imageAspect: '4 / 3',
+        content: `
+En Glamping Domos TreePod hay cuatro domos geodésicos entre árboles nativos de Valle Las Trancas, en la Ruta N-55, kilómetro 72, comuna de Pinto, Región de Ñuble. Aquí le contamos cómo son por dentro, en qué se diferencian y cómo reservar.
+
+## Qué es un domo geodésico
+
+Un domo geodésico es una estructura redonda, en forma de media esfera, armada con triángulos. Por su forma, el espacio interior es amplio, y los ventanales miran al bosque.
+
+## Cómo es cada domo por dentro
+
+![Interior de un domo de TreePod: cama, mesa y ventanal al bosque](/images/blog/domos-las-trancas-interior-cama.jpg)
+
+- 38 m² de interior y una terraza privada de 8 m².
+- Capacidad para hasta 4 adultos.
+- Baño privado completo, con ducha de agua caliente.
+- Cocina equipada con frigobar, cafetera Nespresso y utensilios.
+- Estufa a pellet automática y programable: calienta el domo sin humo y sin tener que cargar leña.
+- Internet Starlink.
+- Estacionamiento privado.
+
+![Ventanal de un domo de TreePod con vista al bosque](/images/blog/domos-las-trancas-interior-ventanal.jpg)
+
+## Domos a nivel del suelo y domos en altura
+
+Los domos 1 y 2 están a nivel del suelo, con unos pocos peldaños hasta la terraza. Los domos 3 y 4 están sobre pilares, con una escalera hasta la terraza y estacionamiento justo debajo. A los domos de más atrás se llega por pasarelas de madera entre el bosque.
+
+![Domo de TreePod sobre pilares, con escalera a la terraza, entre árboles nativos](/images/blog/domos-las-trancas-domo-bosque.jpg)
+
+## Qué hay en el recinto
+
+Además de los domos, en TreePod hay un invernadero nativo que puede recorrer.
+
+## Horarios y desayuno
+
+- Llegada (check-in): desde las 16:00.
+- Salida (check-out): hasta las 12:00.
+- Desayuno al domo: $8.000 por persona por noche.
+
+## Qué hacer cerca de los domos
+
+Desde TreePod puede salir a caminar, ir a las termas o visitar lugares con historia del valle:
+
+- [Termas de Chillán por el día](/blog/termas-chillan-por-el-dia-desde-las-trancas)
+- [Senderos y cascadas del valle](/blog/senderos-cascadas-valle-las-trancas)
+- [Cueva de los Pincheira](/blog/cueva-de-los-pincheira-visita)
+- [Qué hacer en Las Trancas en cada temporada](/blog/que-hacer-valle-las-trancas-por-temporada)
+
+## Cómo llegar
+
+TreePod está en la Ruta N-55, kilómetro 72, camino a Termas de Chillán. Desde Chillán el viaje toma entre 1 hora y 1 hora 15 minutos por camino pavimentado. Si viene de más lejos, revise nuestra guía [¿Dónde queda Valle Las Trancas?](/blog/donde-queda-valle-las-trancas).
+
+## Cómo reservar
+
+Puede ver las fechas disponibles y los precios de cada temporada en [domostreepod.cl](/disponibilidad). Al confirmar la reserva le enviamos las instrucciones de llegada.
+`,
+        category: 'Guías',
+        readTime: '3 min',
+        publishDate: '2026-12-14'
+    },
+    'donde-queda-valle-las-trancas': {
+        title: '¿Dónde queda Valle Las Trancas? Cómo llegar desde Chillán, Concepción y Santiago',
+        metaTitle: '¿Dónde queda Valle Las Trancas? Cómo llegar | TreePod',
+        excerpt: 'Valle Las Trancas está en la cordillera de Ñuble, comuna de Pinto. Cómo llegar y cuánto se demora desde Chillán, Concepción y Santiago.',
+        metaDescription: 'Valle Las Trancas está en la cordillera de Ñuble, comuna de Pinto, por la Ruta N-55 desde Chillán. Tiempos de viaje desde Chillán, Concepción y Santiago.',
+        image: '/images/blog/donde-queda-las-trancas-ruta-n55.jpg',
+        content: `
+Valle Las Trancas está en la Región de Ñuble, comuna de Pinto, en plena cordillera de los Andes. Se llega por la Ruta N-55, el camino que sale de Chillán hacia las Termas de Chillán y el centro de ski Nevados de Chillán.
+
+## Dónde queda exactamente
+
+El valle está a unos 72 kilómetros al oriente de Chillán. Glamping Domos TreePod queda en la Ruta N-55, kilómetro 72, Valle Las Trancas, Pinto.
+
+## Tiempos de viaje en auto
+
+| Desde | Ruta | Tiempo aproximado |
+|---|---|---|
+| Chillán | Ruta N-55 | 1 hora a 1 hora 15 minutos |
+| Concepción | Hasta Chillán y luego Ruta N-55 | Unas 3 horas |
+| Santiago (unos 480 km) | Ruta 5 Sur hasta Chillán y luego Ruta N-55 | 6 a 7 horas, según el tráfico |
+
+Los tiempos son aproximados y cambian según el tráfico y el clima.
+
+## Desde Chillán
+
+Desde Chillán se toma la Ruta N-55 hacia la cordillera. Es un camino pavimentado. Hay bencineras en Pinto y en Recinto, pero le recomendamos salir de Chillán con el estanque lleno.
+
+## Desde Concepción
+
+Desde Concepción se viaja primero a Chillán y desde ahí se sigue por la Ruta N-55. En total son unas 3 horas en auto. Si llega en avión al aeropuerto de Concepción, ahí mismo puede arrendar un auto.
+
+## Desde Santiago
+
+Son unos 480 km. Se viaja por la Ruta 5 Sur hasta Chillán, unas 5 horas por autopista con peajes, y luego por la Ruta N-55. Encontrará todos los detalles, también en tren y en bus, en nuestra guía [Cómo llegar a Valle Las Trancas desde Santiago](/blog/como-llegar-valle-las-trancas-desde-santiago).
+
+## Sin auto: tren, bus y transfer
+
+- Hay trenes y buses desde Santiago hasta Chillán.
+- Desde Chillán al valle puede tomar un bus rural (con pocas salidas), un transfer privado, un radiotaxi o un auto arrendado.
+- En Las Trancas no hay Uber ni taxis las 24 horas, así que le recomendamos coordinar el regreso con anticipación.
+
+## Si viaja en invierno
+
+![Ruta N-55 con nieve camino a Valle Las Trancas](/images/blog/donde-queda-las-trancas-ruta-nieve.jpg)
+
+Cuando hay nieve en la ruta hacia Nevados de Chillán, pueden exigir cadenas. Revise que sus neumáticos estén en buen estado antes de subir.
+
+## Dónde alojarse en Valle Las Trancas
+
+En el kilómetro 72 de la Ruta N-55 están los [domos de Glamping Domos TreePod](/blog/domos-en-las-trancas): cuatro domos geodésicos entre el bosque, con baño privado, cocina, estufa a pellet y Starlink. Al confirmar su reserva le enviamos las instrucciones de llegada.
+`,
+        category: 'Guías',
+        readTime: '3 min',
+        publishDate: '2026-12-14'
+    },
     'escapada-romantica-glamping-chile': {
         title: 'Escapada Romántica en Chile: un Domo en el Bosque para Dos',
         excerpt: 'Por qué un domo geodésico en Las Trancas le gana al hotel de siempre: el bosque desde la cama, privacidad y cero logística.',
@@ -717,7 +839,8 @@ export async function generateMetadata({ params }: Props) {
     return {
         // Sufijo corto "| TreePod": con "| Blog TreePod" el title de
         // como-llegar-... superaba los 60 caracteres y Google lo truncaba.
-        title: `${article.title} | TreePod`,
+        // metaTitle permite un título corto para Google distinto del título visible.
+        title: article.metaTitle ?? `${article.title} | TreePod`,
         description: article.metaDescription ?? article.excerpt,
         alternates: {
             canonical: `/blog/${slug}`,
