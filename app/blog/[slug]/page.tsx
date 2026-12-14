@@ -592,7 +592,7 @@ Si prefieres no manejar: tren o bus Santiago–Chillán y desde ahí bus rural o
 
 ## Qué incluye el domo en invierno
 
-Cama king (y dos camas de 1 plaza en el segundo nivel), estufa a pellet automática que mantiene el domo completo temperado, baño privado, cocina equipada con cafetera Nespresso, WiFi Starlink — sí, internet de verdad en la montaña — y estacionamiento en la parcela. El desayuno con productos del valle es un adicional opcional que se coordina con horario al reservar. Check-in desde las 16:00, check-out hasta las 12:00.
+Cama matrimonial (y dos camas de 1 plaza en el segundo nivel), estufa a pellet automática que mantiene el domo completo temperado, baño privado, cocina equipada con cafetera Nespresso, WiFi Starlink — sí, internet de verdad en la montaña — y estacionamiento en la parcela. El desayuno con productos del valle es un adicional opcional que se coordina con horario al reservar. Check-in desde las 16:00, check-out hasta las 12:00.
 
 ## Qué llevar
 
@@ -622,7 +622,7 @@ El plan romántico de siempre — hotel, cena, spa — está bien. Pero no sorpr
 
 En un hotel, la naturaleza es el paisaje del pasillo. En el domo, es la habitación: las panorámicas dan al bosque, el techo deja pasar la luz del amanecer y en la noche —sin televisores de por medio— el plan es mirar las estrellas y escuchar el bosque.
 
-Cada domo es un espacio privado para dos personas, con capacidad máxima para cuatro: cama king, estufa a pellet automática que mantiene el domo completo temperado, baño privado y cocina equipada con cafetera Nespresso. No comparte paredes con otro alojamiento.
+Cada domo es un espacio privado para dos personas, con capacidad máxima para cuatro: cama matrimonial, estufa a pellet automática que mantiene el domo completo temperado, baño privado y cocina equipada con cafetera Nespresso. No comparte paredes con otro alojamiento.
 
 ## Los momentos que hacen la escapada
 
