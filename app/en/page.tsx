@@ -37,7 +37,7 @@ const facts: Array<[string, string, string]> = [
     ["Starlink satellite Wi-Fi", "high speed", "Real internet in the mountains: upload your powder photos or take a work call."],
     ["Kitchen in your dome", "included", "Full kitchen and Nespresso coffee machine. Barbecue service is available at an additional cost; please ask about availability."],
     ["Parking next to your dome", "free", "Load and unload your ski gear a few steps from the door."],
-    ["Capacity per dome", "up to 4", "One queen bed plus a loft. We have 4 domes in total."],
+    ["Capacity per dome", "up to 4", "One double bed plus a loft. We have 4 domes in total."],
 ];
 
 const goodToKnow = [
