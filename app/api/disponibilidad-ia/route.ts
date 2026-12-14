@@ -86,7 +86,7 @@ export async function POST(request: Request) {
             domos: disponibles.map((d: any) => d.nombre),
             cotizacion: precioData ? precioData[0] : null,
             politicas: "Entrada 16:00, Salida 12:00.",
-            whatsapp_cta: "https://wa.me/56989208256"
+            whatsapp_cta: "https://wa.me/56984643307"
         });
 
     } catch (err) {
