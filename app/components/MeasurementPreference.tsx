@@ -10,7 +10,8 @@ export default function MeasurementPreference() {
   const path = usePathname();
   const [choice,setChoice] = useState('unknown');
   const [edit,setEdit] = useState(false);
-  useEffect(()=>{try {setEdit(false);setChoice(consentFrom(document.cookie));} catch {setChoice('denied');}},[path]);
+  const [ready,setReady] = useState(false);
+  useEffect(()=>{try {setEdit(false);setChoice(consentFrom(document.cookie));} catch {setChoice('denied');} setReady(true);},[path]);
   useEffect(() => {
     function refresh() {
       const saved = consentFrom(document.cookie);
@@ -65,6 +66,17 @@ export default function MeasurementPreference() {
       if(!window.fbq){var q=window.fbq=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)};q.queue=[];q.version='2.0';q.loaded=true;window._fbq=q;
         var f=document.createElement('script');f.async=true;f.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(f);fbq('init','2854221251389085');fbq('track','PageView');}
     `}</Script>}
+    {ready && choice==='unknown' && !path?.startsWith('/admin') && <aside aria-label="Medición opcional"
+      className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-lg border border-stone-200 bg-white p-4 text-sm text-stone-800 shadow-lg"
+      style={{marginBottom:'env(safe-area-inset-bottom)'}}>
+      <p>¿Nos permites medir cómo llegaste y si reservaste? Usamos Google Analytics, Google Ads, Clarity y Meta. Para medir compras en Meta compartimos una huella de tu correo.</p>
+      <p className="mt-1 text-stone-600">Puedes reservar con cualquiera de las dos opciones y cambiarla después en «Preferencias de privacidad», al pie de la página.</p>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        <button type="button" onClick={()=>choose(true)} className="rounded border border-stone-400 px-3 py-2 font-medium">Permitir medición</button>
+        <button type="button" onClick={()=>choose(false)} className="rounded border border-stone-400 px-3 py-2 font-medium">Continuar sin medir</button>
+      </div>
+      <a href="/privacidad" className="mt-2 inline-block text-xs underline underline-offset-2">Más información</a>
+    </aside>}
     <div className="self-start text-sm text-white/80">
       <button type="button" aria-expanded={edit} aria-controls="privacy-options"
         className="underline underline-offset-2" onClick={()=>setEdit(!edit)}>Preferencias de privacidad</button>
