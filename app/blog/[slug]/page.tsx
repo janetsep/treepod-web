@@ -612,9 +612,9 @@ Reserva directo y paga solo el 50% de abono; el saldo se paga en el check-in. [V
     },
     'escapada-romantica-glamping-chile': {
         title: 'Escapada Romántica en Chile: un Domo en el Bosque para Dos',
-        excerpt: 'Por qué un domo geodésico en Las Trancas le gana al hotel de siempre: cielo desde la cama, bosque privado y cero logística.',
-        metaDescription: 'Escapada romántica en Chile: glamping para dos en un domo geodésico en Valle Las Trancas. Desayuno en el bosque y cielo estrellado desde la cama.',
-        image: '/images/Galeria/Domo3noche.jpeg',
+        excerpt: 'Por qué un domo geodésico en Las Trancas le gana al hotel de siempre: el bosque desde la cama, privacidad y cero logística.',
+        metaDescription: 'Escapada romántica en Chile: glamping para dos en un domo geodésico en Valle Las Trancas. Desayuno en el domo y noches de estrellas en el bosque.',
+        image: '/images/Galeria/domo-iluminado-noche.jpg',
         content: `
 El plan romántico de siempre — hotel, cena, spa — está bien. Pero no sorprende a nadie. Si lo que buscas es un fin de semana que se recuerde, cambia la habitación por un domo geodésico en un bosque nativo de la cordillera.
 

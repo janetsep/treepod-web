@@ -42,8 +42,8 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(w
 // Razones como índice numerado de revista, sin iconos ni tarjetas
 const razones = [
     {
-        title: "Noches bajo las estrellas sin salir del domo",
-        desc: "El domo geodésico tiene panorámicas amplias. Desde la cama ves las estrellas y el bosque nativo, sin salir de las cobijas."
+        title: "Noches de estrellas en el bosque",
+        desc: "El domo geodésico tiene ventanales amplios hacia el bosque nativo. De noche sales a la terraza y el cielo de Las Trancas se llena de estrellas."
     },
     {
         title: "Calor automático toda la noche",

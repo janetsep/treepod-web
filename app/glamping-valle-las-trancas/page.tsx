@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'Domos en Las Trancas | Glamping TreePod',
         description: 'Domos geodésicos en Valle Las Trancas. Estufa a pellet, bosque nativo y WiFi Starlink. A 12 min de Nevados de Chillán.',
-        images: ['/images/Galeria/lastrancas-exterior-domo-14-2.jpg'],
+        images: ['/images/hero/domo-treepod-camara-18-2.jpg'],
         type: 'website',
         locale: 'es_CL',
     },
@@ -122,7 +122,7 @@ export default function GlampingValleLasTrancasPage() {
 
             {/* PORTADA — foto a sangre, leyenda abajo-izquierda, dato duro a la derecha */}
             <CinematicSection
-                image="/images/Galeria/lastrancas-exterior-domo-14-2.jpg"
+                image="/images/hero/domo-treepod-camara-18-2.jpg"
                 alt="Domo geodésico TreePod en Valle Las Trancas rodeado de bosque nativo"
                 eyebrow="Valle Las Trancas · Nevados de Chillán"
                 title={<>Domos en Las Trancas: glamping geodésico <span className="italic underline decoration-[#00ADEF] decoration-[3px] underline-offset-[8px]">en bosque nativo</span></>}

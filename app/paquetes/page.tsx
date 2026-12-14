@@ -68,11 +68,11 @@ export default function PaquetesPage() {
         <div className="bg-white font-sans text-[#1E1B16] min-h-screen flex flex-col">
 
             <CinematicSection
-                image="/images/Galeria/domo-treepod-camara-20-2.jpg"
-                alt="Cena y experiencias especiales en TreePod, Valle Las Trancas"
+                image="/images/Galeria/Desayuno.jpg"
+                alt="Desayuno servido en la terraza del domo, en Valle Las Trancas"
                 eyebrow="Experiencias TreePod"
                 title={<>Suma <span className="bg-[#00ADEF] text-[#1E1B16] px-2 box-decoration-clone">detalles</span><br className="hidden md:block" /> a tu estadía</>}
-                text="Desayunos, cenas y sorpresas para armar tu escapada a tu medida."
+                text="Desayuno servido en tu domo y detalles para armar tu escapada a tu medida."
                 ctaText="Ver disponibilidad"
                 ctaHref="/disponibilidad"
                 priority

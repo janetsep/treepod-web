@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'Fiestas Patrias 2026 en Valle Las Trancas | Domos TreePod',
         description: 'El 18 y el 19 caen viernes y sábado. Cuatro domos en el bosque nativo, a 12 minutos de Nevados de Chillán.',
-        images: ['/images/Galeria/domo3noche1.jpeg'],
+        images: ['/images/Galeria/domo-iluminado-noche.jpg'],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Fiestas Patrias 2026 en Valle Las Trancas | Domos TreePod',
         description: 'El 18 y el 19 caen viernes y sábado. Cuatro domos en el bosque nativo, a 12 minutos de Nevados de Chillán.',
-        images: ['/images/Galeria/domo3noche1.jpeg'],
+        images: ['/images/Galeria/domo-iluminado-noche.jpg'],
     }
 };
 
@@ -41,7 +41,7 @@ export default function FiestasPatriasPage() {
         <SeasonalLanding
             trackViewEvent="view_fiestas_patrias_page"
             hero={{
-                image: "/images/Galeria/domo3noche1.jpeg",
+                image: "/images/Galeria/domo-iluminado-noche.jpg",
                 alt: "Domo TreePod iluminado de noche entre los árboles, Valle Las Trancas",
                 position: "center 40%",
                 eyebrow: "Fiestas Patrias 2026 · Valle Las Trancas",
