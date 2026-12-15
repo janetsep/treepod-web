@@ -35,7 +35,13 @@ const availableArticles = [
     'glamping-invierno-chile-las-trancas',
     'escapada-romantica-glamping-chile',
     'domos-en-las-trancas',
-    'donde-queda-valle-las-trancas'
+    'donde-queda-valle-las-trancas',
+    'domo-treepod-por-dentro',
+    'termas-cerca-valle-las-trancas',
+    'mirador-valle-las-trancas-velo-de-la-novia',
+    'domo-o-cabana-las-trancas',
+    'glamping-cerca-de-concepcion',
+    'clima-valle-las-trancas-por-mes-2026'
 ];
 
 const articleContent: Record<string, any> = {
@@ -731,6 +737,260 @@ En el kilómetro 72 de la Ruta N-55 están los [domos de Glamping Domos TreePod]
         category: 'Guías',
         readTime: '3 min',
         publishDate: '2026-12-14'
+    },
+    'domo-treepod-por-dentro': {
+        title: 'Cómo es un domo de TreePod por dentro',
+        metaTitle: 'Domos por dentro: fotos y detalles de un domo en Las Trancas | TreePod',
+        excerpt: 'Fotos reales de un domo de Glamping Domos TreePod por dentro: el espacio, dónde se duerme, la calefacción, el baño y la cocina.',
+        metaDescription: 'Vea cómo es un domo geodésico de TreePod por dentro: 38 m², cama matrimonial, baño privado, cocina, estufa a pellet y terraza en el bosque.',
+        image: '/images/blog/domo-por-dentro-ventanales.jpg',
+        imageAspect: '4 / 3',
+        content: `
+Muchas personas buscan fotos de domos antes de reservar. Quieren saber cómo es el espacio, dónde se duerme y qué tan cómodo es pasar una noche ahí. En esta guía le mostramos un domo de Glamping Domos TreePod por dentro, con fotos reales.
+
+## El espacio
+
+Cada domo tiene 38 m² por dentro y una terraza privada de 8 m². Por la forma redonda, el techo es alto en el centro y el espacio se siente amplio. Los ventanales miran al bosque nativo.
+
+En cada domo pueden alojar hasta 4 adultos. Hay una cama matrimonial y dos camas de una plaza en un segundo nivel.
+
+## Dónde se duerme
+
+La cama matrimonial está junto a un ventanal. Al despertar, lo primero que se ve son los árboles.
+
+![Cama matrimonial con ropa de cama blanca junto al ventanal de un domo](/images/blog/domo-por-dentro-cama.jpg)
+
+## La calefacción
+
+El domo se calienta con una estufa a pellet automática y programable. No hay que cargar leña y no hay humo. Se puede dejar programada para llegar a un domo temperado, incluso en invierno.
+
+![Vista desde arriba del interior de un domo, con estufa a pellet, cama y mesa](/images/blog/domo-por-dentro-estufa.jpg)
+
+## Baño y cocina
+
+Cada domo tiene baño privado completo, con ducha de agua caliente. La cocina tiene frigobar, cafetera Nespresso y utensilios para preparar sus comidas.
+
+![Cocina de un domo de TreePod, con lavaplatos y dos platos eléctricos](/images/blog/domo-por-dentro-cocina.jpg)
+
+## Internet y estacionamiento
+
+Todos los domos tienen internet Starlink y estacionamiento privado.
+
+## Cómo se llega a cada domo
+
+Los domos 1 y 2 están a nivel del suelo, con unos pocos peldaños hasta la terraza. Los domos 3 y 4 están sobre pilares, con una escalera hasta la terraza y estacionamiento justo debajo. A los domos de más atrás se llega por pasarelas de madera entre el bosque.
+
+## Horarios
+
+El check-in es desde las 16:00 y el check-out hasta las 12:00. Si quiere, puede agregar desayuno por $8.000 por persona por noche.
+
+## Vea las fechas libres
+
+Si quiere conocer los domos en persona, revise las fechas disponibles en nuestra [página de reservas](/disponibilidad). Para saber dónde estamos y cómo llegar, lea [dónde queda Valle Las Trancas](/blog/donde-queda-valle-las-trancas).
+`,
+        category: 'Guías',
+        readTime: '3 min',
+        publishDate: '2026-12-15'
+    },
+    'termas-cerca-valle-las-trancas': {
+        title: 'Termas cerca de Valle Las Trancas',
+        metaTitle: 'Termas en Las Trancas: cuáles hay cerca y cómo llegar | TreePod',
+        excerpt: 'Qué termas hay cerca de Valle Las Trancas: Termas de Chillán, Termas Valle Hermoso y las fumarolas del volcán. Distancias y qué llevar.',
+        metaDescription: 'Termas cerca de Valle Las Trancas: Termas de Chillán, Termas Valle Hermoso y las fumarolas del volcán. Distancias y qué llevar.',
+        image: '/images/blog/termas-cerca-domos-bosque.jpg',
+        content: `
+Valle Las Trancas está a los pies del complejo volcánico Nevados de Chillán. Por eso hay aguas termales muy cerca. Si se aloja en el valle, puede ir por el día y volver a dormir al bosque.
+
+## Termas de Chillán
+
+Son las más conocidas. Quedan a unos 12 minutos en auto desde el valle, junto al centro de ski. En nuestra guía [Termas de Chillán por el día](/blog/termas-chillan-por-el-dia-desde-las-trancas) le contamos cómo organizar la visita.
+
+## Termas Valle Hermoso
+
+Están a unos 80 km de Chillán por la Ruta N-55, más arriba que Las Trancas. Desde la ruta se sube cerca de 1 km hasta el estacionamiento. Tienen tres piscinas con agua entre 35 °C y 42 °C. El gorro de baño es obligatorio. También hay camping y restaurante.
+
+Los precios y horarios cambian según la temporada. Antes de ir, revíselos en la página oficial de Nevados de Chillán.
+
+## Fumarolas y barros termales
+
+Cerca del centro de ski hay una caminata hasta las fumarolas y los barros termales del volcán. Desde el estacionamiento son unos 40 minutos a pie. Lleve zapatos cómodos, agua y ropa que se pueda ensuciar.
+
+## Qué llevar
+
+- Traje de baño y toalla.
+- Gorro de baño, si va a Valle Hermoso.
+- Agua para tomar.
+- Ropa abrigada para la salida, sobre todo en invierno.
+
+## Dónde alojar
+
+Glamping Domos TreePod está en el kilómetro 72 de la Ruta N-55, entre el bosque nativo. Cada domo tiene baño privado con ducha de agua caliente, cocina y estufa a pellet. Revise las fechas libres en nuestra [página de reservas](/disponibilidad).
+`,
+        category: 'Termas',
+        readTime: '3 min',
+        publishDate: '2026-12-15'
+    },
+    'mirador-valle-las-trancas-velo-de-la-novia': {
+        title: 'Mirador del valle y cascada Velo de la Novia',
+        metaTitle: 'Mirador Valle Las Trancas y Velo de la Novia: cómo llegar | TreePod',
+        excerpt: 'Dos caminatas cortas en Valle Las Trancas: el mirador del valle y la cascada Velo de la Novia. Dónde empiezan, cuánto duran y qué llevar.',
+        metaDescription: 'Dos caminatas cortas en Valle Las Trancas: el mirador del valle y la cascada Velo de la Novia. Dónde empiezan, cuánto duran y qué llevar.',
+        image: '/images/blog/mirador-valle-las-trancas.jpg',
+        imageAspect: '3 / 2',
+        content: `
+En Valle Las Trancas hay dos caminatas cortas que se pueden hacer en una mañana: el mirador del valle y la cascada Velo de la Novia. Las dos son de dificultad baja.
+
+## Mirador Valle Las Trancas
+
+El sendero empieza en el kilómetro 67 desde Chillán, en la Avenida Las Trancas, cerca de Plaza Oliva's. Son unos 700 metros de subida, bien señalizados. Se sube en 30 a 40 minutos y se vuelve por el mismo camino.
+
+Desde arriba se ve el valle completo y el complejo volcánico Nevados de Chillán.
+
+## Cascada Velo de la Novia
+
+También se conoce como Cascada del Soldado. Está en el kilómetro 74, frente a la Tenencia de Carabineros Las Trancas. La caída de agua tiene unos 50 metros de alto y hay dos miradores para sacar fotos.
+
+La dificultad es baja. Según el ritmo y las paradas, la caminata toma entre 30 minutos y 2 horas.
+
+## Cuidados en el Velo de la Novia
+
+- Lleve agua. Una guía local recomienda unos 3 litros entre ida y vuelta.
+- El agua de la cascada es muy fría. No se recomienda bañarse.
+- En el camino hay mangueras en el suelo y es fácil tropezar. Con niños chicos, vaya con cuidado.
+
+## Más senderos
+
+Si quiere más caminatas, lea nuestra guía de [senderos y cascadas de Valle Las Trancas](/blog/senderos-cascadas-valle-las-trancas).
+
+## Dónde alojar
+
+Glamping Domos TreePod está en el kilómetro 72 de la Ruta N-55, entre el mirador y la cascada. Después de caminar, puede volver a un domo temperado con estufa a pellet y ducha caliente. Revise las fechas libres en nuestra [página de reservas](/disponibilidad).
+`,
+        category: 'Guías',
+        readTime: '3 min',
+        publishDate: '2026-12-15'
+    },
+    'domo-o-cabana-las-trancas': {
+        title: '¿Domo o cabaña en Las Trancas?',
+        metaTitle: '¿Domo o cabaña en Las Trancas? Diferencias para elegir | TreePod',
+        excerpt: 'Domo geodésico o cabaña en Valle Las Trancas: en qué se diferencian, qué trae cada uno y cuál le conviene según su viaje.',
+        metaDescription: 'Domo geodésico o cabaña en Valle Las Trancas: en qué se diferencian, qué trae cada uno y cuál le conviene según su viaje.',
+        image: '/images/blog/domo-o-cabana-terraza.jpg',
+        content: `
+En Valle Las Trancas hay muchas cabañas y algunos glampings con domos. Las dos opciones sirven para pasar unos días en la montaña. La diferencia está en el tipo de espacio y en lo que busca en su viaje.
+
+## Qué es un domo geodésico
+
+Es una estructura redonda, en forma de media esfera, armada con triángulos. Por dentro es un solo espacio amplio, con ventanales hacia afuera. En TreePod los domos están entre el bosque nativo, separados unos de otros.
+
+## En qué se diferencian
+
+- **Forma del espacio:** una cabaña suele tener piezas separadas. Un domo es un solo ambiente redondo.
+- **Entorno:** las cabañas del valle están en distintos lugares, algunas cerca del camino. Los domos de TreePod están dentro del bosque, con pasarelas de madera.
+- **Grupos grandes:** si viajan muchas personas, una cabaña grande puede ser más práctica. Cada domo de TreePod recibe hasta 4 adultos.
+- **La experiencia:** dormir en un domo es distinto a lo habitual. Para muchas parejas y familias, es parte del viaje.
+
+## Qué trae un domo de TreePod
+
+- 38 m² por dentro y terraza privada de 8 m².
+- Cama matrimonial.
+- Baño privado con ducha de agua caliente.
+- Cocina con frigobar, cafetera Nespresso y utensilios.
+- Estufa a pellet automática y programable.
+- Internet Starlink y estacionamiento privado.
+
+## Cuál le conviene
+
+Si viajan en pareja o en grupo pequeño y quieren estar en medio del bosque, un domo es una buena opción. Si son un grupo grande o necesitan piezas separadas, puede convenirle una cabaña.
+
+Vea cómo es un domo por dentro en nuestra [guía con fotos](/blog/domo-treepod-por-dentro) y revise las fechas libres en nuestra [página de reservas](/disponibilidad).
+`,
+        category: 'Guías',
+        readTime: '3 min',
+        publishDate: '2026-12-15'
+    },
+    'glamping-cerca-de-concepcion': {
+        title: 'Glamping cerca de Concepción',
+        metaTitle: 'Glamping cerca de Concepción: domos en Valle Las Trancas | TreePod',
+        excerpt: 'Domos en el bosque a unas 3 horas de Concepción, en Valle Las Trancas. Cómo llegar, qué hay en el valle y qué traen los domos.',
+        metaDescription: 'Domos en el bosque a unas 3 horas de Concepción, en Valle Las Trancas. Cómo llegar, qué hay en el valle y qué traen los domos.',
+        image: '/images/blog/glamping-concepcion-domo-noche.jpg',
+        imageAspect: '4 / 3',
+        content: `
+Si vive en Concepción o en el Gran Concepción, Valle Las Trancas es una escapada a la cordillera que se hace en auto en una mañana. Allí está Glamping Domos TreePod, con cuatro domos geodésicos entre el bosque nativo.
+
+## Cómo llegar desde Concepción
+
+El viaje completo toma cerca de 3 horas en auto.
+
+1. De Concepción a Chillán son unos 100 km.
+2. Desde Chillán se toma la Ruta N-55 hacia la cordillera. TreePod está en el kilómetro 72, en la comuna de Pinto. Este tramo toma entre 1 hora y 1 hora y 15 minutos.
+
+Cargue bencina en Pinto o en Recinto, porque más arriba no hay bombas. En el valle no hay Uber ni taxis las 24 horas, así que conviene llegar en auto. Si viene en avión a Concepción, en el aeropuerto puede arrendar uno. En invierno, lleve cadenas: pueden ser obligatorias cuando hay nieve o hielo.
+
+## Qué hacer en el valle
+
+- Ir a las [Termas de Chillán](/blog/termas-chillan-por-el-dia-desde-las-trancas), a unos 12 minutos en auto.
+- Caminar por los [senderos y cascadas](/blog/senderos-cascadas-valle-las-trancas) del valle.
+- En invierno, esquiar en Nevados de Chillán.
+- Ver más ideas en [qué hacer en Valle Las Trancas por temporada](/blog/que-hacer-valle-las-trancas-por-temporada).
+
+## Panoramas en Chillán este verano
+
+Si pasa por Chillán, puede sumar un panorama a su viaje. Del 19 al 23 de enero de 2027 es el festival Ñuble Cine, y el 30 y 31 de enero es el Salsa Fest.
+
+## Qué traen los domos
+
+Cada domo tiene 38 m² por dentro, terraza privada, cama matrimonial, baño privado con ducha caliente, cocina y estufa a pellet automática. También tiene internet Starlink y estacionamiento privado. El check-in es desde las 16:00, así que puede salir de Concepción en la mañana sin apuro.
+
+Revise las fechas libres en nuestra [página de reservas](/disponibilidad).
+`,
+        category: 'Guías',
+        readTime: '3 min',
+        publishDate: '2026-12-15'
+    },
+    'clima-valle-las-trancas-por-mes-2026': {
+        title: 'Clima en Valle Las Trancas',
+        metaTitle: 'Clima en Valle Las Trancas: qué esperar en cada época del año | TreePod',
+        excerpt: 'Temperaturas y lluvias promedio en Valle Las Trancas mes a mes, qué ropa llevar y cuándo ir según lo que quiera hacer.',
+        metaDescription: 'Temperaturas y lluvias promedio en Valle Las Trancas mes a mes, qué ropa llevar y cuándo ir según lo que quiera hacer.',
+        image: '/images/blog/clima-las-trancas-camino-nieve.jpg',
+        imageAspect: '3 / 2',
+        content: `
+Valle Las Trancas está en la cordillera de Ñuble, así que el clima cambia mucho durante el año. Los veranos son secos y templados, y los inviernos son fríos, con lluvia y nieve.
+
+## Temperaturas y lluvias promedio
+
+Estas cifras son promedios estimados con datos satelitales de la NASA entre 2010 y 2020. Sirven como referencia, no como pronóstico.
+
+| Mes | Máxima | Mínima | Probabilidad diaria de lluvia o nieve |
+|---|---|---|---|
+| Enero | 27 °C | 10 °C | 9 % |
+| Abril | 19 °C | 5 °C | 16 % |
+| Junio | 9 °C | 1 °C | 47 % |
+| Julio | 8 °C | -1 °C | 44 % |
+| Octubre | 16 °C | 3 °C | 27 % |
+
+Enero es el mes más seco. Junio y julio son los más fríos y con más días de lluvia o nieve. Para diciembre, Meteored calcula una máxima de 18 °C, una mínima de 6 °C y unos 8 días de lluvia en el mes.
+
+## Qué esperar en cada época
+
+- **Verano (diciembre a febrero):** días templados y noches frescas. Es buena época para caminar por los senderos.
+- **Otoño (marzo a mayo):** baja la temperatura y empiezan las lluvias.
+- **Invierno (junio a agosto):** frío, lluvia y nieve. Es la temporada de ski en Nevados de Chillán.
+- **Primavera (septiembre a noviembre):** días más largos y todavía puede haber nieve en las partes altas.
+
+## Qué ropa llevar
+
+Aun en verano, las noches son frescas. Lleve siempre algo abrigado. En invierno, sume botas para la nieve y cadenas para el auto.
+
+## Un domo para cualquier clima
+
+Los domos de TreePod tienen estufa a pellet automática y programable, así que el domo se mantiene temperado en cualquier época. Vea ideas para cada estación en [qué hacer en Valle Las Trancas por temporada](/blog/que-hacer-valle-las-trancas-por-temporada) y revise las fechas libres en nuestra [página de reservas](/disponibilidad).
+`,
+        category: 'Logística',
+        readTime: '3 min',
+        publishDate: '2026-12-15'
     },
     'escapada-romantica-glamping-chile': {
         title: 'Escapada Romántica en Chile: un Domo en el Bosque para Dos',

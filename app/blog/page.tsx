@@ -22,6 +22,72 @@ function formatFechaPublicacion(dateString: string) {
 // `comingSoon: true` marca artículos sin contenido desarrollado todavía
 const blogPosts = [
     {
+        slug: 'domo-treepod-por-dentro',
+        title: 'Cómo es un domo de TreePod por dentro',
+        excerpt: 'Fotos reales de un domo de Glamping Domos TreePod por dentro: el espacio, dónde se duerme, la calefacción, el baño y la cocina.',
+        image: '/images/blog/domo-por-dentro-ventanales.jpg',
+        category: 'Guías',
+        readTime: '3 min',
+        publishDate: '2026-12-15',
+        author: 'TreePod Team',
+        tags: ['Domos', 'Glamping', 'Valle Las Trancas']
+    },
+    {
+        slug: 'termas-cerca-valle-las-trancas',
+        title: 'Termas cerca de Valle Las Trancas',
+        excerpt: 'Qué termas hay cerca de Valle Las Trancas: Termas de Chillán, Termas Valle Hermoso y las fumarolas del volcán. Distancias y qué llevar.',
+        image: '/images/blog/termas-cerca-domos-bosque.jpg',
+        category: 'Termas',
+        readTime: '3 min',
+        publishDate: '2026-12-15',
+        author: 'TreePod Team',
+        tags: ['Termas', 'Valle Las Trancas', 'Nevados de Chillán']
+    },
+    {
+        slug: 'mirador-valle-las-trancas-velo-de-la-novia',
+        title: 'Mirador del valle y cascada Velo de la Novia',
+        excerpt: 'Dos caminatas cortas en Valle Las Trancas: el mirador del valle y la cascada Velo de la Novia. Dónde empiezan, cuánto duran y qué llevar.',
+        image: '/images/blog/mirador-valle-las-trancas.jpg',
+        category: 'Guías',
+        readTime: '3 min',
+        publishDate: '2026-12-15',
+        author: 'TreePod Team',
+        tags: ['Senderos', 'Cascadas', 'Valle Las Trancas']
+    },
+    {
+        slug: 'domo-o-cabana-las-trancas',
+        title: '¿Domo o cabaña en Las Trancas?',
+        excerpt: 'Domo geodésico o cabaña en Valle Las Trancas: en qué se diferencian, qué trae cada uno y cuál le conviene según su viaje.',
+        image: '/images/blog/domo-o-cabana-terraza.jpg',
+        category: 'Guías',
+        readTime: '3 min',
+        publishDate: '2026-12-15',
+        author: 'TreePod Team',
+        tags: ['Domos', 'Cabañas', 'Valle Las Trancas']
+    },
+    {
+        slug: 'glamping-cerca-de-concepcion',
+        title: 'Glamping cerca de Concepción',
+        excerpt: 'Domos en el bosque a unas 3 horas de Concepción, en Valle Las Trancas. Cómo llegar, qué hay en el valle y qué traen los domos.',
+        image: '/images/blog/glamping-concepcion-domo-noche.jpg',
+        category: 'Guías',
+        readTime: '3 min',
+        publishDate: '2026-12-15',
+        author: 'TreePod Team',
+        tags: ['Glamping', 'Concepción', 'Valle Las Trancas']
+    },
+    {
+        slug: 'clima-valle-las-trancas-por-mes-2026',
+        title: 'Clima en Valle Las Trancas',
+        excerpt: 'Temperaturas y lluvias promedio en Valle Las Trancas mes a mes, qué ropa llevar y cuándo ir según lo que quiera hacer.',
+        image: '/images/blog/clima-las-trancas-camino-nieve.jpg',
+        category: 'Logística',
+        readTime: '3 min',
+        publishDate: '2026-12-15',
+        author: 'TreePod Team',
+        tags: ['Clima', 'Tiempo', 'Valle Las Trancas', 'Planificación']
+    },
+    {
         slug: 'domos-en-las-trancas',
         title: 'Domos en Valle Las Trancas: cómo son los domos de TreePod',
         excerpt: 'Cuatro domos geodésicos entre árboles nativos en Valle Las Trancas. Cómo son por dentro, en qué se diferencian y cómo reservar.',
@@ -198,18 +264,6 @@ const blogPosts = [
         publishDate: '2026-04-01',
         author: 'TreePod Team',
         tags: ['Glamping', 'Qué llevar', 'Valle Las Trancas', 'Tips'],
-        comingSoon: true
-    },
-    {
-        slug: 'clima-valle-las-trancas-por-mes-2026',
-        title: 'Clima Valle Las Trancas por Mes: Qué Esperar en 2026',
-        excerpt: 'Guía del clima en Valle Las Trancas mes a mes. Temperaturas, precipitaciones y qué ropa llevar según la época de tu visita.',
-        image: '/images/Galeria/domoinvierno.jpeg',
-        category: 'Clima',
-        readTime: '5 min',
-        publishDate: '2026-03-28',
-        author: 'TreePod Team',
-        tags: ['Clima', 'Tiempo', 'Valle Las Trancas', 'Planificación'],
         comingSoon: true
     }
 ];
