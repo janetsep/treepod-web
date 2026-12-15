@@ -752,7 +752,7 @@ Muchas personas buscan fotos de domos antes de reservar. Quieren saber cómo es 
 
 Cada domo tiene 38 m² por dentro y una terraza privada de 8 m². Por la forma redonda, el techo es alto en el centro y el espacio se siente amplio. Los ventanales miran al bosque nativo.
 
-En cada domo pueden alojar hasta 4 adultos. Hay una cama matrimonial y dos camas de una plaza en un segundo nivel.
+En cada domo pueden alojar hasta 4 adultos.
 
 ## Dónde se duerme
 
