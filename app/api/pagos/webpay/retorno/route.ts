@@ -65,6 +65,14 @@ async function handleReturn(req: Request) {
             pagado_at: reserva.pagado_at || new Date().toISOString()});
         } catch {console.error('GOOGLE_ADS_OUTBOX_FAILED',{reservaId:reserva.id});}
 
+        // Lista de recuperación: quien pagó deja de aparecer como checkout pendiente.
+        // Dato interno del negocio; no depende del aviso de medición.
+        try {
+          if (purchase && reserva.email?.trim()) await supabaseAdmin.from('leads_checkout')
+            .update({completed:true}).ilike('email',reserva.email.trim().replace(/[\\%_]/g,(m:string)=>'\\'+m))
+            .eq('fecha_inicio',reserva.fecha_inicio).eq('completed',false);
+        } catch {console.error('LEAD_COMPLETED_UPDATE_FAILED',{reservaId:reserva.id});}
+
         // 💾 Registrar conversión en Supabase (conversiones table)
         // Esto permite análisis histórico y atribución
         try {
