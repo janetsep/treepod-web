@@ -1,5 +1,5 @@
 import { supabaseAdmin } from '@/lib/supabase-admin';
-import { basicAuthMatches, googleAdsUploadCsv } from '@/lib/offline-review';
+import { basicAuthMatches, googleAdsScheduledCsv } from '@/lib/offline-review';
 import { GOOGLE_ADS_CLICK_WINDOW_MS } from '@/lib/google-ads-outbox';
 
 export const dynamic = 'force-dynamic';
@@ -31,5 +31,5 @@ export async function GET(request: Request) {
             .update({estado:'enviada', enviada_at:now, notas_revision:'automatica: entregada a la descarga programada de Google Ads'})
             .in('id',firstTime).is('enviada_at',null);
     }
-    return new Response(googleAdsUploadCsv(rows), {headers:{'Content-Type':'text/csv; charset=utf-8','Cache-Control':'private, no-store'}});
+    return new Response(googleAdsScheduledCsv(rows), {headers:{'Content-Type':'text/csv; charset=utf-8','Cache-Control':'private, no-store'}});
 }

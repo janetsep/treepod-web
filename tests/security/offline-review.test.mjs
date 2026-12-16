@@ -50,3 +50,16 @@ test('the scheduled Google Ads download needs the exact user and long password',
     assert.equal(basicAuthMatches(header,undefined,undefined),false);
     assert.equal(basicAuthMatches(header,user,'short'),false);
 });
+
+import { googleAdsScheduledCsv, santiagoTimeWithOffset } from '../../lib/offline-review.ts';
+test('daily Data Manager file starts with the column names and carries the Santiago offset',()=>{
+    assert.equal(santiagoTimeWithOffset('2026-11-29T15:04:31Z'),'2026-11-29 12:04:31-03:00');
+    assert.equal(santiagoTimeWithOffset('2026-07-01T15:04:31Z'),'2026-07-01 11:04:31-04:00');
+    const csv=googleAdsScheduledCsv([
+        {id:'row-1',click_id:'AbCdEfGhIj12345',click_id_tipo:'gclid',fecha_pago:'2026-11-29T15:04:31Z',valor:'570000',moneda:'CLP'},
+        {id:'row-2',click_id:'=IMPORTDATA()',click_id_tipo:'gclid',fecha_pago:'2026-11-29T15:04:31Z',valor:1,moneda:'CLP'},
+    ]).split('\r\n');
+    assert.equal(csv[0],'Order ID,Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency');
+    assert.equal(csv.length,2);
+    assert.equal(csv[1],`"row-1","AbCdEfGhIj12345","${GOOGLE_ADS_CONVERSION_NAME}","2026-11-29 12:04:31-03:00","570000","CLP"`);
+});
