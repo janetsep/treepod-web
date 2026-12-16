@@ -15,6 +15,9 @@ type Lead = {
     created_at: string;
     origen: string;
     convertido: boolean;
+    prueba?: boolean;
+    fechas_pasadas?: boolean;
+    por_contactar?: boolean;
     utm_source: string | null;
     utm_campaign: string | null;
 };
@@ -66,7 +69,7 @@ export default function LeadsConsole() {
     useEffect(() => { cargar(); }, []);
 
     const visibles = leads
-        .filter((l) => (filtro === "pendientes" ? !l.convertido : true))
+        .filter((l) => (filtro === "pendientes" ? (l.por_contactar ?? !l.convertido) : true))
         .filter((l) => {
             const t = busqueda.toLowerCase().trim();
             if (!t) return true;

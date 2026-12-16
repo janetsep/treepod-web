@@ -48,9 +48,6 @@ export default function BookingOffer({nights, guests, total, deposit, children}:
       </div>
       <p className="text-[12px] text-[#5B5348] mt-2">Saldo al llegar: <span data-offer-balance className="font-semibold tabular-nums text-[#1E1B16]">{money(total-deposit)}</span></p>
     </div>
-    <p className="text-xs leading-snug text-[#5B5348]">
-      Desayuno y extras con costo adicional, sujetos a disponibilidad.
-    </p>
     {children}
   </section>;
 }
