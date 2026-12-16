@@ -69,13 +69,11 @@ export default function MeasurementPreference() {
     {/* Celular: franja compacta arriba, para no tapar el formulario ni las barras de pago fijas abajo. */}
     {ready && choice==='unknown' && !path?.startsWith('/admin') && <aside aria-label="Medición opcional"
       className="fixed inset-x-0 top-0 z-[110] border-b border-stone-200 bg-white px-3 pb-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] text-xs text-stone-800 shadow-md lg:inset-x-3 lg:top-auto lg:bottom-3 lg:z-[70] lg:mx-auto lg:mb-[env(safe-area-inset-bottom)] lg:max-w-xl lg:rounded-lg lg:border lg:p-4 lg:text-sm lg:shadow-lg">
-      <p>¿Nos permites medir cómo llegaste y si reservaste? Usamos Google Analytics, Google Ads, Clarity y Meta. Para medir compras en Meta compartimos una huella de tu correo.</p>
-      <p className="mt-1 text-stone-600">Puedes reservar con cualquiera de las dos opciones y cambiarla después en «Preferencias de privacidad», al pie de la página. <a href="/privacidad" className="underline underline-offset-2 lg:hidden">Más información</a></p>
+      <p>¿Nos dejas medir visitas y reservas con Google, Clarity y Meta? Puedes reservar igual con cualquiera de las dos opciones. <a href="/privacidad" className="underline underline-offset-2">Más información</a></p>
       <div className="mt-2 grid grid-cols-2 gap-2 lg:mt-3 lg:gap-3">
         <button type="button" onClick={()=>choose(true)} className="rounded border border-stone-400 px-2 py-1.5 font-medium lg:px-3 lg:py-2">Permitir medición</button>
         <button type="button" onClick={()=>choose(false)} className="rounded border border-stone-400 px-2 py-1.5 font-medium lg:px-3 lg:py-2">Continuar sin medir</button>
       </div>
-      <a href="/privacidad" className="mt-2 hidden text-xs underline underline-offset-2 lg:inline-block">Más información</a>
     </aside>}
     <div className="self-start text-sm text-white/80">
       <button type="button" aria-expanded={edit} aria-controls="privacy-options"
