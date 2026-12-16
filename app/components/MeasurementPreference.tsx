@@ -66,16 +66,14 @@ export default function MeasurementPreference() {
       if(!window.fbq){var q=window.fbq=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)};q.queue=[];q.version='2.0';q.loaded=true;window._fbq=q;
         var f=document.createElement('script');f.async=true;f.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(f);fbq('init','2854221251389085');fbq('track','PageView');}
     `}</Script>}
+    {/* Celular: franja compacta arriba, para no tapar el formulario ni las barras de pago fijas abajo. */}
     {ready && choice==='unknown' && !path?.startsWith('/admin') && <aside aria-label="Medición opcional"
-      className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-lg border border-stone-200 bg-white p-4 text-sm text-stone-800 shadow-lg"
-      style={{marginBottom:'env(safe-area-inset-bottom)'}}>
-      <p>¿Nos permites medir cómo llegaste y si reservaste? Usamos Google Analytics, Google Ads, Clarity y Meta. Para medir compras en Meta compartimos una huella de tu correo.</p>
-      <p className="mt-1 text-stone-600">Puedes reservar con cualquiera de las dos opciones y cambiarla después en «Preferencias de privacidad», al pie de la página.</p>
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        <button type="button" onClick={()=>choose(true)} className="rounded border border-stone-400 px-3 py-2 font-medium">Permitir medición</button>
-        <button type="button" onClick={()=>choose(false)} className="rounded border border-stone-400 px-3 py-2 font-medium">Continuar sin medir</button>
+      className="fixed inset-x-0 top-0 z-[110] border-b border-stone-200 bg-white px-3 pb-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] text-xs text-stone-800 shadow-md lg:inset-x-3 lg:top-auto lg:bottom-3 lg:z-[70] lg:mx-auto lg:mb-[env(safe-area-inset-bottom)] lg:max-w-xl lg:rounded-lg lg:border lg:p-4 lg:text-sm lg:shadow-lg">
+      <p>Usamos cookies para mejorar la web y nuestros anuncios. <a href="/privacidad" className="underline underline-offset-2">Más información</a></p>
+      <div className="mt-2 grid grid-cols-2 gap-2 lg:mt-3 lg:gap-3">
+        <button type="button" onClick={()=>choose(true)} className="rounded border border-stone-400 px-2 py-1.5 font-medium lg:px-3 lg:py-2">Aceptar</button>
+        <button type="button" onClick={()=>choose(false)} className="rounded border border-stone-400 px-2 py-1.5 font-medium lg:px-3 lg:py-2">Rechazar</button>
       </div>
-      <a href="/privacidad" className="mt-2 inline-block text-xs underline underline-offset-2">Más información</a>
     </aside>}
     <div className="self-start text-sm text-white/80">
       <button type="button" aria-expanded={edit} aria-controls="privacy-options"
