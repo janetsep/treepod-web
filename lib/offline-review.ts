@@ -28,6 +28,15 @@ export function santiagoTime(iso: string): string {
     return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
 }
 
+/** Same Santiago time with its UTC offset ("2026-11-29 12:04:31-03:00"), so the file needs no header line. */
+export function santiagoTimeWithOffset(iso: string): string {
+    const wall = santiagoTime(iso);
+    const offsetMin = Math.round((Date.parse(wall.replace(' ','T')+'Z') - Date.parse(iso)) / 60000);
+    const sign = offsetMin < 0 ? '-' : '+';
+    const abs = Math.abs(offsetMin);
+    return `${wall}${sign}${String(Math.floor(abs/60)).padStart(2,'0')}:${String(abs%60).padStart(2,'0')}`;
+}
+
 type OutboxRow = {click_id:string|null;click_id_tipo:string|null;fecha_pago:string;valor:number|string;moneda:string};
 /** Upload-ready Google Ads file (Conversions > Uploads > "Import from clicks"). */
 export function googleAdsUploadCsv(rows: OutboxRow[]): string {
@@ -51,4 +60,19 @@ export function basicAuthMatches(header: string|null, user: string|undefined, pa
     const actual = Buffer.from(given);
     // Constant-time comparison so the password cannot be guessed letter by letter.
     return actual.length===expected.length && timingSafeEqual(actual, expected);
+}
+
+type ScheduledRow = OutboxRow & {id:string};
+/**
+ * File for the daily HTTPS download in Google Ads "Gestor de datos" (Data Manager).
+ * Data Manager reads the first line as the column names, so there is no
+ * "Parameters:" line: the time carries its own offset. Order ID gives each row
+ * a stable identifier so a repeated row is not counted twice.
+ */
+export function googleAdsScheduledCsv(rows: ScheduledRow[]): string {
+    const ready = rows.filter(r=>r.click_id_tipo==='gclid' && !!r.click_id && /^[A-Za-z0-9_-]{10,256}$/.test(r.click_id));
+    return [
+        ['Order ID','Google Click ID','Conversion Name','Conversion Time','Conversion Value','Conversion Currency'].join(','),
+        ...ready.map(r=>[r.id,r.click_id,GOOGLE_ADS_CONVERSION_NAME,santiagoTimeWithOffset(r.fecha_pago),Number(r.valor),r.moneda].map(csvCell).join(',')),
+    ].join('\r\n');
 }
