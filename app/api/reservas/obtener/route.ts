@@ -12,7 +12,7 @@ export async function GET(request: Request) {
     const { data, error } = await supabaseAdmin
         .from("reservas")
         .select(`
-            id,estado,created_at,expires_at,fecha_inicio,fecha_fin,adultos,domo_id,total,monto_pagado,precio_original,descuento_detalle,nombre,apellido,telefono,email,
+            id,estado,created_at,expires_at,fecha_inicio,fecha_fin,adultos,domo_id,total,monto_pagado,nombre,apellido,telefono,email,
             domos (nombre),
             reserva_servicios (
                 id,cantidad,precio_unitario,total,
