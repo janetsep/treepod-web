@@ -60,7 +60,7 @@ export default function MeasurementPreference() {
     {enabled && <Script id="treepod-measurement-tags" strategy="afterInteractive">{`
       window.dataLayer=window.dataLayer||[];
       window.gtag=window.gtag||function(){dataLayer.push(arguments)};
-      gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied'});
+      gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
       window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
       var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-KFDWNCT';document.head.appendChild(s);
       if(!window.fbq){var q=window.fbq=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)};q.queue=[];q.version='2.0';q.loaded=true;window._fbq=q;
@@ -80,7 +80,7 @@ export default function MeasurementPreference() {
         className="underline underline-offset-2" onClick={()=>setEdit(!edit)}>Preferencias de privacidad</button>
       {edit && <section id="privacy-options" aria-label="Preferencias de privacidad" className="mt-3 max-w-xl space-y-3 rounded border border-white/25 p-4">
         <p>Medición {choice==='granted'?'activada':'desactivada'}. Puedes reservar con cualquiera de las dos opciones.</p>
-        <p>Si la permites, usamos Google Analytics, Google Ads, Clarity y Meta para medir visitas y reservas. Para medir compras en Meta compartimos una huella de tu correo.</p>
+        <p>Si la permites, usamos Google Analytics, Google Ads, Clarity y Meta para medir visitas y reservas, y para mostrarte nuestros anuncios después de tu visita. Para medir compras en Meta compartimos una huella de tu correo.</p>
         <div className="flex flex-wrap gap-4">
           <button type="button" onClick={()=>choose(true)} className="underline">Permitir medición</button>
           <button type="button" onClick={()=>choose(false)} className="underline">{choice==='granted'?'Retirar permiso':'Continuar sin medir'}</button>
