@@ -76,6 +76,9 @@ export default function PrivacidadPage() {
                         No vendemos ni alquilamos datos personales. Para medir la eficacia de publicidad de TreePod, y únicamente cuando exista una base válida y la autorización requerida, podemos transmitir a proveedores de medición publicitaria como Google y Meta datos de conversión limitados: el momento y valor de una reserva directa pagada, un identificador único de la operación y datos de contacto protegidos mediante cifrado de una sola vía. Estos proveedores pueden usar la información exclusivamente para medir conversiones y mejorar la atribución publicitaria de TreePod.
                     </p>
                     <p>
+                        Si aceptas las cookies, Google y Meta pueden recordar que visitaste nuestra web para mostrarte anuncios de TreePod más adelante, por ejemplo si miraste fechas y no reservaste. Quienes ya reservaron no reciben estos anuncios. Puedes retirar el permiso cuando quieras desde «Preferencias de privacidad», al pie de la página.
+                    </p>
+                    <p>
                         Con tu permiso también comparamos dos videos de portada. Durante 30 días un identificador aleatorio permite relacionar la versión que viste con una reserva con abono verificado. Los resultados se muestran agrupados. La medición opcional está desactivada hasta que la permitas. Puedes activarla o retirar el permiso desde «Preferencias de privacidad», al pie de la página. Puedes reservar y pagar con cualquiera de las dos opciones. Si tienes consultas, escríbenos a info@domostreepod.cl.
                     </p>
                     <p>
